@@ -28,4 +28,7 @@ r("A.mix?'problemes':'c-'+p.c);B.flip","A.mix||!P.last.c?'problemes':'c-'+p.c);B
 r("p.th.startsWith('Mat')&&!A.mix?p.th","p.th.startsWith('Mat')&&P.last.c?p.th")
 # le programme du jour ne donne plus le theme de ses problemes
 r("CATS.find(x=>x[0]==z.c)[1]],'Cinq problèmes']","'Thème surprise'],'Cinq problèmes']")
+# a l'ouverture, la carte de reprise attendait la fin de l'animation et restait sur la premiere lecon
+r(".then(()=>{if(/^#(p|c|d|r)/.test(location.hash)||",".then(()=>{const maj=()=>{const I=$('#intro');if(I&&I.dataset.o)return setTimeout(maj,300);if(/^#(p|c|d|r)/.test(location.hash)||")
+r("scrollY<40&&!$('#intro')&&!(location.hash.length<2&&!(P.last&&P.last.p)&&!Object.keys(P.p).length)))route()});","scrollY<40&&!(location.hash.length<2&&!(P.last&&P.last.p)&&!Object.keys(P.p).length)))route()};maj()});")
 open('studio/app.html','w').write(h)

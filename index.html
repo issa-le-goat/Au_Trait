@@ -4454,7 +4454,7 @@ function onboard(force){if($('#ob')||(!force&&(P.ob||P.lvl!=null||P.xp>0||locati
   $('#obg').onclick=()=>bye(first);m.querySelector('.obs2').onclick=()=>bye()};
  d.querySelector('.obs').onclick=()=>bye();addEventListener('keydown',k);A.obx=()=>{removeEventListener('keydown',k);$('#list').inert=false;$('#tabs').inert=false;d.remove()};s1()}
 addEventListener('hashchange',()=>{if(skip){skip=false;return}route()});{const t=performance.now();route();if(!LITE&&ANIM=='')try{localStorage.setItem('lents',performance.now()-t>260?+(localStorage.getItem('lents')||0)+1:0)}catch(e){}}if(OBT)onboard();if(!window.claude?.hot?.data)intro();
-fetch('problemes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PUZZLES.push(...d);prep();ready=true}).catch(()=>{failed=true}).then(()=>{if(/^#(p|c|d|r)/.test(location.hash)||(!/^#[omsjleix]/.test(location.hash)&&!$('#list').hidden&&scrollY<40&&!$('#intro')&&!(location.hash.length<2&&!(P.last&&P.last.p)&&!Object.keys(P.p).length)))route()});
+fetch('problemes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{PUZZLES.push(...d);prep();ready=true}).catch(()=>{failed=true}).then(()=>{const maj=()=>{const I=$('#intro');if(I&&I.dataset.o)return setTimeout(maj,300);if(/^#(p|c|d|r)/.test(location.hash)||(!/^#[omsjleix]/.test(location.hash)&&!$('#list').hidden&&scrollY<40&&!(location.hash.length<2&&!(P.last&&P.last.p)&&!Object.keys(P.p).length)))route()};maj()});
 }
 </script>
 
