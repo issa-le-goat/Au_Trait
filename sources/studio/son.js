@@ -1,58 +1,53 @@
-/* ==== sons : tout est fabrique ici, sans aucun fichier ==== */
-const HZ=n=>440*2**((n-69)/12),PEN=[0,2,4,7,9,12,14,16,19,21,24];
-function Son(x,vol){
- const cp=x.createDynamicsCompressor(),out=x.createGain(),wet=x.createGain(),cv=x.createConvolver();
- cp.threshold.value=-9;cp.knee.value=8;cp.ratio.value=7;cp.attack.value=.002;cp.release.value=.16;out.gain.value=vol;
- /* petite salle : echo doux de 1,7 s */
- const N=x.sampleRate*1.7|0,ir=x.createBuffer(2,N,x.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<N;i++){const u=i/N;y+=(Math.random()*2-1-y)*(.55-.42*u);d[i]=y*(1-u)**3.2*(i<900?i/900:1)}}
- cv.buffer=ir;wet.gain.value=.9;wet.connect(cv);cv.connect(cp);cp.connect(out);out.connect(x.destination);
- const nb=x.createBuffer(1,x.sampleRate,x.sampleRate);{const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- const env=(t,d,g,a,rv,pn)=>{const e=x.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.exponentialRampToValueAtTime(.0004,t+a+d);let o=e;if(pn&&x.createStereoPanner){o=x.createStereoPanner();o.pan.value=pn;e.connect(o)}o.connect(cp);if(rv){const r=x.createGain();r.gain.value=rv;o.connect(r);r.connect(wet)}return e};
- const tone=(t,f,d,g,o={})=>{const s=x.createOscillator(),a=o.a||.003;s.type=o.w||'sine';s.frequency.setValueAtTime(f,t);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to,t+(o.td||d));if(o.dt)s.detune.value=o.dt;const e=env(t,d,g,a,o.rv,o.pn);if(o.lp){const l=x.createBiquadFilter();l.type='lowpass';l.frequency.value=o.lp;s.connect(l);l.connect(e)}else s.connect(e);s.start(t);s.stop(t+a+d+.03)};
- const noise=(t,f,q,d,g,o={})=>{const s=x.createBufferSource(),b=x.createBiquadFilter(),a=o.a||.001;s.buffer=nb;s.loop=true;b.type=o.w||'bandpass';b.frequency.setValueAtTime(f,t);if(o.to)b.frequency.exponentialRampToValueAtTime(o.to,t+a+d);b.Q.value=q;s.connect(b);b.connect(env(t,d,g,a,o.rv,o.pn));s.start(t,Math.random()*.8);s.stop(t+a+d+.03)};
- /* bois plein, piece lestee */
- const wood=(t,g=1,p=1)=>{noise(t,2300*p,.9,.02,.85*g);noise(t,900*p,1.6,.045,.8*g);tone(t,410*p,.085,.62*g);tone(t,985*p,.045,.32*g);tone(t,1720*p,.024,.15*g);tone(t,205*p,.1,.5*g,{to:130*p})};
- /* lame de verre et de bois, entre marimba et celesta */
- const bell=(t,n,g=.2,d=.9,pn=0)=>{const f=HZ(n);tone(t,f,d,g,{rv:.45,pn});tone(t,f*2,d*.55,g*.2,{rv:.4,pn});tone(t,f*3.93,d*.2,g*.24,{pn});if(f*9.2<15000)tone(t,f*9.2,.035,g*.12)};
- const boom=(t,g=1,f=96,d=.5)=>{tone(t,f,d,.85*g,{to:f*.38,td:d*.6});tone(t,f*3,d*.34,.34*g,{to:f*1.3,w:'triangle'});noise(t,420,.6,.09,.5*g,{w:'lowpass'})};
- const pad=(t,L,d,g,lp=1700)=>L.forEach((n,i)=>{const p=(i%2?.35:-.35);tone(t,HZ(n),d,g,{w:'sawtooth',a:.05,lp,dt:5,rv:.5,pn:p});tone(t,HZ(n),d,g*.8,{w:'triangle',a:.03,dt:-6,rv:.4,pn:-p})});
- const spark=(t,n,d,g,b=84)=>{for(let i=0;i<n;i++)tone(t+d*(i/n)**1.3+Math.random()*.03,HZ(b+PEN[Math.random()*8|0]),.22,g*(1-i/n*.7),{rv:.8,pn:Math.random()*1.6-.8})};
+/* ==== sons : de vrais enregistrements (voir la liste dans le README) ==== */
+function Son(x,vol,BK){
+ const cp=x.createDynamicsCompressor(),out=x.createGain(),wet=x.createGain(),cv=x.createConvolver(),dern={};
+ cp.threshold.value=-8;cp.knee.value=6;cp.ratio.value=8;cp.attack.value=.003;cp.release.value=.12;out.gain.value=vol*.86;
+ /* petite piece en bois, tres courte */
+ const N=x.sampleRate*.5|0,ir=x.createBuffer(2,N,x.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<N;i++){const u=i/N;y+=(Math.random()*2-1-y)*(.4-.3*u);d[i]=y*(1-u)**5}}
+ cv.buffer=ir;wet.connect(cv);cv.connect(cp);cp.connect(out);out.connect(x.destination);
+ /* hauteur au hasard, en demi-tons, jamais proche de la precedente */
+ let J=1,av=0;const sort=(v=1.6)=>{let n,k=0;do n=(Math.random()*2-1)*v;while(Math.abs(n-av)<v*.3&&++k<9);av=n;J=2**(n/12)};
+ /* un enregistrement : jamais deux fois de suite le meme */
+ const j=(k,t,g=1,p=1,o={})=>{const L=BK[k];if(!L||!L.length)return;let i=Math.random()*L.length|0;if(L.length>1&&i==dern[k])i=(i+1)%L.length;dern[k]=i;const s=x.createBufferSource(),e=x.createGain(),b=L[i];s.buffer=b.b;s.playbackRate.value=p*J*(.985+Math.random()*.03);e.gain.value=g*(.9+Math.random()*.2);let n=s;if(o.lp||o.hp){const f=x.createBiquadFilter();f.type=o.lp?'lowpass':'highpass';f.frequency.value=o.lp||o.hp;s.connect(f);n=f}n.connect(e);let q=e;if(o.pn&&x.createStereoPanner){q=x.createStereoPanner();q.pan.value=o.pn;e.connect(q)}q.connect(cp);if(o.rv){const r=x.createGain();r.gain.value=o.rv;q.connect(r);r.connect(wet)}s.start(t,b.o)};
  return{x,out,
-  /* coups */
-  move(t,me=1){wood(t,me?.85:.68,(me?1:.86)*(.97+Math.random()*.06))},
-  prise(t,me=1){const p=me?1:.88;wood(t,1,1.12*p);wood(t+.052,1,.76*p);noise(t+.03,3200,.7,.07,.2);tone(t+.05,170*p,.12,.3,{to:88})},
-  roque(t){wood(t,.75,1.04);wood(t+.13,.9,.9)},
-  echec(t){wood(t,.95,1);bell(t+.02,81,.13,.35);bell(t+.1,86,.15,.55)},
-  promo(t){wood(t,.8,1);[72,76,79,84,88].forEach((n,i)=>bell(t+.05+i*.05,n,.13,.6,(i-2)*.2))},
-  /* bon coup au milieu d'une suite : la note monte a chaque fois */
-  pas(t,n=0){const k=PEN[n%PEN.length];bell(t+.03,72+k,.15,.5);tone(t+.03,HZ(60+k),.22,.07,{w:'triangle'})},
-  non(t){noise(t,260,.8,.07,.34,{w:'lowpass'});tone(t,196,.15,.2,{w:'triangle',to:176});tone(t+.12,147,.24,.24,{w:'triangle',to:131})},
-  /* LE mat : la piece claque, tout se tend, le roi tombe, tout s'ouvre */
-  mat(t,h=.9){wood(t,1.15,.84);boom(t,.62,92,.32);
-   if(h>.5){noise(t+.06,350,1.3,.05,.17,{a:h-.1,to:5200,rv:.25});tone(t+.05,HZ(55),.05,.1,{a:h-.08,to:HZ(67),td:h,w:'triangle'});tone(t+.05,HZ(62),.05,.06,{a:h-.08,to:HZ(74),td:h,w:'triangle'})}
-   const i=t+h;boom(i,1.05,82,1);wood(i,1.2,.6);noise(i,5200,.4,.5,.07,{w:'highpass',rv:.6});wood(i+.1,.42,.72);wood(i+.185,.2,.78);
-   pad(i+.015,[36,48,55,60,64,67],2.5,.05);[72,76,79,84,88,91,96].forEach((n,j)=>bell(i+.05+j*.068,n,.21-j*.012,1.5,(j%2?.4:-.4)));
-   pad(i+.62,[62,71,74],1.9,.022,2600);bell(i+.62,98,.12,1.9);bell(i+.62,91,.1,1.7);spark(i+.5,16,1.5,.045)},
-  /* mat subi : meme claque, mais tout se ferme */
-  perdu(t,h=.9){wood(t,1.1,.8);boom(t,.6,88,.32);const i=t+h;boom(i,.8,70,.9);wood(i,1.05,.56);wood(i+.1,.35,.68);pad(i,[36,43,51,55],1.7,.04,700);[67,63,60].forEach((n,j)=>bell(i+.12+j*.2,n,.13,1.2))},
-  nul(t){bell(t+.05,67,.14,.8);bell(t+.24,67,.1,1)},
-  /* casse-tete resolu : s = nombre de reussites d'affilee */
-  ok(t,s=0){const k=[0,1,2,3,5,7][Math.min(5,s)];tone(t,260,.07,.3,{to:950,td:.06});boom(t+.04,.42,120,.22);[60,67,72,76,79,84].forEach((n,j)=>bell(t+.04+j*.052,n+k,.2,1.15,(j%2?.3:-.3)));bell(t+.4,88+k,.17,1.5);bell(t+.4,91+k,.12,1.5);pad(t+.05,[48+k,55+k,64+k],1.1,.034,1500);spark(t+.42,8+s,.8,.035,84+k)},
-  /* ouverture finie : un accord qu'on gratte. p = sans faute, de memoire */
-  ouv(t,p){boom(t+.02,.4,110,.25);pad(t+.02,p?[41,53,60,65,69]:[41,53,60],p?2.3:1.2,.045,1500);[65,69,72,76,79,81].forEach((n,j)=>bell(t+.03+j*.08,n,.19,1.3,(j-2.5)*.16));
-   if(p){const u=t+.66;boom(u,.75,98,.6);pad(u,[43,55,62,67],.5,.03);pad(u+.34,[36,48,55,64,67],2.2,.05,2100);boom(u+.34,.9,84,.8);[79,83,86].forEach((n,j)=>bell(u+j*.07,n,.17,.8));[84,88,91,96,100].forEach((n,j)=>bell(u+.34+j*.06,n,.18,1.7,(j-2)*.25));spark(u+.6,14,1.2,.04)}},
-  /* coffret */
-  secoue(t,i=0){const g=.6+i*.2;wood(t,g,.62+i*.05);[.05,.09,.13,.19].forEach((d,j)=>wood(t+d+Math.random()*.012,.24*g,1.25+Math.random()*.5+j*.05));tone(t,110+i*22,.16,.2*g,{w:'triangle'})},
-  ouvre(t){noise(t,3600,2,.02,.4);wood(t+.02,.7,1.5);noise(t+.06,300,.9,.5,.24,{a:.12,to:4200,rv:.5});boom(t+.1,.8,90,.5);[60,67,72,79].forEach((n,j)=>bell(t+.12+j*.05,n,.12,.9));spark(t+.2,10,.7,.035)},
-  tic(t,p=0){noise(t,3400,2,.014,.6);tone(t,900+p*700,.034,.36);tone(t,300+p*160,.036,.34)},
-  trouve(t,r=0){const k=[0,2,4,5][r];boom(t,.8+r*.12,96-r*5,.5+r*.2);wood(t,.9,.8);pad(t+.01,[36+k,48+k,55+k,60+k,64+k],1.3+r*.55,.04+r*.006,1500+r*500);[72,76,79,84,88,91,96].slice(0,4+r).forEach((n,j)=>bell(t+.03+j*.06,n+k,.19,1.3+r*.2,(j%2?.4:-.4)));spark(t+.35,6+r*7,.7+r*.4,.035+r*.004,84+k);if(r>1){bell(t+.55,98+k,.12,1.8);pad(t+.5,[67+k,74+k],1.6,.02,3000)}},
-  /* boutons */
-  clic(t,p=1){noise(t,2600*p,1.6,.012,.24);tone(t,620*p,.038,.13,{to:470*p})}}}
+  move(t,me=1){sort();const p=me?1:.9;j('coup',t,me?1.55:1.2,p);j('bois',t,.3,p*.95,{lp:1100})},
+  prise(t,me=1){sort();const p=me?1:.9;j('prise',t,1.4,p);j('bois',t+.004,.5,p*1.05);j('planche',t+.05,.45,p*1.1)},
+  roque(t){sort(1);j('roque',t,.85);j('bois',t+.005,.16,1,{lp:900})},
+  echec(t){sort(1);j('coup',t,1.5,.94);j('bois',t,.5,1.05);j('planche',t,.45,1.15);j('metal',t+.004,.62,1.3,{rv:.4})},
+  promo(t){sort(1);j('coup',t,1);j('livre',t+.11,.5,1.15);j('loquet',t+.2,.5,1.05,{rv:.4});j('bois',t+.2,.5,1.2)},
+  /* bon coup au milieu d'une suite : petit declic, un peu plus tendu a chaque fois */
+  pas(t,n=0){sort(.5);const p=1+Math.min(n,9)*.03;j('loquet',t+.05,.26,p);j('jeton',t+.05,.2,p*.9);j('bois',t+.05,.22,p*1.3)},
+  non(t){sort(1);j('planche',t,.75,.78,{lp:800});j('grave',t,.4,1.2);j('planche',t+.13,.6,.66,{lp:600})},
+  /* LE mat : la piece claque, l'air se vide, le roi s'ecrase, rebondit, et tout se verrouille */
+  mat(t,h=.9){sort(.7);const i=t+h;j('coup',t,1.1,.84);j('boisl',t,.7,.95);j('planche',t,.6,.9);j('metal',t,.25,1.1);
+   if(h>.5)j('aspire',i-.5,.5,1/J*1.1,{hp:180,rv:.3});
+   j('grave',i,1.1,.85,{rv:.3});j('sourd',i,.9,.9);j('boisl',i,1,.76);j('planche',i,1.1,.8,{rv:.6});j('metal',i,.85,.82,{rv:.6});j('livre',i,.9,.72,{rv:.4});j('plaque',i+.004,.45,.8,{rv:.7});
+   j('coup',i+.105,.6,.74,{rv:.4});j('coup',i+.19,.36,.8,{rv:.4});j('coup',i+.245,.2,.86,{rv:.4});
+   const c=i+.43;j('loquet',c,.95,.86,{rv:.7});j('bois',c,.95,1.12,{rv:.5});j('metal',c,.6,1.18,{rv:.5});j('livre',c+.004,.6,1);j('grave',c,.55,1.25);j('jeton',c+.055,.3,.9,{rv:.8})},
+  /* mat subi : pareil, sans le verrou, etouffe */
+  perdu(t,h=.9){sort(.7);const i=t+h;j('coup',t,1,.8);j('boisl',t,.6,.9);j('grave',i,1,.72);j('sourd',i,.9,.8);j('planche',i,1,.62,{lp:900,rv:.5});j('livre',i,.5,.6,{lp:1200});j('coup',i+.12,.4,.62,{lp:1500});j('coup',i+.22,.2,.66,{lp:1300})},
+  nul(t){sort(1);j('livre',t+.04,.7,.85);j('coup',t+.2,.5,.8)},
+  /* casse-tete resolu : tk-CLAC. s = reussites d'affilee, un peu plus tendu a chaque fois */
+  ok(t,s=0){sort(.5);const k=1+Math.min(s,6)*.03,c=t+.095;j('coup',t,.65,1.12*k);j('jeton',t,.22,.95*k);
+   j('bois',c,1.05,1.16*k,{rv:.35});j('metal',c,.72,1.22*k,{rv:.35});j('loquet',c,.72,.98*k,{rv:.6});j('livre',c+.003,.75,1.12*k);j('grave',c,.75,1.2);j('planche',c,.5,1.15*k);j('pile',c+.085,.3,1.05*k,{rv:.7})},
+  /* ouverture finie : trois pieces posees, puis la boite se ferme. p = sans faute, de memoire */
+  ouv(t,p){sort(.5);[0,.095,.18].forEach((d,n)=>j('coup',t+d,.55+n*.14,.92+n*.1,{pn:(n-1)*.35}));const c=t+.3;
+   j('livre',c,1,.88,{rv:.4});j('bois',c,1,.98,{rv:.4});j('planche',c,.8,.95);j('grave',c,.8,1.05);j('metal',c,.5,1);j('loquet',c+.05,.7,.92,{rv:.6});
+   if(p){const u=t+.68;j('aspire',u-.32,.3,1.6,{hp:250});j('grave',u,1.1,.88,{rv:.3});j('sourd',u,.8);j('boisl',u,1,.85);j('bois',u,1,1.02,{rv:.5});j('metal',u,.9,.95,{rv:.6});j('livre',u,.8,.85);j('loquet',u+.004,.9,.84,{rv:.7});j('pluie',u+.09,.42,1,{pn:-.3,rv:.6});j('pile',u+.2,.3,1.1,{pn:.35,rv:.6})}},
+  secoue(t,i=0){sort(1);const g=.6+i*.18;j('planche',t,g,.85+i*.07);j('bois',t,g*.6,.8+i*.06);j('des',t+.02,g*.7,.95+i*.08,{pn:i%2?.25:-.25});j('coup',t+.09,g*.4,1.1)},
+  ouvre(t){sort(.6);j('verrou',t,.7,1,{rv:.4});j('loquet',t+.09,.95,.9,{rv:.5});j('bois',t+.09,.8,1.1);j('porte',t+.12,.75,1.05,{rv:.4});j('grince',t+.13,.22,1.1);j('planche',t+.5,.7,.9,{rv:.4});j('grave',t+.5,.5,1)},
+  tic(t,p=0){sort(.5);j('jeton',t,.42,.9+p*.18);j('bois',t,.24,1.5+p*.25)},
+  trouve(t,r=0){sort(.4);j('grave',t,1.05,.95-r*.04,{rv:.3});j('bois',t,1.05,1.05,{rv:.4});j('metal',t,.85,1-r*.03,{rv:.5});j('loquet',t,.8,.92,{rv:.6});j('livre',t,.8,.95);if(r)j('boisl',t,.9,.85);if(r>1){j('sourd',t,1,.85);j('plaque',t,.55,.85,{rv:.8})}for(let n=0;n<=r+1;n++)j(n%2?'pile':'pluie',t+.1+n*.13,.42-n*.04,.95+n*.05,{pn:n%2?.45:-.45,rv:.6})},
+  clic(t,p=1){sort(1.2);j('clic',t,.2,p);j('coup',t,.1,1.5*p)}}}
+/* les enregistrements arrivent apres l'affichage, et sont lus au premier geste */
+let SB=null,SK=null;const sLoad=()=>SB||(SB=fetch('sons.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{SB=null;return null}));
+async function sBank(x){const J=await sLoad();if(!J)return null;const o={};await Promise.all(Object.keys(J).map(async k=>{o[k]=(await Promise.all(J[k].map(async t=>{try{const s=atob(t),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);const b=await new Promise((y,n)=>{const p=x.decodeAudioData(a.buffer,y,n);if(p&&p.then)p.then(y,n)}),d=b.getChannelData(0);let m=0,q=0;for(const v of d)m=Math.max(m,Math.abs(v));/* saute le silence ajoute par le format */if(k!='aspire')while(q<d.length&&Math.abs(d[q])<m*.05)q++;return{b,o:Math.max(0,q/b.sampleRate-.002)}}catch(e){return null}}))).filter(Boolean)}));return o}
+setTimeout(()=>{if(VOL)sLoad()},2500);
 let VOL=.7,SX=null,SE=null,sTm=0;try{const v=localStorage.getItem('son');if(v!==null&&isFinite(v))VOL=Math.max(0,Math.min(1,+v))}catch(e){}
-function sWake(){if(!VOL)return;try{if(!SX){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;SX=new C({latencyHint:'interactive'});SE=Son(SX,VOL**1.4)}if(SX.state!='running')SX.resume().catch(()=>{});clearTimeout(sTm);sTm=setTimeout(()=>{if(SX&&SX.state=='running')SX.suspend().catch(()=>{})},25000)}catch(e){}}
+function sWake(){if(!VOL)return;try{if(!SX){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;SX=new C({latencyHint:'interactive'});const X=SX;sBank(X).then(b=>{if(b)SE=Son(X,VOL**1.4,b);else throw 0}).catch(()=>{SX=null;X.close&&X.close()})}if(SX.state!='running')SX.resume().catch(()=>{});clearTimeout(sTm);sTm=setTimeout(()=>{if(SX&&SX.state=='running')SX.suspend().catch(()=>{})},25000)}catch(e){}}
 /* retard en secondes, puis les reglages du son */
 function snd(k,dl=0,...a){if(!VOL||!SE||document.hidden)return;try{if(SX.state!='running'){SX.resume().catch(()=>{});if(SX.state=='suspended'&&SX.currentTime==0&&!navigator.userActivation?.hasBeenActive)return}SE[k](SX.currentTime+.012+dl,...a)}catch(e){}}
-function setVol(v){VOL=v;try{localStorage.setItem('son',v)}catch(e){}if(SE)SE.out.gain.setTargetAtTime(v**1.4,SX.currentTime,.02);sWake()}
+function setVol(v){VOL=v;try{localStorage.setItem('son',v)}catch(e){}if(SE)SE.out.gain.setTargetAtTime(v**1.4*.86,SX.currentTime,.02);sWake()}
 const buzz=p=>{try{if(VOL&&!calm()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 addEventListener('pointerdown',sWake,{capture:true,passive:true});addEventListener('keydown',sWake,{capture:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SX&&SX.state=='running')SX.suspend().catch(()=>{})});
@@ -66,7 +61,7 @@ function sMove(g,l,a,w){if(!l||!a[l.from]||!w[l.to]||w[l.from]||a[l.from][0]!=w[
 /* une reussite s'affiche : ouverture, probleme, lecon, gaffe corrigee */
 function sWin(){if(B.g&&B.g.in_checkmate()){A.st=(A.st||0)+1;return}const o=/^#o-/.test(location.hash),p=o&&/Sans faute/.test($('#panel').textContent);if(o)snd('ouv',.14,p?1:0);else{snd('ok',.14,A.st||0);A.st=(A.st||0)+1}buzz(p?[25,40,25,40,50]:[20,30,30])}
 const sicon=()=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/>${VOL?'<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>':'<path d="M16 9.500l5 5M21 9.500l-5 5"/>'}</svg>`;
-const sSet=()=>`<h2 class="sec">Sons</h2><div class="vol"><button id="snm" class="mu" aria-pressed="${!VOL}" aria-label="Couper le son">${sicon()}</button><label for="snv" class="vh">Volume</label><input type="range" id="snv" min="0" max="100" value="${Math.round(VOL*100)}"></div><div class="chips mu" id="sne">${[['mat','Le mat'],['ok','Un problème'],['ouv','Une ouverture'],['prise','Une prise']].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`;
+const sSet=()=>`<h2 class="sec">Sons</h2><div class="vol"><button id="snm" class="mu" aria-pressed="${!VOL}" aria-label="Couper le son">${sicon()}</button><label for="snv" class="vh">Volume</label><input type="range" id="snv" min="0" max="100" value="${Math.round(VOL*100)}"></div><div class="chips mu" id="sne">${[['mat','Le mat'],['ok','Un problème'],['ouv','Une ouverture'],['prise','Une prise']].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div><p class="foot">Pièces enregistrées par <a href="https://github.com/shaack/chess-console" target="_blank" rel="noopener">Stefan Haack</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, sons retouchés). Autres sons : <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> (CC0).</p>`;
 function sBind(){let bk=VOL||.7;const up=()=>{$('#snm').innerHTML=sicon();$('#snm').setAttribute('aria-pressed',!VOL);$('#snv').value=Math.round(VOL*100)};$('#snv').oninput=e=>{setVol(e.target.value/100);if(VOL)bk=VOL;$('#snm').innerHTML=sicon()};$('#snv').onchange=()=>{sWake();snd('pas',.03,2)};$('#snm').onclick=()=>{setVol(VOL?0:bk);up();snd('pas',.05,4)};$('#sne').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(!VOL){setVol(bk);up()}snd(b.dataset.k,.05,...(b.dataset.k=='ouv'?[1]:b.dataset.k=='mat'?[.9]:b.dataset.k=='ok'?[2]:[]))}}
 
 /* ==== coffret : le nouveau set est dedans ==== */

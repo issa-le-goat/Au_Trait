@@ -14,7 +14,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Leçons** : quoi faire après l'ouverture, et comment mater
 - **Tes gaffes** : tes erreurs reviennent en exercices
 - **Ton cavalier** : il se dessine trait par trait quand tu montes de niveau
-- **Des sons** fabriqués dans l'appli, avec une note qui monte à chaque bon coup et un vrai final pour le mat
+- **Des sons enregistrés** : vraies pièces sur un échiquier, hauteur qui varie à chaque coup
 - **Un coffret à ouvrir** à chaque niveau, avec un nouveau set d'échiquier dedans
 - 50 sets d'échiquier à débloquer, 6 thèmes de couleurs et un mode sur mesure
 - Un mode léger pour les vieux téléphones
@@ -64,6 +64,8 @@ Il faut Python 3 et Node. Le dossier `sources/site/` contient ce qui rend l'appl
 | Règles du jeu, chess.js | Jeff Hlywa | BSD, voir `sources/licences/chessjs.txt` |
 | Moteur Stockfish 10, [version JavaScript](https://github.com/nmrugg/stockfish.js) | L'équipe Stockfish, Nathan Rugg | GPL v3, voir `stockfish-licence.txt` |
 | Pièces classiques | Colin M.L. Burnett | BSD |
+| Sons des pièces, retouchés | [Stefan Haack, chess-console](https://github.com/shaack/chess-console) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) |
+| Autres sons (chocs, loquets, jetons) | [Kenney](https://kenney.nl) | CC0 |
 | Problèmes | Base ouverte de Lichess | CC0 |
 | Polices Gabarito et Figtree | Google Fonts | OFL |
 

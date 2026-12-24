@@ -9,3 +9,4 @@
 .cfp{position:absolute;left:50%;top:50%;border-radius:2px;z-index:2;pointer-events:none}
 @media(max-height:560px){.cfo,.cfw{width:150px;margin-top:12px}.cfz{margin-top:10px}.cof .two{margin-top:12px}}
 .cof .two button:not(.pri):hover{background:var(--z5)!important;color:#fff}
+#list .foot a{color:var(--zl)}

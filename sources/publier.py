@@ -1,6 +1,7 @@
 """Transforme la page construite en site installable, a la racine du depot."""
-import hashlib, json, os, re
+import hashlib, json, os, re, shutil
 R = '../'
+shutil.copy('studio/sons.json', R + 'sons.json')
 h = open('studio/maquette/index.html').read()
 i = h.index('</style>\n<svg width') + len('</style>')
 tete = '''<!doctype html>
@@ -59,7 +60,7 @@ json.dump({
         {'src': 'logo/ecran-1.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': "L'accueil"},
         {'src': 'logo/ecran-2.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': 'Une leçon'}],
 }, open(R + 'manifest.webmanifest', 'w'), ensure_ascii=False, indent=2)
-base = ['./', 'installer.js', 'manifest.webmanifest', 'problemes.json', 'logo/icone.svg', 'logo/icone-180.png', 'logo/icone-192.png', 'logo/icone-512.png'] + ['polices/' + f for f in sorted(os.listdir(R + 'polices'))]
+base = ['./', 'installer.js', 'manifest.webmanifest', 'problemes.json', 'sons.json', 'logo/icone.svg', 'logo/icone-180.png', 'logo/icone-192.png', 'logo/icone-512.png'] + ['polices/' + f for f in sorted(os.listdir(R + 'polices'))]
 lourd = sorted(f for f in os.listdir(R) if f.startswith('tb-')) + ['stockfish.asm.js', 'stockfish-licence.txt']
 e = hashlib.sha256()
 for f in ['index.html'] + base[1:] + lourd: e.update(open(R + f, 'rb').read())

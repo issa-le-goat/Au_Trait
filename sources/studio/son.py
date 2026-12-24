@@ -31,3 +31,4 @@ if 'id="tsb"' in h:
 i=h.index('</style>\n<svg width');h=h[:i]+open('studio/son.css').read()+(".tst #tsc{grid-column:1/-1;justify-self:start}.tst #tsb{justify-self:end}\n" if 'id="tsc"' in h else '')+h[i:]
 r("on débloque 50 sets d'échiquier avec de l'expérience","on débloque 50 sets d'échiquier en ouvrant un coffret à chaque niveau, avec des sons à chaque coup et à chaque mat")
 open('studio/app.html','w').write(h)
+import shutil;shutil.copy('studio/sons.json','studio/maquette/sons.json')
