@@ -31,4 +31,12 @@ r("CATS.find(x=>x[0]==z.c)[1]],'Cinq problèmes']","'Thème surprise'],'Cinq pro
 # a l'ouverture, la carte de reprise attendait la fin de l'animation et restait sur la premiere lecon
 r(".then(()=>{if(/^#(p|c|d|r)/.test(location.hash)||",".then(()=>{const maj=()=>{const I=$('#intro');if(I&&I.dataset.o)return setTimeout(maj,300);if(/^#(p|c|d|r)/.test(location.hash)||")
 r("scrollY<40&&!$('#intro')&&!(location.hash.length<2&&!(P.last&&P.last.p)&&!Object.keys(P.p).length)))route()});","scrollY<40&&!(location.hash.length<2&&!(P.last&&P.last.p)&&!Object.keys(P.p).length)))route()};maj()});")
+# 4. pendant qu'on doit jouer un coup, aucun bouton bleu : l'action, c'est l'echiquier
+r("['Avancer',()=>{if(turn){ply++;msg='';draw()}},'pri',!turn]","['Avancer',()=>{if(turn){ply++;msg='';draw()}},'',!turn]")
+r("()=>{hint++;help=true;draw()},'pri',hint>1]","()=>{hint++;help=true;draw()},'',hint>1]")
+r("['Indice',hint,'pri',busy||!my]","['Indice',hint,'',busy||!my]")
+r("['Indice',()=>{helped=true;hint=w[0];draw()},'pri']","['Indice',()=>{helped=true;hint=w[0];draw()}]",2)
+r("()=>{hint++;miss=1;draw()},'pri',hint>1||busy]","()=>{hint++;miss=1;draw()},'',hint>1||busy]")
+r("['Indice',()=>{hint=b[0].m;draw()},'pri'","['Indice',()=>{hint=b[0].m;draw()},''")
+r("go(LESS[i+1]?'l-'+(i+1):'mats'):playL(i,j+1),'pri',!ok]","go(LESS[i+1]?'l-'+(i+1):'mats'):playL(i,j+1),ok?'pri':'',!ok]")
 open('studio/app.html','w').write(h)
