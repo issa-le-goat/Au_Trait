@@ -1,0 +1,64 @@
+{
+  "id": "./",
+  "name": "Au trait",
+  "short_name": "Au trait",
+  "lang": "fr",
+  "dir": "ltr",
+  "description": "Apprends les échecs coup par coup.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111217",
+  "theme_color": "#111217",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "logo/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo/icone-android.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Problèmes",
+      "url": "./#problemes"
+    },
+    {
+      "name": "Jouer",
+      "url": "./#jouer"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "logo/ecran-1.png",
+      "sizes": "780x1560",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "L'accueil"
+    },
+    {
+      "src": "logo/ecran-2.png",
+      "sizes": "780x1560",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Une leçon"
+    }
+  ]
+}

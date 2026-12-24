@@ -17,6 +17,15 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - 50 sets d'échiquier à débloquer, 6 thèmes de couleurs et un mode sur mesure
 - Un mode léger pour les vieux téléphones
 
+## L'installer sur ton téléphone
+
+Ouvre l'adresse du site sur ton téléphone, puis touche **Installer** sur l'accueil. L'appli te guide.
+
+- **Android** : Chrome propose l'installation directement.
+- **iPhone** : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».
+
+Une fois ouverte une première fois avec du réseau, elle marche ensuite sans internet.
+
 ## La lancer sur ton ordinateur
 
 ```bash
@@ -31,7 +40,7 @@ Le site est fait de simples fichiers, sans serveur. Avec GitHub Pages : **Settin
 
 ## Ce qui ne marche pas encore hors de Claude
 
-La progression est gardée dans le navigateur. La sauvegarde en ligne, le classement entre joueurs et l'enregistrement des images de parties utilisent des fonctions de Claude : il faudra les remplacer pour une vraie sortie. En attendant, un code de transfert (dans Profil) permet de changer d'appareil.
+La progression est gardée sur l'appareil. La sauvegarde en ligne et le classement entre joueurs utilisent des fonctions de Claude : il faudra un serveur pour les remplacer. En attendant, un code de transfert (dans Profil) permet de changer d'appareil.
 
 ## Modifier l'appli
 
@@ -44,7 +53,7 @@ pip install playwright && playwright install chromium
 bash construire.sh
 ```
 
-Il faut Python 3 et Node. `sources/studio/logo.py`, qui refait les images du logo, demande en plus `fonttools` et la police Gabarito.
+Il faut Python 3 et Node. Le dossier `sources/site/` contient ce qui rend l'appli installable. `sources/studio/logo.py`, qui refait les images du logo, demande en plus `fonttools` et la police Gabarito.
 
 ## Merci à
 
