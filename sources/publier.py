@@ -14,6 +14,13 @@ tete = '''<!doctype html>
 <meta property="og:title" content="Au trait">
 <meta property="og:description" content="Apprends les échecs coup par coup. Gratuit.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://issa-le-goat.github.io/Au_Trait/">
+<meta property="og:image" content="https://issa-le-goat.github.io/Au_Trait/logo/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un cavalier d'échecs blanc à côté du nom Au trait">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/icone-180.png">
