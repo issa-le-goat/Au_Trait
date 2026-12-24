@@ -12,10 +12,13 @@
   const safari = ios && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|TikTok|musical_ly|Snapchat/.test(navigator.userAgent);
   const dansAppli = /Instagram|FBAN|FBAV|TikTok|musical_ly|Snapchat/.test(navigator.userAgent);
 
+  /* rien a installer tant que la premiere lecon n'est pas finie */
+  const fini = () => { try { const p = JSON.parse(localStorage.getItem('atelier')) || {}; return Object.keys(p.o || {}).length + Object.keys(p.ls || {}).length > 0 } catch (e) { return false } };
+
   const poser = () => {
     const c = document.querySelector('#list .home ~ .g .cont') || document.querySelector('#list .cont');
     if (!c || !document.querySelector('.home') || document.querySelector('#pose') || lu() === 'non') return;
-    if (!(invite || ios || android)) return;
+    if (!(invite || ios || android) || !fini()) return;
     const d = document.createElement('div');
     d.id = 'pose';
     d.innerHTML = '<img src="logo/icone-180.png" alt="" width="52" height="52"><span><b>Mets Au trait sur ton téléphone</b><small>Une vraie icône, en plein écran, même sans internet.</small></span><button class="go">Installer</button><button class="nn">Non merci</button>';

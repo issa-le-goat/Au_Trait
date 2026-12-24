@@ -39,4 +39,12 @@ r("['Indice',()=>{helped=true;hint=w[0];draw()},'pri']","['Indice',()=>{helped=t
 r("()=>{hint++;miss=1;draw()},'pri',hint>1||busy]","()=>{hint++;miss=1;draw()},'',hint>1||busy]")
 r("['Indice',()=>{hint=b[0].m;draw()},'pri'","['Indice',()=>{hint=b[0].m;draw()},''")
 r("go(LESS[i+1]?'l-'+(i+1):'mats'):playL(i,j+1),'pri',!ok]","go(LESS[i+1]?'l-'+(i+1):'mats'):playL(i,j+1),ok?'pri':'',!ok]")
+# 5. nouveau joueur : une seule chose a faire, la premiere lecon
+r("function homeO(){","""const neuf=()=>!Object.keys(P.o).length&&!Object.keys(P.p).length&&!Object.keys(P.m).length&&!Object.keys(P.ls||{}).length&&!Object.keys(P.bw||{}).length&&!P.game;
+function homeO(){""")
+r("const o=OPENINGS[0];return{go:'o-'+o.id+'-0'","const o=OPENINGS.find(o=>o.id==ORD[P.lvl||0][0])||OPENINGS[0];return{go:'o-'+o.id+'-0'")
+i=h.index("function homeO(){");j=h.index('<h2 class="sec">Ouvertures</h2>',i);k=h.index("${(n=>n?`<button class=\"rv\"",i)
+h=h[:k]+"${neuf()?`<div id=\"kc\"><div class=\"co big0\">${kavi('ok','in')}<p class=\"bul\"><b>Salut, moi c'est Kavi, ton coach.</b> On commence par là : cinq minutes, et tu sais quoi jouer dès le premier coup. Le reste arrive juste après.</p></div></div>`:`"+h[k:j]+"`}"+h[j:]
+r('<button class="act" id="rnd">Réviser au hasard</button>',"${neuf()?'':'<button class=\"act\" id=\"rnd\">Réviser au hasard</button>'}")
+r(" $('#rnd').onclick="," if($('#rnd'))$('#rnd').onclick=")
 open('studio/app.html','w').write(h)
