@@ -4,10 +4,13 @@ def r(a,b,n=1):
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 i=h.index("const B={flip:false");a=h.index("  b.append(this.o);let d=null;",i);z=h.index(" pick(s){this.sel=s;this.paint()},",a)
 h=h[:a]+open('studio/plateau.js').read()+h[z:]
-r("tap(s){if(!this.on)return;","tap(s){if(!this.on){if(!this.pc)return;if(this.sel&&this.pm.length<12&&this.pre(this.sel).some(m=>m.to==s)){this.pm.push({f:this.sel,t:s});this.sel=null;this.ghost();this.paint();snd('tic',0,.2);return}const p=this.virt()[s];return this.pick(p&&p.k[0]==this.pc?s:null)}")
+r("tap(s){if(!this.on)return;","tap(s){if(!this.on){if(!this.pc)return;if(this.sel&&this.pm.length<12&&this.pre(this.sel).some(m=>m.to==s)){const f=this.sel,p=this.virt()[f];if((this.vk.get(p)||p.k)[1]=='P'&&/[18]/.test(s[1])){this.sel=null;this.paint();return this.askP(f,s)}return this.plan(f,s)}const p=this.virt()[s];return this.pick(p&&p.k[0]==this.pc?s:null)}")
+r("ask(f,s,cb){const g=this.g,","ask(f,s,cb,col,then){const g=this.g,")
+r('href="#${H(g.turn()+k.toUpperCase())}"','href="#${H((col||g.turn())+k.toUpperCase())}"')
+r("d.remove();cb(g.moves(","d.remove();if(then)return then(b.dataset.k);cb(g.moves(")
 # affichage d'une position
 r(" show(g,last,on){document.querySelector('.pro')?.remove();this.g=g;this.on=on||null;this.sel=null;"," show(g,last,on,pre){document.querySelector('.pro')?.remove();const s0=this.pc?this.sel:null,fn=g.fen();if(fn!=this.fn&&!this.pc)this.mk=[];this.fn=fn;this.g=g;this.on=on||null;this.pc=on?null:pre||null;if(!on&&!pre)this.pm=[];for(const s in this.ps)this.ps[s].e.style.visibility='';this.sel=null;")
-r("this.nc=1;this.arr=[];this.cells=[];this.paint()},","this.nc=1;this.arr=[];this.cells=[];this.ghost();if(s0&&(this.on||this.pc)){const p=(this.pc?this.virt():this.ps)[s0];if(p&&p.k[0]==(this.on?g.turn():this.pc))this.sel=s0}this.paint();this.fire()},")
+r("this.nc=1;this.arr=[];this.cells=[];this.paint()},","this.nc=1;this.arr=[];this.cells=[];this.ghost();if(s0&&(this.on||this.pc)){const p=(this.pc?this.virt():this.ps)[s0];if(p&&p.k[0]==(this.on?g.turn():this.pc))this.sel=s0}this.paint();const pq=this.pq;this.pq=null;if(pq&&this.pc)this.askP(pq.f,pq.s);else if(pq&&this.on&&!this.pm.length&&this.legal(pq.f).some(m=>m.to==pq.s))this.ask(pq.f,pq.s,this.on);else this.fire()},")
 r("paint(){const c=(s,f,o)=>","paint(){if(!this.g)return;const c=(s,f,o)=>")
 r("if(this.sel)h+=c(this.sel,'#ffd23f',.8);","for(const m of this.pm){h+=c(m.f,'#eb4b3d',.62)+c(m.t,'#eb4b3d',.82)}for(const m of[...this.mk,...this.lv?[this.lv]:[]])if(m.f==m.t)h+=c(m.f,m.c,.8);if(this.sel)h+=c(this.sel,'#ffd23f',.8);")
 r("  if(this.sel)for(const m of this.legal(this.sel)){const[x,y]=ct(m.to);h+=this.ps[m.to]?","  const VV=this.pc?this.virt():this.ps;if(this.sel)for(const m of this.legal(this.sel)){const[x,y]=ct(m.to);h+=VV[m.to]?")
