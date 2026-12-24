@@ -53,4 +53,9 @@ a='<h2 class="sec">Ouvertures</h2><div class="seg"';j=h.index(a,i);h=h[:j]+'</di
 a="Ta progression reste sur cet appareil.</p></div></div>`);";j=h.index(a,i);h=h[:j]+"Ta progression reste sur cet appareil.</p></div></div></div>`);"+h[j+len(a):]
 css("""@media(min-width:1000px){.home>.in,.h2c{max-width:1200px}.h2c{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 48px;align-items:start}.home .in{min-height:340px}.hr{margin-top:-62px;position:relative;z-index:2}.hr .seg{margin-top:14px;max-width:460px}#list .hr .grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));padding-block:14px}#list .hl .cont{grid-template-columns:92px minmax(0,1fr) 48px;padding:14px}}
 """)
+# 8. en partie sur grand ecran, la liste des coups est dans la colonne de droite
+r("$('#play').style.cssText='';","$('#play').style.cssText='';$('#play').classList.toggle('pt',location.hash=='#partie');")
+r("if(on)s.scrollLeft=on.offsetLeft-s.clientWidth/2}","s.classList.toggle('nr',g0turn=='b');if(on){s.scrollLeft=on.offsetLeft-s.clientWidth/2;const a=on.getBoundingClientRect(),b=s.getBoundingClientRect();s.scrollTop+=a.top-b.top-(s.clientHeight-a.height)/2}}")
+css("""@media(min-width:1000px) and (min-height:560px){.pt #moves{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 8px;height:33%;max-height:250px;padding-block:8px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--z5) transparent}.pt #moves.nr button:first-child{grid-column:2}.pt #moves button{text-align:left;font-size:16px;min-height:36px;padding:6px 12px;border-radius:10px;opacity:1}.pt #moves .on{background:var(--za);color:var(--zi)}.pt #moves:empty::before{content:"Les coups s'affichent ici.";grid-column:1/-1;color:var(--zs);font-size:15px;padding:6px 0}}
+""")
 open('studio/app.html','w').write(h)
