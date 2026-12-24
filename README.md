@@ -14,6 +14,8 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Leçons** : quoi faire après l'ouverture, et comment mater
 - **Tes gaffes** : tes erreurs reviennent en exercices
 - **Ton cavalier** : il se dessine trait par trait quand tu montes de niveau
+- **Des sons** fabriqués dans l'appli, avec une note qui monte à chaque bon coup et un vrai final pour le mat
+- **Un coffret à ouvrir** à chaque niveau, avec un nouveau set d'échiquier dedans
 - 50 sets d'échiquier à débloquer, 6 thèmes de couleurs et un mode sur mesure
 - Un mode léger pour les vieux téléphones
 
