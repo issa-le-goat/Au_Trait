@@ -3,6 +3,9 @@ h=open('studio/app.html').read()
 def r(a,b,n=1):
     global h
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
+def css(x):
+    global h
+    i=h.index('</style>\n<svg width');h=h[:i]+x+h[i:]
 # 1. aucun texte ne cite une couleur qui change avec le theme
 r("vers ${last.to}, est en jaune.","vers ${last.to}, est surligné.")
 r("Les cases bleues montrent sa cage","Les cases surlignées montrent sa cage")
@@ -23,4 +26,6 @@ i=h.index("function pageC([c,n,d]){");j=h.index("\nfunction pageM(",i);assert h[
 r("p.c=='celebres'&&p.id?p.t:`${cat[1]}, n° ${no+1}`","p.c=='celebres'&&p.id?p.t:P.last.c?`${cat[1]}, n° ${no+1}`:'Problème'")
 r("A.mix?'problemes':'c-'+p.c);B.flip","A.mix||!P.last.c?'problemes':'c-'+p.c);B.flip")
 r("p.th.startsWith('Mat')&&!A.mix?p.th","p.th.startsWith('Mat')&&P.last.c?p.th")
+# le programme du jour ne donne plus le theme de ses problemes
+r("CATS.find(x=>x[0]==z.c)[1]],'Cinq problèmes']","'Thème surprise'],'Cinq problèmes']")
 open('studio/app.html','w').write(h)
