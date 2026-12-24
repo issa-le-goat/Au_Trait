@@ -9,7 +9,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 ## Ce qu'il y a dedans
 
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
-- **Problèmes** : 493 positions, du facile au bien tordu
+- **Problèmes** : 733 positions, du facile au bien tordu
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
 - **Leçons** : quoi faire après l'ouverture, et comment mater
@@ -63,6 +63,8 @@ bash construire.sh
 ```
 
 Il faut Python 3 et Node. Le dossier `sources/site/` contient ce qui rend l'appli installable. `sources/studio/logo.py`, qui refait les images du logo, demande en plus `fonttools` et la police Gabarito.
+
+Pour ajouter des problèmes faciles depuis la base ouverte de Lichess : `python3 outils/ajouter_faciles.py lichess_db_puzzle.csv 200`, puis `node outils/verifier.js` (il faut `pip install chess`). Les défis tirent dans `studio/duels.json`, qui ne doit pas changer : sinon les anciens codes donneraient d'autres problèmes.
 
 ## Merci à
 
