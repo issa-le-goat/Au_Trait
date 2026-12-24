@@ -3623,9 +3623,12 @@ const pv=i=>{const f=SETS[i][4],h=k=>f=='c'?k:f+k;return`<span class="pv fix" st
 const kavi=(m='ok',c='')=>`<svg class="kv0 kch ${c}" viewBox="0 0 48 48" aria-hidden="true"><circle class="kb" cx="24" cy="24" r="22.500" fill="#1b1e27" stroke="var(--co)" stroke-width="2"/><use href="#lK" x="13" y="5.500" width="22" height="37" style="--lf:var(--zi);--ls:var(--za)"/>${m=='yes'?'<circle cx="39" cy="39" r="8" fill="#0b6b50" stroke="#fff" stroke-width="1.500"/><path d="M35.300 39.200l2.700 2.700 4.800-5.300" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>':m=='oups'?'<circle cx="39" cy="39" r="8" fill="#c22a1c" stroke="#fff" stroke-width="1.500"/><path d="M39 34.800v4.600M39 42.800v.1" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>':''}</svg>`;
 const YES=['Propre !','Voilà, ça c\'est du jeu.','Tu progresses, ça se voit.','Exactement l\'idée.','Joli coup d\'œil !','On garde ce rythme.'],NOP=['Pas grave, regarde ce que l\'autre répond.','Presque. Cherche d\'abord les échecs.','On respire, et on reprend.','C\'est en se trompant qu\'on retient.','Compte les attaquants avant de jouer.'];
 const pick=a=>a[Math.random()*a.length|0];
+/* conseils de calcul pour les problemes, le plan pour les ouvertures, neutre ailleurs */
+const NOO=['Pas celui-là. Repense au plan.','Autre coup, autre plan.','Il a l\'air bien, mais il ne suit pas l\'idée.','Pas si vite, on a un plan à suivre.','Même les grands maîtres révisent celui-là.'],NON=['On respire, et on reprend.','C\'est en se trompant qu\'on retient.','Pas grave, on le refait.'];
+const nope=()=>{const m=location.hash.match(/^#([a-z])-(\d+)?/)||[],p=m[1]=='p'&&PUZZLES[m[2]];return m[1]=='o'?NOO:p&&p.c!='pion'?NOP:NON};
 let mood='ok';
 function coach(){const p=$('#panel');if(!p||p.querySelector('.co')){speak();return}const w=p.querySelector('h2.good'),a=p.querySelector(':scope>.ask'),y=[...p.querySelectorAll(':scope>.say')],m=w?'yes':mood;mood='ok';if(!w&&!a&&!y.length&&m!='oups')return;const d=document.createElement('div'),u=document.createElement('div');d.className='co';d.innerHTML=kavi(m,'in');u.className='bul';d.append(u);
- if(m=='oups'||w){const t=document.createElement('p');t.textContent=pick(w?YES:NOP);u.append(t)}
+ if(m=='oups'||w){const t=document.createElement('p');t.textContent=pick(w?YES:nope());u.append(t)}
  if(y.length&&!w){y[0].before(d);u.append(...y)}else if(!u.firstChild&&a){a.replaceWith(d);u.replaceWith(a);a.classList.add('bul')}else if(w||!y.length)p.prepend(d);else y[0].before(d);speak()}
 /* voix du telephone */
 const SPK={R:'roi ',D:'dame ',T:'tour ',F:'fou ',C:'cavalier '};let sp0='';
@@ -4230,14 +4233,14 @@ function playO(o,vi,mode){A.next=null;const v=o.vars[vi],L=v.mv,key=o.id+'-'+vi,
    const nx=o.vars[vi+1]?()=>go(`o-${o.id}-${vi+1}`):null;
    ctl([...(A.rev?[[A.rev.length?'Révision suivante':'Terminer',nextRev,'pri']]:[]),['Revoir',()=>playO(o,vi,'learn')],['Jouer la suite',()=>{A.from={o:o.id,n:vi};go('jouer')}],[good?'Refaire de mémoire':'Jouer de mémoire',()=>playO(o,vi,'test'),good?'':'pri'],...(nx?[['Variante suivante',nx,good?'pri':'']]:[])]);$('#panel').scrollTop=0;return}
   if(turn){const m=new Chess(g.fen()).move(L[ply][0]);if(mode=='learn'||hint>1){B.arrow([m.from,m.to])}else if(hint)B.arrow([m.from]);
-   h+=msg+`<p class="ask">${mode=='learn'||hint>1?`À toi : joue ${fr(L[ply][0])}, de ${m.from} vers ${m.to}.`:'À toi de jouer.'}</p>`;
+   if(msg)h=msg;h+=`<p class="ask">${mode=='learn'||hint>1?`À toi : joue ${fr(L[ply][0])}, de ${m.from} vers ${m.to}.`:'À toi de jouer.'}</p>`;
    if(mode=='test'&&hint)h+=`<p class="say o">Indice : ${L[ply][1]}</p>`}
   else{h+='<p class="say o">L\'adversaire joue…</p>';wait(()=>{ply++;draw()},ply?1100:700)}
   $('#panel').innerHTML=h;
   ctl([['Reculer',()=>{T++;ply=Math.max(0,ply-(mine(ply)?2:1));if(!mine(ply)&&ply)ply--;msg='';hint=0;draw()},'',ply<1||(me=='b'&&ply<2)],mode=='learn'?['Avancer',()=>{if(turn){ply++;msg='';draw()}},'pri',!turn]:['Indice',()=>{if(!hint)err++;hint++;draw()},'',!turn||hint>1],[mode=='learn'?'De mémoire':'Avec flèches',()=>playO(o,vi,mode=='learn'?'test':'learn')]])}
  function played(m){if(m.san==L[ply][0]){ply++;msg='';hint=0;tries=0;if(mode=='test'&&ply<L.length)snd('pas',.05,ply>>1);return draw()}
   err++;tries++;B.shake();const pre=L.slice(0,ply).map(x=>x[0]).join(' '),alt=o.vars.find(w=>w!=v&&w.mv.slice(0,ply).map(x=>x[0]).join(' ')==pre&&w.mv[ply]&&w.mv[ply][0]==m.san);
-  msg=alt?`<p><b>${fr(m.san)}</b> est jouable : c'est la variante « ${alt.name} ». Ici, on étudie un autre coup.</p>`:`<p><b>${fr(m.san)}</b> n'est pas le coup de cette variante.</p>`;if(tries>1&&mode=='test')hint=2;draw()}
+  if(tries>1&&mode=='test')hint=2;msg=`<p class="say"><b>${fr(m.san)}</b> ${alt?`se joue aussi : c'est la variante « ${alt.name} ». Ici, on étudie un autre coup.`:"n'est pas le coup de cette variante."}</p>${mode=='test'&&hint?'':`<p class="say">Voici l'idée. ${L[ply][1]}</p>`}`;draw()}
  draw()}
 
 /* problèmes */
