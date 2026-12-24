@@ -50,7 +50,7 @@ Il faut Python 3 et Node. `sources/studio/logo.py`, qui refait les images du log
 
 | Élément | Auteur | Licence |
 |---|---|---|
-| Règles du jeu, chess.js | Jeff Hlywa | BSD, voir `chessjs-licence.txt` |
+| Règles du jeu, chess.js | Jeff Hlywa | BSD, voir `sources/licences/chessjs.txt` |
 | Moteur Stockfish 10, [version JavaScript](https://github.com/nmrugg/stockfish.js) | L'équipe Stockfish, Nathan Rugg | GPL v3, voir `stockfish-licence.txt` |
 | Pièces classiques | Colin M.L. Burnett | BSD |
 | Problèmes | Base ouverte de Lichess | CC0 |
