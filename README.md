@@ -45,6 +45,12 @@ Le site est fait de simples fichiers, sans serveur. Avec GitHub Pages : **Settin
 
 La progression est gardée sur l'appareil. La sauvegarde en ligne et le classement entre joueurs utilisent des fonctions de Claude : il faudra un serveur pour les remplacer. En attendant, un code de transfert (dans Profil) permet de changer d'appareil.
 
+## Ce que l'appli garde
+
+Tout reste dans le navigateur : la progression, les réglages, et un petit journal (500 lignes, 90 jours) qui note quand une leçon, un problème, une partie ou une révision est finie. Il ne contient ni pseudo ni texte saisi, et il s'efface depuis **Profil → Confidentialité**.
+
+Rien n'est envoyé. Un envoi est prévu dans `sources/studio/journal.js`, mais il ne fait rien tant que `MESURE_URL` est vide, et il demanderait d'abord l'accord du joueur.
+
 ## Modifier l'appli
 
 Ne modifie pas `index.html` à la main, il est fabriqué à partir de `sources/`.
