@@ -1,0 +1,48 @@
+
+/* ===== accueil : palette cobalt ===== */
+body:has(#list:not([hidden]) .home){--m1:color-mix(in srgb,var(--M) 9%,#fff);--k1:color-mix(in srgb,var(--M) 34%,#0b0b12);--bg:light-dark(#fff,color-mix(in srgb,var(--M) 13%,#08080d));--ink:light-dark(color-mix(in srgb,var(--M) 34%,#07070c),#f5f3f5);--soft:light-dark(color-mix(in srgb,var(--M) 28%,#4b4c55),#bdbac4);--top:var(--M);--card:light-dark(var(--m1),var(--k1));--line:light-dark(color-mix(in srgb,var(--M) 20%,#fff),color-mix(in srgb,var(--L) 38%,#101018));--pip:var(--line);--acc:light-dark(var(--X),var(--A));--btn:light-dark(var(--M),#f4f0f2);--bti:light-dark(#fff,#0c0a10);--ok:light-dark(var(--M),color-mix(in srgb,var(--L) 55%,#fff));--co:var(--A);--pl:var(--X)}
+body[data-pal=bordeaux]{--M:#8a1232;--L:#cc4264;--X:#650a22;--A:#ffb16b}body[data-pal=noir]{--M:#1b1c21;--L:#565963;--X:#0b0c0f;--A:#ff5a3c}body[data-pal=violet]{--M:#5a2bd6;--L:#8f6bff;--X:#4218ab;--A:#ffc93d}body[data-pal=orange]{--M:#c9420f;--L:#ff8a50;--X:#9c2f06;--A:#ffd34d}body[data-pal=rose]{--M:#c9246a;--L:#ff78ab;--X:#9b154c;--A:#ffd34d}body[data-pal=bleu]{--M:#1c2de0;--L:#5468ff;--X:#1622b4;--A:#ff7a3d}
+:root[style*="#4f8b8d"] #list:not([hidden]):has(.home){--sql:color-mix(in srgb,var(--L) 14%,#fff);--sqd:color-mix(in srgb,var(--L) 88%,#fff)}
+#list .home{background:radial-gradient(110% 90% at 84% 24%,var(--L),transparent 66%),var(--M)}
+#list .home p{color:color-mix(in srgb,var(--M) 6%,#fff)}
+.home .fl{background:conic-gradient(var(--X) 25%,var(--L) 0 50%,var(--X) 0 75%,var(--L) 0) 50% 0/112px 112px}
+body:has(#list:not([hidden]) .home) #ib stop:nth-child(1){stop-color:color-mix(in srgb,var(--L) 16%,#fff)}body:has(#list:not([hidden]) .home) #ib stop:nth-child(3){stop-color:color-mix(in srgb,var(--L) 42%,#fff)}body:has(#list:not([hidden]) .home) #ib stop:nth-child(4){stop-color:color-mix(in srgb,var(--M) 72%,var(--L))}
+body:has(#list:not([hidden]) .home) #iv stop:nth-child(1){stop-color:color-mix(in srgb,var(--L) 16%,#fff)}body:has(#list:not([hidden]) .home) #iv stop:nth-child(3){stop-color:color-mix(in srgb,var(--L) 42%,#fff)}body:has(#list:not([hidden]) .home) #iv stop:nth-child(4){stop-color:color-mix(in srgb,var(--M) 72%,var(--L))}
+#list .home [fill="#031517"]{fill:#08060a}
+#list:has(.home) .kv0 [fill="#4f8b8d"]{fill:var(--L)}#list:has(.home) .kv0 [fill="#0c3a3e"]{fill:var(--X)}
+body:has(#list:not([hidden]) .home) :is(#tabs>*,.sh:not(#intro .sh),.bka){background:color-mix(in srgb,var(--M) 72%,var(--X))}body:has(#list:not([hidden]) .home) #plus.x{background:var(--co)!important}
+body:has(#list:not([hidden]) .home) :is(.pil button:not([aria-current],[data-on]),.qs small,.qs p,.sh input::placeholder,#dw button:not(:hover,:active,:focus-visible) small){color:color-mix(in srgb,var(--M) 14%,#fff)}
+body:has(#list:not([hidden]) .home) #hb::before{background:color-mix(in srgb,var(--M) 72%,var(--X))}
+body:has(#list:not([hidden]) .home) .qs svg{background:var(--L)}
+#list:has(.home) :is(.cont,.it svg){box-shadow:0 16px 34px -16px rgb(12 8 18/.5),0 0 0 1px var(--line)}#list:has(.home) .cont{background:light-dark(#fff,var(--k1))}
+#list:has(.home) .rv{background:color-mix(in srgb,var(--A) 30%,#fff);color:#1d0d08}#list:has(.home) .pips i{background:var(--pip)}#list:has(.home) .pips .v{background:linear-gradient(90deg,var(--ok) 50%,var(--pip) 0)}#list:has(.home) .pips .s{background:var(--ok)}
+body:is(.dw,.hz):has(#list:not([hidden]) .home){background:radial-gradient(90% 60% at 20% 12%,var(--L),transparent 70%),color-mix(in srgb,var(--M) 72%,var(--X))}
+body:has(#list:not([hidden]) .home) .crew::before{background:conic-gradient(color-mix(in srgb,var(--X) 80%,#000) 25%,var(--L) 0 50%,color-mix(in srgb,var(--X) 80%,#000) 0 75%,var(--L) 0) 50% 0/84px 84px}body:has(#list:not([hidden]) .home) #dw .ic{background:var(--L)}
+body:has(#list:not([hidden]) .home) #intro i{background:color-mix(in srgb,var(--M) 72%,var(--X))}body:has(#list:not([hidden]) .home) #intro i.d{background:color-mix(in srgb,var(--M) 84%,var(--L))}body:has(#list:not([hidden]) .home) #intro .sh{background:rgb(6 4 10/.45)}
+body:has(#list:not([hidden]) .home) #ivn stop:nth-child(1){stop-color:color-mix(in srgb,var(--L) 16%,#fff)}body:has(#list:not([hidden]) .home) #ivn stop:nth-child(2){stop-color:#fff}body:has(#list:not([hidden]) .home) #ivn stop:nth-child(3){stop-color:color-mix(in srgb,var(--L) 42%,#fff)}body:has(#list:not([hidden]) .home) #ivn stop:nth-child(4){stop-color:color-mix(in srgb,var(--M) 72%,var(--L))}
+
+/* 60 obsidienne, 30 gris glace, 10 bleu */
+body[data-pal=lin]{--M:#111217;--L:#3a4152;--X:#000;--A:#1f6bff}
+body:has(#list:not([hidden]) .home){color-scheme:light;--bg:#111217;--ink:#fff;--soft:#b3bcc8;--card:#dfe5eb;--line:rgb(255 255 255/.24);--acc:#7db0ff;--pip:#b9c3cf;--btn:#111217;--bti:#fff;--ok:#1f6bff}
+:root[style*="#4f8b8d"] #list:not([hidden]):has(.home){--sql:#f4f7fa;--sqd:#8a9bb3}
+#list .home{background:radial-gradient(70% 85% at 84% 42%,#2b4f9e,#1b2745 50%,transparent 82%),#111217;color:#fff}
+#list .home p{color:#ccd4de}#list .home .xpb{background:rgb(255 255 255/.24)}#list .home .xpb i{background:#1f6bff}
+.home .fl{background:conic-gradient(#07080b 25%,#dfe5eb 0 50%,#07080b 0 75%,#dfe5eb 0) 50% 0/112px 112px}
+#list .home [fill="#031517"]{fill:#000}
+#list:has(.home) :is(.cont,.bul,.seg,.pl,.it){--ink:#111217;--soft:#474f5c;--line:#c3ccd6;--acc:#1450d8;color:var(--ink);background:#dfe5eb}
+#list:has(.home) .bul{box-shadow:none}#list:has(.home) .pl{border-radius:20px;padding:2px 16px}#list:has(.home) .pl button:last-child{border-bottom:0}
+#list:has(.home) .it{display:flex;flex-direction:column;align-self:stretch;padding:8px 8px 14px;border-radius:18px;box-shadow:0 16px 28px -20px rgb(0 30 22/.9)}#list:has(.home) .it svg{box-shadow:none}#list:has(.home) .it>:not(svg){margin-left:5px}#list:has(.home) .grid{gap:14px}
+#list:has(.home) .rv{background:#23262f;color:#fff}#list:has(.home) .rv b{color:#1f6bff}#list:has(.home) .rv small{opacity:1}
+#list:has(.home) .act{color:#fff}
+:is(#list:has(.home),body:has(#list:not([hidden]) .home) #dw) .kv0 [fill="#ff7d5e"]{fill:#1f6bff}:is(#list:has(.home),body:has(#list:not([hidden]) .home) #dw) .kv0 [stroke="#ff7d5e"]{stroke:#1f6bff}:is(#list:has(.home),body:has(#list:not([hidden]) .home) #dw) .kv0 [fill="#4f8b8d"]{fill:#8a9bb3}:is(#list:has(.home),body:has(#list:not([hidden]) .home) #dw) .kv0 [fill="#0c3a3e"]{fill:#23262f}
+#list:has(.home) .cont i,#list:has(.home) .act{box-shadow:none}
+body:has(#list:not([hidden]) .home) #tabs>*{background:#2a2e39!important;box-shadow:0 16px 34px -10px rgb(0 20 14/.9),inset 0 0 0 1px rgb(255 255 255/.16)}body:has(#list:not([hidden]) .home) #tabs>#plus.x{background:var(--co)!important;color:#fff}
+body:has(#list:not([hidden]) .home) :is(.sh:not(#intro .sh),#hb::before){background:#23262f}body:has(#list:not([hidden]) .home) #hb::before{background:#23262f}
+body:has(#list:not([hidden]) .home) .crew::before{background:conic-gradient(#23262f 25%,#dfe5eb 0 50%,#23262f 0 75%,#dfe5eb 0) 50% 0/84px 84px}
+body:has(#list:not([hidden]) .home) #intro i{background:#111217}body:has(#list:not([hidden]) .home) #intro i.d{background:#1e2028}body:has(#list:not([hidden]) .home) #intro p{color:#fff}body:has(#list:not([hidden]) .home) #intro .sh{background:rgb(0 0 0/.6)}
+#list .home .art{overflow:visible;filter:drop-shadow(0 0 2px rgb(0 0 0/.7)) drop-shadow(0 7px 22px rgb(31 107 255/.55))}
+body:has(#list:not([hidden]) .home) #intro .kn{filter:drop-shadow(0 6px 13px rgb(31 107 255/.65))}
+#list:has(.home) .rv{background:#23262f}#list:has(.home) .rv b{color:#7db0ff}#list:has(.home) .cont i::before{border-left-color:#fff}
+body:has(#list:not([hidden]) .home) .pil :is([aria-current],[data-on]),body:has(#list:not([hidden]) .home) #plus.x{color:#fff!important}body:has(#list:not([hidden]) .home) .pil:has([data-on]) [aria-current]:not([data-on]){color:#ddd!important}
+body:has(#list:not([hidden]) .home) #dw button:is(:hover,:active,:focus-visible),body:has(#list:not([hidden]) .home) #dw button:is(:hover,:active,:focus-visible) :is(small,em){color:#fff}body:has(#list:not([hidden]) .home) #dw .who:hover .xpb i,body:has(#list:not([hidden]) .home) #dw .dj:hover .on{background:#fff}
+body:is(.dw,.hz):has(#list:not([hidden]) .home){background:radial-gradient(90% 60% at 20% 12%,#2a3348,transparent 70%),#16181f}

@@ -1,0 +1,27 @@
+
+/* ===== survol : seulement avec une souris, les telephones gardent l'effet au toucher ===== */
+@media(hover:hover) and (pointer:fine){
+button:not(:disabled),a[href],label[for^=tc],input[type=range]{cursor:pointer}
+:is(.act,#ctl button,.two button,.lv button,.chips button,.back,.xx,#hb button,.bar button,#plus,.pil button,.seg button,.bl button,.mn button,.pl button,.vd a,.gm button,.th,.it,.cont,.rv,.cvb,.lvb,.tcm label,#emp button,.fd button){transition:transform .2s var(--e),background-color .2s,box-shadow .2s,color .2s,opacity .2s}
+/* boutons pleins */
+#list .act:not(.sec2):hover,#ctl .pri:not(:disabled):hover,.unl .two .pri:hover,.chips [aria-pressed=true]:hover,#play .act:not(.sec2):hover{background-color:var(--zh);color:var(--zi);transform:translateY(-2px);box-shadow:0 12px 22px -12px var(--za)}
+#list .act.sec2:hover,#play .act.sec2:hover,.unl .two button:not(.pri):hover,#emp button:not(.xx):not(:disabled):hover,#list .gm button:hover{background-color:var(--zk4);transform:translateY(-2px)}
+#ctl button:not(.pri):not(:disabled):hover,.chips [aria-pressed=false]:hover{background-color:var(--z5);transform:translateY(-2px)}
+#list .bul .lv button:hover,.bul .lv button:hover{background-color:var(--za);color:var(--zi)}
+/* cartes */
+#list :is(.it,.th,.bl button,.cont,.rv):hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--za),0 22px 30px -20px #000}
+#list .it.lk:hover{transform:none;box-shadow:0 0 0 2px var(--z5)}
+.cont i{transition:transform .25s var(--e),background-color .2s}#list .cont:hover i{transform:scale(1.12);background-color:var(--zh)}
+.cvb:hover{transform:scale(1.03)}.lvb:hover{opacity:.8}
+/* lignes de liste */
+#list :is(.mn,.pl) button:hover,#list .vd a:hover{color:var(--zd);box-shadow:inset 0 0 0 40px var(--zk3),-9px 0 0 var(--zk3),9px 0 0 var(--zk3)}.mn button i{transition:transform .2s var(--e)}.mn button:hover i{transform:translateX(5px)}
+/* barres et menus */
+.pil button:not([aria-current]):hover{color:var(--zl)!important}.pil button svg{transition:transform .2s var(--e)}.pil button:hover svg{transform:translateY(-3px) scale(1.08)}
+body #tabs>#plus:not(.x):hover{background:var(--za)!important;color:var(--zi)}#plus i{transition:transform .25s var(--e)}
+.seg button[aria-pressed=false]:hover{color:var(--zd)}
+.qs button:hover,#hold button:hover{background-color:var(--za);color:var(--zi)}body .qs button:hover small{color:var(--zi)}
+#hb button:hover,.bar button:hover,.xx:hover{color:var(--zl);transform:scale(1.12)}
+#list .back:hover,.tst button:hover,#re:hover,.foot a:hover{color:var(--zl);opacity:.85}
+.tcm label:hover{box-shadow:0 0 0 2px var(--za)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){button:hover,a:hover{transform:none!important}}

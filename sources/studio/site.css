@@ -1,0 +1,36 @@
+
+/* ===== tout le site : noir, gris glace, bleu ===== */
+:root,:root[data-theme]{color-scheme:dark}
+body{color-scheme:dark;--bg:#111217;--ink:#fff;--soft:#b3bcc8;--card:#23262f;--line:rgb(255 255 255/.16);--acc:#7db0ff;--btn:#1f6bff;--bti:#fff;--ok:#7db0ff;--co:#1f6bff;--pip:rgb(255 255 255/.18)}
+#list :is(.cont,.bul,.seg,.pl,.it,.bl button,.mn,.vd,.gm,.trap),#panel .bul,.unl>div,#hold>div{color-scheme:light;--ink:#111217;--soft:#474f5c;--line:#c3ccd6;--acc:#1450d8;--ok:#1450d8;--card:#cfd7e0;--btn:#111217;--bg:#dfe5eb;--pip:#b9c3cf;color:var(--ink);background:#dfe5eb}
+#list .seg{box-shadow:0 0 0 6px #111217}
+#list .top p{max-width:min(44ch,60%)}#list .home p{max-width:46%}
+.top::before{inset:0}.top::after,#list .top::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:-1;background:linear-gradient(transparent,#111217);pointer-events:none}
+.top .fl{display:none}.top .in{min-height:210px}.home .in{min-height:296px}.long .in{min-height:250px}
+.art{right:-6px!important;bottom:-8px;height:236px!important;z-index:-1;filter:none!important}.long .art{right:-44px!important;height:262px!important}.top .art{--lf:#111217}
+.pq{fill:none;stroke:rgb(125 176 255/.5);stroke-width:1}.pq text{fill:#9fc2ff;stroke:none;font:600 11px Figtree,sans-serif;text-anchor:middle}
+@media(min-width:760px){.art,.long .art{right:4%!important;height:270px!important}.top .in{min-height:250px}}
+/* cartes et listes */
+#list .it :is(.pv,svg){box-shadow:none}#list .it p{margin-right:5px}#list .it .st{color:var(--soft)}#list .it .done{color:#1450d8!important}
+#list .mn,#list .vd,#list .gm{border-radius:20px;padding:4px 18px;margin-top:16px}.mn button:last-child,.vd a:last-child,.gm>div:last-child{border-bottom:0}#list .mn i{color:#1450d8}
+#list .bl{gap:12px;margin-top:14px}#list .bl button{padding:12px;border:0;border-radius:22px;gap:14px}.bl em .on{background:#1f6bff}.bl em i{background:#b9c3cf}
+.nums b{color:#fff}.rk.me{color:#7db0ff}#list .trap{border-radius:16px}
+.act.sec2,#list .act.sec2{background:#dfe5eb;color:#111217}#list .act{background:#1f6bff}
+.chips button{background:#23262f}.chips [aria-pressed=true]{background:#1f6bff;color:#fff}
+/* themes */
+.dam{gap:12px;padding:20px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));max-width:calc(1080px + 10vw);margin:auto}
+.th,.th:nth-child(n),.th:nth-child(4n+2),.th:nth-child(4n+3){border-radius:20px;background:#dfe5eb;color:#111217}.th:nth-child(4n+2),.th:nth-child(4n+3){background:#c3ccd8}.th i{background:rgb(17 18 23/.16)}.th i::before{background:#1f6bff}
+/* jeu */
+#play{background:radial-gradient(120% 420px at 100% 0,#16245a,transparent 75%),#111217}.bar{background:none}
+#board{border-radius:0}#panel .ask{background:#dfe5eb;color:#111217}#panel .ask.bul{background:#1f6bff;color:#fff}#moves .on{color:#7db0ff}
+#ctl button{background:#23262f}#ctl .pri{background:#1f6bff;color:#fff}#ctl{border-top-color:rgb(255 255 255/.1)}.say b{background:#1f6bff;color:#fff}.say.o b,#panel .bul .say.o b{background:#b9c3cf;color:#111217}
+.good{color:#7db0ff}.bul .good,.unl .good{color:#1450d8}
+.unl .two button{background:#c3ccd6}.unl .two .pri{background:#1f6bff;color:#fff}.two button{color:var(--ink)}
+.xpt{background:#23262f}.pro{background:#23262f}.sets [aria-pressed=true] .pv{outline-color:#1f6bff}
+.fm input:not([type=range]),.fd input,.fd select,textarea{background:#1b1e27;border-color:rgb(255 255 255/.24);color:#fff}
+/* pieces */
+.th svg,.pil svg,.qs svg,#dw .ic,.kv0{--wf:#fff;--wo:#14161c;--bf:#1d2029;--bo:#0b0c10;--bl:#dbe3ec}
+.pil svg{width:30px;height:30px}.kch .kb,#list .kch .kb,#dw .kch .kb{fill:#1f6bff!important;stroke:#dfe5eb}
+.crew .rl{width:auto!important;height:120px;--lf:#1b1e27;margin-inline:2px!important}.crew .rl.n{height:150px;margin-inline:-14px!important}.nxt .rl{width:auto!important;height:min(48vw,230px);--lf:#111217}
+body:is(.dw,.hz){background:radial-gradient(120% 60% at 100% 0,#1a3580,transparent 70%),#111217!important}
+@media(min-width:700px) and (min-height:480px){.main{padding-left:20px}#board{border-radius:4px}}

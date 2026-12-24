@@ -1,0 +1,59 @@
+<p align="center"><img src="logo/apercu.png" alt="Logo Au trait : un cheval blanc posé sur un trait bleu" width="640"></p>
+
+# Au trait
+
+Une appli web gratuite pour apprendre les échecs, pensée d'abord pour le téléphone.
+
+Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
+
+## Ce qu'il y a dedans
+
+- **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
+- **Problèmes** : 493 positions, du facile au bien tordu
+- **Jouer** : 13 adversaires, de Pépin à Stockfish, et un coach qui explique les coups
+- **Leçons** : quoi faire après l'ouverture, et comment mater
+- **Tes gaffes** : tes erreurs reviennent en exercices
+- **Ton cavalier** : il se dessine trait par trait quand tu montes de niveau
+- 50 sets d'échiquier à débloquer, 6 thèmes de couleurs et un mode sur mesure
+- Un mode léger pour les vieux téléphones
+
+## La lancer sur ton ordinateur
+
+```bash
+python3 -m http.server 8000
+```
+
+Puis ouvre http://localhost:8000. Ouvrir `index.html` d'un double-clic ne suffit pas : le navigateur bloquerait le chargement des problèmes.
+
+## La mettre en ligne
+
+Le site est fait de simples fichiers, sans serveur. Avec GitHub Pages : **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**.
+
+## Ce qui ne marche pas encore hors de Claude
+
+La progression est gardée dans le navigateur. La sauvegarde en ligne, le classement entre joueurs et l'enregistrement des images de parties utilisent des fonctions de Claude : il faudra les remplacer pour une vraie sortie. En attendant, un code de transfert (dans Profil) permet de changer d'appareil.
+
+## Modifier l'appli
+
+Ne modifie pas `index.html` à la main, il est fabriqué à partir de `sources/`.
+
+```bash
+cd sources
+npm install
+pip install playwright && playwright install chromium
+bash construire.sh
+```
+
+Il faut Python 3 et Node. `sources/studio/logo.py`, qui refait les images du logo, demande en plus `fonttools` et la police Gabarito.
+
+## Merci à
+
+| Élément | Auteur | Licence |
+|---|---|---|
+| Règles du jeu, chess.js | Jeff Hlywa | BSD, voir `chessjs-licence.txt` |
+| Moteur Stockfish 10, [version JavaScript](https://github.com/nmrugg/stockfish.js) | L'équipe Stockfish, Nathan Rugg | GPL v3, voir `stockfish-licence.txt` |
+| Pièces classiques | Colin M.L. Burnett | BSD |
+| Problèmes | Base ouverte de Lichess | CC0 |
+| Polices Gabarito et Figtree | Google Fonts | OFL |
+
+Le nom, le logo, le cheval et les pièces du set Atelier ont été dessinés pour cette appli.

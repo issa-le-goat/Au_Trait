@@ -1,0 +1,17 @@
+set -e
+python3 studio/restyle.py
+python3 studio/plus.py
+python3 studio/plus3.py
+python3 studio/nav.py
+python3 studio/em.py
+python3 studio/pal.py
+python3 studio/coach.py
+python3 studio/plan.py
+python3 studio/essai.py
+python3 studio/site.py
+python3 studio/theme.py
+python3 studio/opt.py
+python3 studio/nom.py
+python3 studio/build.py
+echo ok
+python3 publier.py

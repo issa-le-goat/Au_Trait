@@ -1,0 +1,7 @@
+node_modules/
+sources/studio/app.html
+sources/studio/maquette/
+sources/studio/tmp/
+sources/package-lock.json
+__pycache__/
+.DS_Store
