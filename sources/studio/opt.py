@@ -12,14 +12,17 @@ const fenOf=(mv,n)=>{const L=mv.slice(0,n).map(m=>m[0]),k=fk(L.join(' '));if(FT[
 r("(()=>{const g=new Chess();s.m.split(' ').forEach(m=>g.move(m));return g.fen()})()","fenOf(s.m.split(' ').map(m=>[m]),999)")
 r("PUZZLES.forEach(p=>{const g=p.fen?new Chess(p.fen):new Chess();if(p.m)p.m.split(' ').forEach(s=>g.move(s));p.start=g.fen();","const PST=@@PST@@;PUZZLES.forEach((p,i)=>{if(PST[i])p.start=PST[i];else{const g=p.fen?new Chess(p.fen):new Chess();if(p.m)p.m.split(' ').forEach(s=>g.move(s));p.start=g.fen()}")
 # 2. mode leger
-r("const calm=()=>matchMedia(","let LITE=false;try{LITE=localStorage.getItem('lt')=='1'}catch(e){}\nconst calm=()=>LITE||matchMedia(")
+import re
+n=len(re.findall(r"const calm=\(\)=>matchMedia\('\(prefers-reduced-motion:reduce\)'\)\.matches\|\|",h));assert n==1
+h=h.replace("const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||","const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches)||")
+r("const calm=()=>matchMedia(","let LITE=false,ANIM='';try{const L=localStorage;/* l'ancien reglage « Toujours » se lisait a l'envers */if(L.getItem('lt')){if(L.getItem('anim')==null)L.setItem('anim','1');L.removeItem('lt')}ANIM=L.getItem('anim')||'';LITE=ANIM=='0'}catch(e){}\nconst calm=()=>LITE||(ANIM!='1'&&matchMedia(")
 r("document.documentElement.style.setProperty(k,v)}\nconst pv","document.documentElement.style.setProperty(k,v);MB.reset()}\nconst pv") if "setProperty(k,v)}\nconst pv" in h else None
-i=h.index('function wear(i)');h=h[:i]+open('studio/opt.js').read()+"{let v='';try{v=localStorage.getItem('lt')||''}catch(e){}setLite(v)}\n"+h[i:]
+i=h.index('function wear(i)');h=h[:i]+open('studio/opt.js').read()+"setLite(ANIM);\n"+h[i:]
 i=h.index("for(const k in d)document.documentElement.style.setProperty('--'+k,d[k]);");L="for(const k in d)document.documentElement.style.setProperty('--'+k,d[k]);";h=h[:i]+L+'MB.reset();'+h[i+len(L):]
 r("matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate||$('#intro'))return;","calm()||$('#intro'))return;")
-r("route();if(!window.claude?.hot?.data)intro();","{const t=performance.now();route();if(!LITE&&performance.now()-t>260){let v='';try{v=localStorage.getItem('lt')||'';if(!v)localStorage.setItem('lent','1')}catch(e){}if(!v)setLite('')}}if(!window.claude?.hot?.data)intro();")
-r("<h2 class=\"sec\">Compte et sauvegarde</h2>","<h2 class=\"sec\">Fluidité</h2><p class=\"foot\">Le mode léger coupe les animations et les ombres. En automatique, il s'active tout seul sur les téléphones lents${LITE?' : il est actif ici':''}.</p><div class=\"chips\" id=\"ltc\">${[['','Automatique'],['1','Toujours'],['0','Jamais']].map(([v,t])=>`<button data-v=\"${v}\" aria-pressed=\"${v==((()=>{try{return localStorage.getItem('lt')||''}catch(e){return''}})())}\">${t}</button>`).join('')}</div><h2 class=\"sec\">Compte et sauvegarde</h2>")
-r("$('#fps').onsubmit=","$('#ltc').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;setLite(b.dataset.v);document.querySelectorAll('#ltc button').forEach(x=>x.setAttribute('aria-pressed',x==b))};\n $('#fps').onsubmit=")
+r("route();if(!window.claude?.hot?.data)intro();","{const t=performance.now();route();if(!LITE&&ANIM=='')try{localStorage.setItem('lents',performance.now()-t>260?+(localStorage.getItem('lents')||0)+1:0)}catch(e){}}if(!window.claude?.hot?.data)intro();")
+r("<h2 class=\"sec\">Compte et sauvegarde</h2>","<h2 class=\"sec\">Animations</h2><p class=\"foot\" id=\"ltt\">${animTxt()}</p><div class=\"chips\" id=\"ltc\">${[['','Auto'],['1','Activées'],['0','Coupées']].map(([v,t])=>`<button data-v=\"${v}\" aria-pressed=\"${v==ANIM}\">${t}</button>`).join('')}</div><h2 class=\"sec\">Compte et sauvegarde</h2>")
+r("$('#fps').onsubmit=","$('#ltc').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;setLite(b.dataset.v);$('#ltt').textContent=animTxt();document.querySelectorAll('#ltc button').forEach(x=>x.setAttribute('aria-pressed',x==b))};\n $('#fps').onsubmit=")
 # 3. ne pas redessiner tout l'accueil quand les problemes arrivent
 r("(!/^#[omsjleix]/.test(location.hash)&&!$('#list').hidden&&scrollY<40&&!$('#intro')))route()","(!/^#[omsjleix]/.test(location.hash)&&!$('#list').hidden&&scrollY<40&&!$('#intro')&&!(location.hash.length<2&&!(P.last&&P.last.p)&&!Object.keys(P.p).length)))route()")
 # 4. memoire du moteur

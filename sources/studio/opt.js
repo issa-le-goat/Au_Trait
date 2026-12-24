@@ -14,5 +14,9 @@ const MB=(()=>{let ver=0,sheet=null,cols=null,bad=false;const K=['wK','wQ','wR',
  new MutationObserver(M=>{if(bad)return swap();for(const m of M)m.addedNodes.forEach(seen)}).observe($('#list'),{childList:true,subtree:true});
  let t=0;return{reset(){if(t)return;t=1;queueMicrotask(()=>{t=0;load();document.querySelectorAll('canvas.mb').forEach(c=>{if(c.on||!io)wait.add(c)})})}}})();
 /* ==== mode leger : reglage propre a chaque appareil ==== */
-function setLite(v){try{localStorage.setItem('lt',v)}catch(e){}LITE=v=='1'||(v==''&&slow());document.documentElement.classList.toggle('lite',LITE)}
-function slow(){const n=navigator;try{if(localStorage.getItem('lent'))return true}catch(e){}return(n.deviceMemory&&n.deviceMemory<=2)||(/Android/.test(n.userAgent)&&n.hardwareConcurrency<=4)||!!(n.connection&&n.connection.saveData)}
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+function setLite(v){try{localStorage.setItem('anim',v)}catch(e){}ANIM=v;LITE=v=='0'||(v==''&&slow());document.documentElement.classList.toggle('lite',LITE);
+ /* « Activées » passe avant le reglage du telephone */
+ for(const f of document.styleSheets){let R;try{R=f.cssRules}catch(e){continue}for(const r of R)if(r.media&&(r.mq||/reduced-motion/.test(r.media.mediaText))){r.mq=r.mq||r.media.mediaText;r.media.mediaText=v=='1'?'not all':r.mq}}}
+function animTxt(){return ANIM=='1'?'Elles sont activées, même si ton téléphone demande de les réduire.':ANIM=='0'?'Elles sont coupées : c\'est ton choix.':LITE?'Elles sont coupées en ce moment, parce que ton téléphone a l\'air lent. Choisis « Activées » pour les remettre.':RM.matches?'Elles sont coupées en ce moment, parce que ton téléphone demande de réduire les animations. Choisis « Activées » pour les remettre.':'Elles sont activées en ce moment.'}
+function slow(){const n=navigator;try{if(+localStorage.getItem('lents')>2)return true}catch(e){}return(n.deviceMemory&&n.deviceMemory<=2)||(/Android/.test(n.userAgent)&&n.hardwareConcurrency<=4)||!!(n.connection&&n.connection.saveData)}
