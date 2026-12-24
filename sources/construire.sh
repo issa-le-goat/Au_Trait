@@ -14,6 +14,7 @@ python3 studio/opt.py
 python3 studio/nom.py
 python3 studio/son.py
 python3 studio/plateau.py
+python3 studio/retours.py
 python3 studio/build.py
 echo ok
 python3 publier.py
