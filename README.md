@@ -11,6 +11,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
 - **Problèmes** : 493 positions, du facile au bien tordu
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, et un coach qui explique les coups
+- **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
 - **Leçons** : quoi faire après l'ouverture, et comment mater
 - **Tes gaffes** : tes erreurs reviennent en exercices
 - **Ton cavalier** : il se dessine trait par trait quand tu montes de niveau
