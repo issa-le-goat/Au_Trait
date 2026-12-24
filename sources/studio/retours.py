@@ -14,4 +14,13 @@ const nope=()=>{const m=location.hash.match(/^#([a-z])-(\\d+)?/)||[],p=m[1]=='p'
 r("t.textContent=pick(w?YES:NOP)","t.textContent=pick(w?YES:nope())")
 r("msg=alt?`<p><b>${fr(m.san)}</b> est jouable : c'est la variante « ${alt.name} ». Ici, on étudie un autre coup.</p>`:`<p><b>${fr(m.san)}</b> n'est pas le coup de cette variante.</p>`;if(tries>1&&mode=='test')hint=2;draw()}","if(tries>1&&mode=='test')hint=2;msg=`<p class=\"say\"><b>${fr(m.san)}</b> ${alt?`se joue aussi : c'est la variante « ${alt.name} ». Ici, on étudie un autre coup.`:\"n'est pas le coup de cette variante.\"}</p>${mode=='test'&&hint?'':`<p class=\"say\">Voici l'idée. ${L[ply][1]}</p>`}`;draw()}")
 r("   h+=msg+`<p class=\"ask\">${mode=='learn'","   if(msg)h=msg;h+=`<p class=\"ask\">${mode=='learn'")
+# 3. le theme d'un probleme ne s'affiche que si le joueur l'a choisi : il devoile l'idee
+r("P.last={p:p.k};save();","P.last={p:p.k,c:!A.mix&&!A.ch&&!A.rev&&(A.th==p.c||(P.last||{}).p==p.k&&(P.last||{}).c==p.c)?p.c:0};if(P.last.c)A.th=P.last.c;save();")
+r("{A.rev=null;A.ch=null;","{A.rev=null;A.ch=null;A.th=null;")
+r("t:CATS.find(c=>c[0]==q.c)[1]+', n° '+(inC(q.c).indexOf(q)+1),s:'Reprendre le problème'","t:L.c==q.c?CATS.find(c=>c[0]==q.c)[1]+', n° '+(inC(q.c).indexOf(q)+1):q.side=='b'?'Aux noirs de jouer':'Aux blancs de jouer',s:'Reprendre le problème'")
+i=h.index("function homeO(){");j=h.index("\n const sg=()=>",i);h=h[:j]+"\n A.th=(P.last||{}).c||null;"+h[j:]
+i=h.index("function pageC([c,n,d]){");j=h.index("\nfunction pageM(",i);assert h[j-1]=="}";h=h[:j-1]+";A.th=c}"+h[j:]
+r("p.c=='celebres'&&p.id?p.t:`${cat[1]}, n° ${no+1}`","p.c=='celebres'&&p.id?p.t:P.last.c?`${cat[1]}, n° ${no+1}`:'Problème'")
+r("A.mix?'problemes':'c-'+p.c);B.flip","A.mix||!P.last.c?'problemes':'c-'+p.c);B.flip")
+r("p.th.startsWith('Mat')&&!A.mix?p.th","p.th.startsWith('Mat')&&P.last.c?p.th")
 open('studio/app.html','w').write(h)
