@@ -1,6 +1,6 @@
 /* Proposer d'installer l'appli sur l'ecran d'accueil. Sert seulement sur le site, pas dans la maquette. */
 (() => {
-  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Mode hors ligne indisponible :', e)));
   const posee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if (posee) return;
