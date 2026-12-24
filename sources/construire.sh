@@ -19,6 +19,7 @@ python3 studio/journal.py
 python3 studio/coffret.py
 python3 studio/niveau.py
 python3 studio/reprise.py
+python3 studio/seance.py
 python3 studio/build.py
 echo ok
 python3 publier.py
