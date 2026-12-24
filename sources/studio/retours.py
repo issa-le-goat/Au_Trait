@@ -47,4 +47,10 @@ i=h.index("function homeO(){");j=h.index('<h2 class="sec">Ouvertures</h2>',i);k=
 h=h[:k]+"${neuf()?`<div id=\"kc\"><div class=\"co big0\">${kavi('ok','in')}<p class=\"bul\"><b>Salut, moi c'est Kavi, ton coach.</b> On commence par là : cinq minutes, et tu sais quoi jouer dès le premier coup. Le reste arrive juste après.</p></div></div>`:`"+h[k:j]+"`}"+h[j:]
 r('<button class="act" id="rnd">Réviser au hasard</button>',"${neuf()?'':'<button class=\"act\" id=\"rnd\">Réviser au hasard</button>'}")
 r(" $('#rnd').onclick="," if($('#rnd'))$('#rnd').onclick=")
+# 6. grand ecran : l'accueil passe en deux colonnes
+i=h.index("function homeO(){");a='<div class="g"><div class="in"><button class="cont"';j=h.index(a,i);h=h[:j]+'<div class="g"><div class="in h2c"><div class="hl"><button class="cont"'+h[j+len(a):]
+a='<h2 class="sec">Ouvertures</h2><div class="seg"';j=h.index(a,i);h=h[:j]+'</div><div class="hr">'+h[j:]
+a="Ta progression reste sur cet appareil.</p></div></div>`);";j=h.index(a,i);h=h[:j]+"Ta progression reste sur cet appareil.</p></div></div></div>`);"+h[j+len(a):]
+css("""@media(min-width:1000px){.home>.in,.h2c{max-width:1200px}.h2c{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 48px;align-items:start}.home .in{min-height:340px}.hr{margin-top:-62px;position:relative;z-index:2}.hr .seg{margin-top:14px;max-width:460px}#list .hr .grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));padding-block:14px}#list .hl .cont{grid-template-columns:92px minmax(0,1fr) 48px;padding:14px}}
+""")
 open('studio/app.html','w').write(h)
