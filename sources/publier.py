@@ -7,7 +7,7 @@ tete = '''<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Apprends les échecs coup par coup : ouvertures expliquées, problèmes, leçons et adversaires de tous niveaux. Gratuit.">
 <meta name="theme-color" content="#111217">
 <meta property="og:title" content="Au trait">
@@ -20,7 +20,7 @@ tete = '''<!doctype html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Au trait">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
 '''
 for nom, poids in (('Gabarito', (700, 800)), ('Figtree', (400, 600, 700))):
     for p in poids:
@@ -33,6 +33,8 @@ assert n == 1
 a = 'let DLN=null;'
 assert corps.count(a) == 1
 corps = corps.replace(a, "let DLN=window.claude?null:{save:async({filename:n,data:b})=>{const f=new File([b],n,{type:b.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=n;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}};")
+# l'appli reste entre la barre de l'heure et la barre du bas du telephone
+debut = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', '', debut)
 page = tete + debut + '\n<style>\n' + open('site/installer.css').read() + '</style>\n</head>\n<body>' + corps + '\n<script src="installer.js"></script>\n</body>\n</html>\n'
 open(R + 'index.html', 'w').write(page)
 open(R + 'installer.js', 'w').write(open('site/installer.js').read())
