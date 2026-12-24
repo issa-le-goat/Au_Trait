@@ -396,6 +396,7 @@ body #tabs>#plus:not(.x):hover{background:var(--za)!important;color:var(--zi)}#p
 #board{-webkit-touch-callout:none}#board.cr{box-shadow:0 0 0 3px #eb4b3d;cursor:crosshair}#board.cr .sq{cursor:crosshair}
 @media(min-width:1000px){.home>.in,.h2c{max-width:1200px}.h2c{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 48px;align-items:start}.home .in{min-height:340px}.hr{margin-top:-62px;position:relative;z-index:2}.hr .seg{margin-top:14px;max-width:460px}#list .hr .grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));padding-block:14px}#list .hl .cont{grid-template-columns:92px minmax(0,1fr) 48px;padding:14px}}
 @media(min-width:1000px) and (min-height:560px){.pt #moves{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 8px;height:33%;max-height:250px;padding-block:8px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--z5) transparent}.pt #moves.nr button:first-child{grid-column:2}.pt #moves button{text-align:left;font-size:16px;min-height:36px;padding:6px 12px;border-radius:10px;opacity:1}.pt #moves .on{background:var(--za);color:var(--zi)}.pt #moves:empty::before{content:"Les coups s'affichent ici.";grid-column:1/-1;color:var(--zs);font-size:15px;padding:6px 0}}
+.sq:focus-visible{outline:4px solid var(--za);outline-offset:-4px;box-shadow:inset 0 0 0 6px #fff;z-index:3}
 </style>
 <style>
 #pose{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin-top:14px;padding:14px 16px 8px;border-radius:20px;background:var(--z1);color:#fff}
@@ -3991,14 +3992,20 @@ function pageI(){const I=P.imp;let h='';if(I){const c={},ph=[0,0,0];let n=0;I.g.
 
 const B={flip:false,ps:{},sel:null,on:null,marks:'',
  init(){const b=$('#board');b.innerHTML='';this.ps={};this.sel=null;
-  this.u=document.createElementNS('http://www.w3.org/2000/svg','svg');this.o=this.u.cloneNode();for(const s of[this.u,this.o])s.setAttribute('viewBox','0 0 8 8');b.append(this.u);
-  for(let i=0;i<64;i++){const s=nm(i%8,i>>3),e=document.createElement('button');e.className='sq';e.dataset.s=s;e.setAttribute('aria-label',s);this.put(e,s);e.onclick=ev=>{if(!ev.detail)this.tap(s)};b.append(e)}
+  this.u=document.createElementNS('http://www.w3.org/2000/svg','svg');this.o=this.u.cloneNode();for(const s of[this.u,this.o])s.setAttribute('viewBox','0 0 8 8');b.append(this.u);b.setAttribute('role','group');b.setAttribute('aria-label','Échiquier. Flèches pour te déplacer, Entrée pour choisir et jouer, Échap pour annuler.');this.kf=this.flip?'e7':'e2';
+  for(let i=0;i<64;i++){const s=nm(i%8,i>>3),e=document.createElement('button');e.className='sq';e.dataset.s=s;e.tabIndex=s==this.kf?0:-1;this.put(e,s);e.onclick=ev=>{if(!ev.detail)this.tap(s)};b.append(e)}
   b.append(this.o);let d=null,z=null,lp=0;this.pm=[];this.pc=null;this.mk=[];this.lv=null;b.classList.toggle('cr',!!this.cr);
   const at=e=>{const r=b.getBoundingClientRect();let x=Math.floor((e.clientX-r.left)/r.width*8),y=7-Math.floor((e.clientY-r.top)/r.height*8);if(this.flip){x=7-x;y=7-y}return x<0||y<0||x>7||y>7?null:nm(x,y)};
   /* reperes : clic droit, appui long, ou crayon */
   const zc=e=>e.shiftKey?['#7fb53a','#7fb53a']:e.altKey?['#3f9fd8','#3f9fd8']:e.ctrlKey&&e.button==2?['#ffaa00','#eb4b3d']:['#eb4b3d','#ffaa00'];
   const zs=(e,s)=>{z={f:s,t:s,c:zc(e),id:e.pointerId};try{b.setPointerCapture(e.pointerId)}catch(x){}this.lv=null},zd=()=>{const f=z.f,t=z.t,c=z.c[t&&t!=f?1:0];z=null;this.lv=null;if(!t)return this.paint();const i=this.mk.findIndex(m=>m.f==f&&m.t==t);if(i<0||this.mk[i].c!=c)this.mk.push({f,t,c});if(i>=0)this.mk.splice(i,1);this.paint()};
   const drop=()=>{if(!d)return;const c=d;d=null;c.p.e.classList.remove('drag');this.ghost()};
+  const foc=s=>{this.kf=s;for(const q of b.querySelectorAll('.sq')){const k=q.dataset.s==s;q.tabIndex=k?0:-1;if(k)q.focus({preventScroll:true})}};
+  b.onkeydown=e=>{const pr=document.querySelector('.pro'),D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+   if(e.key=='Escape'){if(!pr&&!this.sel&&!this.pm.length&&!this.mk.length)return;e.preventDefault();e.stopPropagation();if(pr){pr.remove();this.pq=null;foc(this.kf)}this.sel=null;this.pm=[];this.mk=[];this.ghost();this.paint();return}
+   if(!D||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();if(pr){const L=[...pr.querySelectorAll('button')],i=L.indexOf(document.activeElement);L[(i+(D[0]||-D[1])+L.length)%L.length].focus();return}
+   const s=e.target.dataset.s||this.kf,[x,y]=xy(s),v=this.flip?-1:1,X=x+D[0]*v,Y=y+D[1]*v;if(X>=0&&Y>=0&&X<8&&Y<8)foc(nm(X,Y))};
+  b.addEventListener('focusin',e=>{const s=e.target.dataset.s;if(s&&s!=this.kf){this.kf=s;for(const q of b.querySelectorAll('.sq'))q.tabIndex=q.dataset.s==s?0:-1}});
   b.oncontextmenu=e=>e.preventDefault();
   b.onpointerdown=e=>{if(e.target.closest('.pro')||z)return;const q=document.querySelector('.pro');if(q){q.remove();this.pq=null;this.sel=null;this.paint();return}const s=at(e);if(!s)return;
    if(e.button==2||(e.button==0&&e.ctrlKey&&/Mac/.test(navigator.platform))){e.preventDefault();if(d)return drop();if(this.pm.length){this.pm=[];this.sel=null;this.ghost();return this.paint()}return zs(e,s)}
@@ -4033,7 +4040,7 @@ const B={flip:false,ps:{},sel:null,on:null,marks:'',
  pick(s){this.sel=s;this.paint()},
  tap(s){if(!this.on){if(!this.pc)return;if(this.sel&&this.pm.length<12&&this.pre(this.sel).some(m=>m.to==s)){const f=this.sel,p=this.virt()[f];if((this.vk.get(p)||p.k)[1]=='P'&&/[18]/.test(s[1])){this.sel=null;this.paint();return this.askP(f,s)}return this.plan(f,s)}const p=this.virt()[s];return this.pick(p&&p.k[0]==this.pc?s:null)}const m=this.sel&&this.legal(this.sel).find(m=>m.to==s);if(m){const c=this.on,f=this.sel;this.sel=null;this.paint();if(m.promotion)this.ask(f,s,c);else c(m)}else{const p=this.g.get(s);this.pick(p&&p.color==this.g.turn()?s:null)}},
  ask(f,s,cb,col,then){const g=this.g,d=document.createElement('div');d.className='pro';d.innerHTML='<p>Promouvoir en</p>'+[['q','dame'],['r','tour'],['b','fou'],['n','cavalier']].map(([k,n])=>`<button data-k="${k}" aria-label="${n}"><svg><use href="#${H((col||g.turn())+k.toUpperCase())}"/></svg></button>`).join('');
-  d.onpointerdown=e=>e.stopPropagation();d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();if(then)return then(b.dataset.k);cb(g.moves({square:f,verbose:true}).find(m=>m.to==s&&m.promotion==b.dataset.k))};$('#board').append(d);d.querySelector('button').focus()},
+  d.onpointerdown=e=>e.stopPropagation();d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();const q=$(`#board .sq[data-s="${s}"]`);if(q)q.focus({preventScroll:true});if(then)return then(b.dataset.k);cb(g.moves({square:f,verbose:true}).find(m=>m.to==s&&m.promotion==b.dataset.k))};$('#board').append(d);d.querySelector('button').focus()},
  redo(){for(const s in this.ps)this.ps[s].e.firstChild.firstChild.setAttribute('href','#'+H(this.ps[s].k));this.paint()},
  /* eclats de cases depuis une case */
  bits(s,n,far=1){if(calm())return;const b=$('#board'),w=b.clientWidth/8;let[x,y]=xy(s);if(this.flip)x=7-x;else y=7-y;for(let i=0;i<n;i++){const e=document.createElement('div'),z=w*(.1+Math.random()*.13),a=Math.PI*2*i/n+Math.random()*.6,d=w*(.6+Math.random()*.9)*far;e.className='bit';e.style.cssText=`width:${z}px;height:${z}px;background:${['var(--za)','var(--wf)','var(--bf)','#ffd23f'][i%4]}`;b.append(e);const X=(x+.5)*w-z/2,Y=(y+.5)*w-z/2,m=an(e,[{transform:`translate(${X}px,${Y}px)`,opacity:1},{transform:`translate(${X+Math.cos(a)*d}px,${Y+Math.sin(a)*d}px) rotate(${200*(i%2?1:-1)}deg)`,opacity:1,offset:.6},{transform:`translate(${X+Math.cos(a)*d*1.15}px,${Y+Math.sin(a)*d*1.15+w*.7*far}px) rotate(${320*(i%2?1:-1)}deg)`,opacity:0}],{duration:far>1?1000:520,delay:far>1?120:100,fill:'both'});m.onfinish=()=>e.remove()}},
@@ -4054,10 +4061,13 @@ const B={flip:false,ps:{},sel:null,on:null,marks:'',
   this.u.innerHTML=h;h='';
   const VV=this.pc?this.virt():this.ps;if(this.sel)for(const m of this.legal(this.sel)){const[x,y]=ct(m.to);h+=VV[m.to]?`<circle cx="${x}" cy="${y}" r=".43" fill="none" stroke="#10282a" stroke-width=".1" opacity=".55"/>`:`<circle cx="${x}" cy="${y}" r=".16" fill="#10282a" opacity=".5"/>`}
   for(const[a,b,col]of this.arr||[]){const[x,y]=ct(a);if(!b){h+=`<circle cx="${x}" cy="${y}" r=".44" fill="none" stroke="${col||'var(--za)'}" stroke-width=".11"/>`;continue}const[X,Y]=ct(b),l=Math.hypot(X-x,Y-y),t=Math.atan2(Y-y,X-x)*180/Math.PI;h+=`<g class="ar ${this.na?'new':''}" transform="translate(${x} ${y}) rotate(${t})" fill="${col||'var(--za)'}" stroke="rgb(0 0 0/.55)" stroke-width=".028" stroke-linejoin="round" opacity=".92"><path d="M.3 -.09H${l-.38}V-.27L${l-.02} 0L${l-.38} .27V.09H.3z"/></g>`}
+  this.noms(VV);
   for(const m of[...this.mk,...this.lv?[this.lv]:[]])if(m.f!=m.t){const[x,y]=ct(m.f),[X,Y]=ct(m.t),dx=X-x,dy=Y-y,kn=Math.abs(dx*dy)==2;
    if(kn){const v=Math.abs(dy)>Math.abs(dx),cx=v?x:X,cy=v?Y:y,ux=Math.sign(cx-x),uy=Math.sign(cy-y),wx=Math.sign(X-cx),wy=Math.sign(Y-cy);h+=`<g opacity=".82" fill="${m.c}"><path d="M${x+ux*.32} ${y+uy*.32}L${cx} ${cy}L${X-wx*.36} ${Y-wy*.36}" fill="none" stroke="${m.c}" stroke-width=".2" stroke-linejoin="miter"/><path transform="translate(${X} ${Y}) rotate(${Math.atan2(wy,wx)*180/Math.PI})" d="M-.02 0L-.38 -.27V.27z"/></g>`}
    else{const l=Math.hypot(dx,dy);h+=`<g transform="translate(${x} ${y}) rotate(${Math.atan2(dy,dx)*180/Math.PI})" fill="${m.c}" opacity=".82"><path d="M.32 -.1H${l-.38}V-.27L${l-.02} 0L${l-.38} .27V.1H.32z"/></g>`}}
   this.o.innerHTML=h},
+ /* « e4, pion blanc », lu par les lecteurs d'ecran */
+ noms(V){const to=new Set(this.sel?this.legal(this.sel).map(m=>m.to):[]),N={P:['pion','blanc','noir'],N:['cavalier','blanc','noir'],B:['fou','blanc','noir'],R:['tour','blanche','noire'],Q:['dame','blanche','noire'],K:['roi','blanc','noir']};for(const q of $('#board').querySelectorAll('.sq')){const s=q.dataset.s,p=V[s],k=p&&(this.vk&&this.vk.get(p)||p.k),n=s+', '+(k?N[k[1]][0]+' '+N[k[1]][k[0]=='w'?1:2]:'vide')+(this.sel==s?', choisie':to.has(s)?', coup possible':'')+(this.pm.some(m=>m.t==s)?', prévu':'');if(q.getAttribute('aria-label')!=n)q.setAttribute('aria-label',n)}},
  arrow(...a){this.arr=a;this.na=1;this.paint();this.na=0}};
 
 /* navigation */

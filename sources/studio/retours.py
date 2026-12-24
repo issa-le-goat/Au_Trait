@@ -58,4 +58,20 @@ r("$('#play').style.cssText='';","$('#play').style.cssText='';$('#play').classLi
 r("if(on)s.scrollLeft=on.offsetLeft-s.clientWidth/2}","s.classList.toggle('nr',g0turn=='b');if(on){s.scrollLeft=on.offsetLeft-s.clientWidth/2;const a=on.getBoundingClientRect(),b=s.getBoundingClientRect();s.scrollTop+=a.top-b.top-(s.clientHeight-a.height)/2}}")
 css("""@media(min-width:1000px) and (min-height:560px){.pt #moves{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 8px;height:33%;max-height:250px;padding-block:8px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--z5) transparent}.pt #moves.nr button:first-child{grid-column:2}.pt #moves button{text-align:left;font-size:16px;min-height:36px;padding:6px 12px;border-radius:10px;opacity:1}.pt #moves .on{background:var(--za);color:var(--zi)}.pt #moves:empty::before{content:"Les coups s'affichent ici.";grid-column:1/-1;color:var(--zs);font-size:15px;padding:6px 0}}
 """)
+# 9. l'echiquier au clavier : fleches, Entree, Echap, et des cases qui se nomment
+r("b.append(this.u);\n  for(let i=0;i<64;i++)","b.append(this.u);b.setAttribute('role','group');b.setAttribute('aria-label','Échiquier. Flèches pour te déplacer, Entrée pour choisir et jouer, Échap pour annuler.');this.kf=this.flip?'e7':'e2';\n  for(let i=0;i<64;i++)")
+r("e.dataset.s=s;e.setAttribute('aria-label',s);","e.dataset.s=s;e.tabIndex=s==this.kf?0:-1;")
+r("  b.oncontextmenu=e=>e.preventDefault();","""  const foc=s=>{this.kf=s;for(const q of b.querySelectorAll('.sq')){const k=q.dataset.s==s;q.tabIndex=k?0:-1;if(k)q.focus({preventScroll:true})}};
+  b.onkeydown=e=>{const pr=document.querySelector('.pro'),D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+   if(e.key=='Escape'){if(!pr&&!this.sel&&!this.pm.length&&!this.mk.length)return;e.preventDefault();e.stopPropagation();if(pr){pr.remove();this.pq=null;foc(this.kf)}this.sel=null;this.pm=[];this.mk=[];this.ghost();this.paint();return}
+   if(!D||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();if(pr){const L=[...pr.querySelectorAll('button')],i=L.indexOf(document.activeElement);L[(i+(D[0]||-D[1])+L.length)%L.length].focus();return}
+   const s=e.target.dataset.s||this.kf,[x,y]=xy(s),v=this.flip?-1:1,X=x+D[0]*v,Y=y+D[1]*v;if(X>=0&&Y>=0&&X<8&&Y<8)foc(nm(X,Y))};
+  b.addEventListener('focusin',e=>{const s=e.target.dataset.s;if(s&&s!=this.kf){this.kf=s;for(const q of b.querySelectorAll('.sq'))q.tabIndex=q.dataset.s==s?0:-1}});
+  b.oncontextmenu=e=>e.preventDefault();""")
+# apres une promotion choisie au clavier, on revient sur la case
+r("d.remove();if(then)return then(b.dataset.k);","d.remove();const q=$(`#board .sq[data-s=\"${s}\"]`);if(q)q.focus({preventScroll:true});if(then)return then(b.dataset.k);")
+r("  for(const m of[...this.mk,...this.lv?[this.lv]:[]])if(m.f!=m.t){const[x,y]=ct(m.f)","  this.noms(VV);\n  for(const m of[...this.mk,...this.lv?[this.lv]:[]])if(m.f!=m.t){const[x,y]=ct(m.f)")
+r(" arrow(...a){this.arr=a;"," /* « e4, pion blanc », lu par les lecteurs d'ecran */\n noms(V){const to=new Set(this.sel?this.legal(this.sel).map(m=>m.to):[]),N={P:['pion','blanc','noir'],N:['cavalier','blanc','noir'],B:['fou','blanc','noir'],R:['tour','blanche','noire'],Q:['dame','blanche','noire'],K:['roi','blanc','noir']};for(const q of $('#board').querySelectorAll('.sq')){const s=q.dataset.s,p=V[s],k=p&&(this.vk&&this.vk.get(p)||p.k),n=s+', '+(k?N[k[1]][0]+' '+N[k[1]][k[0]=='w'?1:2]:'vide')+(this.sel==s?', choisie':to.has(s)?', coup possible':'')+(this.pm.some(m=>m.t==s)?', prévu':'');if(q.getAttribute('aria-label')!=n)q.setAttribute('aria-label',n)}},\n arrow(...a){this.arr=a;")
+css(""".sq:focus-visible{outline:4px solid var(--za);outline-offset:-4px;box-shadow:inset 0 0 0 6px #fff;z-index:3}
+""")
 open('studio/app.html','w').write(h)
