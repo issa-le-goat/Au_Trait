@@ -43,7 +43,7 @@ Le site est fait de simples fichiers, sans serveur. Avec GitHub Pages : **Settin
 
 ## Ce qui ne marche pas encore hors de Claude
 
-La progression est gardée sur l'appareil. La sauvegarde en ligne et le classement entre joueurs utilisent des fonctions de Claude : il faudra un serveur pour les remplacer. En attendant, un code de transfert (dans Profil) permet de changer d'appareil.
+La progression est gardée sur l'appareil. La sauvegarde en ligne et le classement entre joueurs utilisent des fonctions de Claude : il faudra un serveur pour les remplacer. En attendant, on peut garder sa progression dans un fichier ou un lien de reprise (dans Profil). Le lien contient toute la progression après le `#`, donc elle ne passe par aucun serveur.
 
 ## Ce que l'appli garde
 
