@@ -1,0 +1,7 @@
+/* LES TROIS COULEURS DU SITE. Pour essayer un coloris, change ces lignes puis lance construire.sh.
+   --c60 : le fond    --c30 : les cartes    --c10 : ce sur quoi on appuie
+   Tout le reste en est un melange (table MEL dans studio/clair.js). */
+/* sombre */
+:root{--c60:#111217;--c30:#dfe5eb;--c10:#1f6bff}
+/* clair */
+:root.cl{--c60:#ffffff;--c30:#111217;--c10:#1f6bff}

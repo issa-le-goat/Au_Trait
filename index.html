@@ -292,7 +292,7 @@ body:is(.dw,.hz){background:radial-gradient(90% 60% at 20% 12%,#2a3348,transpare
 /* ===== tout le site : noir, gris glace, bleu ===== */
 :root,:root[data-theme]{color-scheme:dark}
 body{color-scheme:dark;--bg:var(--zg);--ink:var(--zx);--soft:var(--zs);--card:var(--z1);--line:rgb(var(--zxr)/.16);--acc:var(--zl);--btn:var(--za);--bti:var(--zi);--ok:var(--zl);--co:var(--za);--pip:rgb(var(--zxr)/.18)}
-#list :is(.cont,.bul,.seg,.pl,.it,.bl button,.mn,.vd,.gm,.trap),#panel .bul,.unl>div,#hold>div{color-scheme:light;--ink:var(--zq);--soft:var(--zt);--line:var(--zk2);--acc:var(--zd);--ok:var(--zd);--card:var(--zk3);--btn:var(--zq);--bti:#fff;--bg:var(--zk);--pip:var(--zk4);color:var(--ink);background:var(--zk)}
+#list :is(.cont,.bul,.seg,.pl,.it,.bl button,.mn,.vd,.gm,.trap),#panel .bul,.unl>div,#hold>div{color-scheme:light;--ink:var(--zq);--soft:var(--zt);--line:var(--zk2);--acc:var(--zd);--ok:var(--zd);--card:var(--zk3);--btn:var(--zq);--bti:var(--zk);--bg:var(--zk);--pip:var(--zk4);color:var(--ink);background:var(--zk)}
 #list .seg{box-shadow:0 0 0 6px var(--zg)}
 #list .top p{max-width:min(44ch,60%)}#list .home p{max-width:46%}
 .top::before{inset:0}.top::after,#list .top::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:-1;background:linear-gradient(transparent,var(--zg));pointer-events:none}
@@ -325,7 +325,11 @@ body{color-scheme:dark;--bg:var(--zg);--ink:var(--zx);--soft:var(--zs);--card:va
 body:is(.dw,.hz){background:radial-gradient(120% 60% at 100% 0,var(--zb2),transparent 70%),var(--zg)!important}
 @media(min-width:700px) and (min-height:480px){.main{padding-left:20px}#board{border-radius:4px}}
 
-:root{--zg:#111217;--z1:#25262b;--z2:#1c1d21;--z3:#2c2d32;--z5:#414145;--zk:#dfe5eb;--zk2:#c2c7cd;--zk3:#cfd4da;--zk4:#b6bbc1;--za:#1f6bff;--zh:#4383ff;--zi:#ffffff;--zl:#5e94ff;--zd:#1956cc;--zb1:#3e80ff;--zb2:#25447f;--zb3:#18243c;--zs:#b6bbc1;--zt:#42454a;--zm:#edf1f4;--zn:#748cb8}
+:root{--c60:#111217;--c30:#dfe5eb;--c10:#1f6bff}
+:root.cl{--c60:#ffffff;--c30:#111217;--c10:#1f6bff}
+/* tout le reste en est un melange */
+:root,.tm{--zx:#fff;--zi:#fff;--zw:#ffc933;--zwi:#13234a;--zg:var(--c60);--zk:var(--c30);--za:var(--c10);--zq:var(--c60);--z1:color-mix(in srgb,var(--c60),var(--zx) 8.5%);--z2:color-mix(in srgb,var(--c60),var(--z1) 53%);--z3:color-mix(in srgb,var(--z1),var(--zx) 3.4%);--z5:color-mix(in srgb,var(--z1),var(--zx) 12.6%);--zk2:color-mix(in srgb,var(--c30),var(--c60) 14%);--zk3:color-mix(in srgb,var(--c30),var(--c60) 8%);--zk4:color-mix(in srgb,var(--c30),var(--c60) 20%);--zs:color-mix(in srgb,var(--c30),var(--c60) 20%);--zt:color-mix(in srgb,var(--c60),var(--c30) 24%);--zh:color-mix(in srgb,var(--c10),var(--zx) 16%);--zl:color-mix(in srgb,var(--c10),var(--zx) 28%);--zd:color-mix(in srgb,var(--c10),var(--zq) 20%);--zb1:color-mix(in srgb,var(--c10),#ffffff 14%);--zb2:color-mix(in srgb,var(--zb1),var(--c60) 55%);--zb3:color-mix(in srgb,var(--zb1),var(--c60) 84%);--zm:color-mix(in srgb,var(--c30),#ffffff 45%);--zn:color-mix(in srgb,var(--zn0),var(--zb1) 32%);--zn0:color-mix(in srgb,var(--c30),var(--c60) 40%)}
+:root.cl,.cl .tm{--zx:var(--c30);--zb1:color-mix(in srgb,var(--c10),#ffffff 38%);--zm:color-mix(in srgb,var(--c60),var(--c30) 2%);--zn:color-mix(in srgb,var(--zn0),var(--c10) 32%);--zn0:color-mix(in srgb,var(--c60),var(--c30) 44%)}
 .tcs .it{text-align:left}#list .tcs .it{--c:var(--zk)}.tcp{position:relative;display:block;height:112px;border-radius:12px;overflow:hidden;background:radial-gradient(130px 90px at 90% 0,var(--zb1),var(--zb2) 45%,transparent),var(--zg)}.tcp svg{position:absolute;right:6px;top:8px;height:84px;width:auto;--lf:#fff;--ls:#fff}.tcc{position:absolute;left:10px;right:10px;bottom:10px;height:30px;border-radius:9px;background:var(--zk);display:block}.tcc::before{content:"";position:absolute;left:9px;top:12px;width:44%;height:6px;border-radius:3px;background:var(--zg)}.tcc i{position:absolute;right:6px;top:5px;width:20px;height:20px;border-radius:50%;background:var(--za)}
 .tcb{display:flex;gap:4px;height:14px;margin:8px 5px 0 0}.tcb i{border-radius:7px;background:var(--zg);flex:60;box-shadow:inset 0 0 0 1px rgb(128 128 128/.35)}.tcb i:nth-child(2){flex:30;background:var(--zk)}.tcb i:nth-child(3){flex:10;background:var(--za)}
 #list .tcs [aria-pressed=true]{outline:3px solid var(--za);outline-offset:3px}.tcs h3{color:var(--ink)}
@@ -437,17 +441,17 @@ body #dw .dj .on{background:var(--zw)}
 /* un seul bouton plein par ecran : les choix et le menu sont clairs, pas bleus */
 .chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:var(--zk);color:var(--zq);box-shadow:none}
 body #tabs .nth{background:var(--zk)}body .pil :is([aria-current],[data-on]){color:var(--zq)!important}
-#list:has(#sea:not(.sec2)) .cont i{background:var(--zq)}#list:has(#sea:not(.sec2)) .cont i::before{border-left-color:#fff}
+#list:has(#sea:not(.sec2)) .cont i{background:var(--zq)}#list:has(#sea:not(.sec2)) .cont i::before{border-left-color:var(--zk)}
 #list:has(#st) #nw,#bkc .go,#pose .go,#cuc .go{background:var(--zk);color:var(--zq)}
 .bl em .on{background:var(--zt)}
 #panel .ask.bul{background:var(--zk);color:var(--zq);box-shadow:inset 0 0 0 2px var(--zd)}
-.say b{background:var(--zq);color:#fff}
+.say b{background:var(--zq);color:var(--zk)}
 #cuc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px 14px;align-items:center;margin-top:14px;padding:14px 16px 8px;border-radius:20px;background:var(--z1);color:var(--zx)}#cuc b{display:block;font:700 18px/1.2 Gabarito,Figtree,sans-serif}#cuc small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:rgb(var(--zxr)/.86)}#cuc .go{grid-column:1/-1;min-height:48px;padding:0 16px;border-radius:13px;font-weight:700}#cuc .nn{grid-column:1/-1;justify-self:center;min-height:44px;padding:0 12px;color:rgb(var(--zxr)/.86);font-size:14px}
-.cuv{display:grid;align-content:end;gap:4px;width:52px;height:52px;padding:7px;border-radius:14px;background:var(--zg);box-shadow:inset 0 0 0 1px rgb(var(--zxr)/.25)}.cuv i{height:9px;border-radius:4px;background:var(--zk)}.cuv i:nth-child(2){background:var(--za)}
+.cuv{display:grid;align-content:end;gap:4px;width:52px;height:52px;padding:7px;border-radius:14px;background:#fff}.cuv i{height:9px;border-radius:4px;background:#111217}.cuv i:nth-child(2){background:var(--za)}
 #cut{position:fixed;z-index:60;left:50%;bottom:calc(var(--sab,var(--sab,env(safe-area-inset-bottom,0px))) + 92px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:calc(100vw - 32px);padding:4px 8px 4px 18px;border-radius:16px;background:var(--zk);color:var(--zq);font-weight:600;white-space:nowrap;box-shadow:0 16px 34px -10px rgb(0 0 0/.8)}#cut span{min-height:44px;display:grid;align-items:center;padding-right:10px}#cut button{min-height:44px;padding:0 12px;border-radius:12px;color:var(--zq);text-decoration:underline;font-weight:700}
 .fdu::view-transition-old(root),.fdu::view-transition-new(root){animation-duration:.2s}
 .obc{flex-wrap:wrap;gap:2px;justify-content:space-between}.obc b{flex:1 0 100%}
-:root{--zx:#fff;--zxr:255 255 255;--zq:#111217}
+:root{--zxr:255 255 255}:root.cl{--zxr:17 18 23}
 .tour{position:relative;display:block;flex:none;width:98px;height:50px;padding:0;border-radius:14px;box-shadow:0 0 0 1px rgb(var(--zxr)/.3);-webkit-tap-highlight-color:transparent}.tour:focus-visible{outline:3px solid var(--zx);outline-offset:3px}
 .tour>i{position:absolute;top:1px;width:48px;height:48px;background:var(--zn)}.tour .ca{left:1px;border-radius:13px 0 0 13px}.tour .cb{left:49px;border-radius:0 13px 13px 0;background:var(--zm)}
 .tour span{position:absolute;left:3px;top:0;width:44px;height:46px;transform-origin:50% 96%;pointer-events:none}.tour svg{position:absolute;inset:0;width:44px;height:46px;--wf:#fff;--wo:#14161c;--bf:#1d2029;--bo:#0b0c10}
@@ -459,17 +463,17 @@ body #tabs .nth{background:var(--zk)}body .pil :is([aria-current],[data-on]){col
 .tml{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 20px}.tml b{display:block;font:700 20px/1.2 Gabarito,Figtree,sans-serif}.tml small{display:block;margin-top:2px;font-size:14px;color:var(--zs)}
 .fdt::view-transition-old(root),.fdt::view-transition-new(root){animation-duration:.34s;animation-timing-function:linear}.fdt::view-transition-old(tour){display:none}.fdt::view-transition-new(tour){animation:none;opacity:1}.fdt::view-transition-group(tour){animation:none}
 /* le jour */
-.cl :is(.cof,#emp){--zx:#fff;--zxr:255 255 255;--zs:#cfd9ea;--zl:#a9c6ff;--zg:var(--zq);--z1:color-mix(in srgb,var(--zq) 82%,#fff)}
+.cl :is(.th svg,.it.th svg){--bf:#2a2e39;--bo:#dfe5eb}
+.cl :is(.cof,#emp){--zx:#fff;--zxr:255 255 255;--zs:#cfd9ea;--zl:#a9c6ff;--zg:var(--c30);--z1:color-mix(in srgb,var(--c30) 82%,#fff)}
 .cl body #pose,.cl body #pose :is(small,.nn),.cl body :is(#bkc,#cuc) :is(small,.nn){color:var(--zx)}.cl #play .bar p{color:var(--zs)}
 .cl body #dw button:is(:hover,:active,:focus-visible),.cl body #dw button:is(:hover,:active,:focus-visible) :is(b,small,em){color:var(--zi)}
 .cl body :is(.pil button:not([aria-current],[data-on]),.qs small,.qs p,.sh input::placeholder,#dw button:not(:hover,:active,:focus-visible) small){color:var(--zx)}
-.cl :is(.top .art,.crew .rl,.nxt .rl){--ls:var(--zq)}
+.cl :is(.top .art,.crew .rl,.nxt .rl){--ls:var(--zx)}
 :root.cl,:root.cl[data-theme],.cl body{color-scheme:light}
-.cl :is(.xpt b,.fxp p b,.gg,.good,#panel h2.good,.gag #obh,#ob.gag p b){display:inline-block;padding:2px 10px;border-radius:10px;background:var(--zw);color:var(--zwi)}
+.cl :is(.xpt b,.fxp p b,.gg,.good,#panel h2.good,.gag #obh,#ob.gag p b){display:inline-block;padding:2px 10px;border-radius:10px;background:var(--zw);color:var(--zwi);width:fit-content;justify-self:start}.cl .gg{justify-self:center}
 .cl :is(.xpt i,.fxp i,.seb i),.cl .xpb,.cl #list .top .xpb{background:rgb(var(--zxr)/.62)}.cl .seb u{background:rgb(255 255 255/.5)}
-.cl :is(.lgx,.lgm,.tcp svg){--ls:var(--zq)}.cl .smr .f{box-shadow:0 0 0 1.5px var(--zq)}
-.cl :is(.fni button,#fid){background:var(--zq);color:#fff}
-.cl :is(.act.sec2,#list .act.sec2,.chips [aria-pressed=true],#bkc .go,#pose .go,#cuc .go){box-shadow:inset 0 0 0 1.5px rgb(var(--zxr)/.3)}
+.cl :is(.lgx,.lgm,.tcp svg){--ls:var(--zx)}.cl .smr .f{box-shadow:0 0 0 1.5px var(--zx)}
+.cl :is(.fni button,#fid){background:var(--zk);color:var(--zq)}
 .cl body #tabs>*{box-shadow:0 14px 30px -14px rgb(var(--zxr)/.55),inset 0 0 0 1px rgb(var(--zxr)/.12)}
 </style>
 <style>
@@ -4460,18 +4464,32 @@ const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mx=(a,b,t)=>{const A=hx(
 /* distance entre deux couleurs sans tenir compte de l'axe rouge-vert, pour que les daltoniens les distinguent aussi */
 const cuL=c=>{const[r,g,b]=hx(c).map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4),l=Math.cbrt(.41222*r+.53633*g+.05145*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),s=Math.cbrt(.0883*r+.28172*g+.62998*b);return[.21045*l+.79362*m-.00407*s,.0259*l+.78277*m-.80868*s]},
  cuW=(c,s)=>{const A=cuL(c),d=x=>{const X=cuL(x);return Math.hypot(A[0]-X[0],A[1]-X[1])};return till(['#ffc933','#7fe3a0','#9cf5bb','#ffe9c0'].find(x=>d(x)>=.13)||'#fff1d6','#ffffff',x=>con(x,s)>=4.5)};
-/* ==== mode clair : les memes couleurs, posees sur un fond de jour ==== */
-const nuit=d=>({...d,zx:'#ffffff',zxr:'255 255 255',zq:d.zg}),
-jour=(d,a,c)=>{const W='#ffffff',K='#000000',q=d.zg,g=mx(mx(c,a,.25),W,.9),s=mx(mx(c,a,.5),W,.8),k=till(c,K,x=>con(x,g)>=3&&con(x,s)>=2.6),l=till(k,K,x=>con(x,s)>=4.5),b=W;
- return{...d,zg:g,z1:s,z2:mx(g,s,.6),z3:mx(s,q,.05),z5:mx(s,q,.14),zk:b,zk2:mx(b,q,.16),zk3:mx(b,q,.07),zk4:mx(b,q,.18),za:k,zh:mx(k,K,.12),zi:con(k,W)>=4.4?W:mx(k,'#08080a',.92),zl:l,zd:till(k,K,x=>con(x,mx(b,q,.07))>=4.5),zb1:mx(k,W,.42),zb2:mx(k,g,.62),zb3:mx(k,g,.86),zs:till(mx(q,g,.32),q,x=>con(x,s)>=4.6),zt:till(mx(q,W,.3),q,x=>con(x,mx(b,q,.07))>=5),zx:q,zxr:hx(q).join(' '),zq:q}},
-teinte=t=>{const o=thOf(t),d=derive(...o);return P.cl?jour(d,o[0],o[2]):nuit(d)};
 const THS=[['bleu','Obsidienne et bleu','#111217','#dfe5eb','#1f6bff'],['or','Noir, blanc et or','#0b0b0d','#ffffff','#d4a72c','#c0922a'],['rouge','Noir et rouge course','#111217','#dfe5eb','#e11d35'],['neon','Charbon, violet et vert acide','#18181c','#ece6ff','#b9f500','#723bfa'],['emeraude','Émeraude et citron','#016550','#fdfbfe','#ccfb26','#19a884'],['marine','Marine, lin et rose bonbon','#14224f','#f5ede0','#ff78b7','#5f7de0'],['vivant','Bleu vivant','#13234a','#f5f8fc','#1f6bff',null,'#20356a']];
 const HEX=/^#[0-9a-f]{6}$/i,okT=t=>Array.isArray(t)&&t.length==3&&t.every(c=>typeof c=='string'&&HEX.test(c));
-function derive(a,b,c,g,s){const W='#ffffff',K='#000000';a=till(a,K,x=>con(x,W)>=6.2);b=till(b,W,x=>con(x,a)>=8||x==W);c=till(c,W,x=>con(x,a)>=3);s=s||mx(a,W,.085);const zw=cuW(c,s);
- g=mx(g||c,W,g?0:.14);const al=till(c,W,x=>con(x,s)>=5),ad=till(c,K,x=>con(x,mx(b,a,.08))>=4.5&&con(x,b)>=4.8);
- return{zg:a,zw,zwi:con(zw,'#13234a')>=4.5?'#13234a':K,z1:s,z2:mx(a,s,.53),z3:mx(s,W,.034),z5:mx(s,W,.126),zk:b,zk2:mx(b,a,.14),zk3:mx(b,a,.08),zk4:mx(b,a,.2),za:c,zh:lum(c)>.4?mx(c,W,.3):mx(c,W,.16),zi:con(c,W)>=4.4?W:mx(c,'#08080a',.9),zl:al,zd:ad,zb1:g,zb2:mx(g,a,.55),zb3:mx(g,a,.84),zs:till(mx(b,a,.2),W,x=>con(x,s)>=4.5),zt:till(mx(a,b,.24),a,x=>con(x,b)>=5.5),zm:mx(b,W,.45),zn:mx(mx(b,a,.4),g,.32)}}
-const thOf=t=>okT(t)?t:(THS.find(x=>x[0]==t)||THS[0]).slice(2),thCss=t=>Object.entries(teinte(t)).map(([k,v])=>`--${k}:${v}`).join(';');
-function setTh(){const d=derive(...thOf(P.th)),D=teinte(P.th);for(const k in D)document.documentElement.style.setProperty('--'+k,D[k]);document.documentElement.classList.toggle('cl',!!P.cl);MB.reset();const y=d.zl==d.za?'#ffffff':d.zl;PS.v=(PS.v||0)+1;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=D.zg}
+const thOf=t=>Array.isArray(t)?t:(THS.find(x=>x[0]==t)||THS[0]).slice(2),thCss=t=>Object.entries(teinte(t)).map(([k,v])=>`--${k}:${v}`).join(';');
+/* ==== trois couleurs, --c60 --c30 --c10, tout le reste en est un melange ====
+   nom : [couleur, avec quoi, combien de %]. Cette table fabrique le CSS (clair.py) et sert de calcul de secours.
+   sombre : 60 fond sombre, 30 cartes claires. clair : 60 blanc, 30 cartes sombres. La table est la meme. */
+const MEL={zg:['c60'],zk:['c30'],za:['c10'],zq:['c60'],
+z1:['c60','zx',8.5],z2:['c60','z1',53],z3:['z1','zx',3.4],z5:['z1','zx',12.6],
+zk2:['c30','c60',14],zk3:['c30','c60',8],zk4:['c30','c60',20],
+zs:['c30','c60',20],zt:['c60','c30',24],
+zh:['c10','zx',16],zl:['c10','zx',28],zd:['c10','zq',20],
+zb1:['c10','c60',0],zb2:['zb1','c60',55],zb3:['zb1','c60',84]},
+MELS={zb1:['c10','#ffffff',14],zm:['c30','#ffffff',45],zn:['zn0','zb1',32],zn0:['c30','c60',40]},
+MELC={zb1:['c10','#ffffff',38],zm:['c60','c30',2],zn:['zn0','c10',32],zn0:['c60','c30',44]};
+/*FIN*/
+const JOUR=["#ffffff", "#111217", "#1f6bff"];
+const CMIX=!!(window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb,red,blue 20%)')),
+melange=(v,cl)=>{const T={...MEL,...(cl?MELC:MELS)},g=n=>n[0]=='#'?n:v[n]||(v[n]=T[n][1]?mx(g(T[n][0]),g(T[n][1]),T[n][2]/100):g(T[n][0]));for(const n in T)g(n);return v},
+/* corrections : seulement ce qui serait illisible avec le melange normal */
+palette=(t,cl)=>{const W='#ffffff',K='#000000',base=!t||t==THS[0][0],[a0,b0,c0,g0,s0]=thOf(t),a=till(a0,K,x=>con(x,W)>=6.2),b=till(b0,W,x=>con(x,a)>=8||x==W),c=cl?till(c0,K,x=>con(x,W)>=3):till(c0,W,x=>con(x,a)>=3),
+ R=cl?base?{c60:JOUR[0],c30:JOUR[1],c10:JOUR[2]}:{c60:W,c30:a,c10:c}:{c60:a,c30:b,c10:c},X=cl?R.c30:W;if(!cl&&s0)R.z1=s0;if(g0)R.zb1=mx(g0,W,cl?.38:0);
+ const d=melange({zx:X,...R},cl),fx=(n,vers,ok)=>{if(!ok(d[n])){const x=till(d[n],vers,ok);R[n]=d[n]=x}};
+ fx('zl',cl?K:W,x=>con(x,d.z1)>=4.5);fx('zd',cl?W:K,x=>con(x,d.zk3)>=4.5&&con(x,d.zk)>=4.5);fx('zs',X,x=>con(x,d.z1)>=4.5);fx('zt',d.zq,x=>con(x,d.zk3)>=4.5);
+ d.zi=con(d.za,W)>=4.4?W:mx(d.za,'#08080a',.92);if(d.zi!=W)R.zi=d.zi;d.zw=cuW(cl?till(c0,W,x=>con(x,a)>=3):c,s0||mx(a,W,.085));if(d.zw!='#ffc933')R.zw=d.zw;d.zwi=con(d.zw,'#13234a')>=4.5?'#13234a':K;if(d.zwi==K)R.zwi=K;if(base&&CMIX)delete R.c60,delete R.c30,delete R.c10;return{d,R}},
+derive=(...o)=>palette(o,0).d,teinte=t=>{const{d,R}=palette(t,P.cl);return CMIX?R:d};
+let thK=[];function setTh(){const d=derive(...thOf(P.th)),D=teinte(P.th),st=document.documentElement.style;thK.forEach(k=>st.removeProperty('--'+k));thK=Object.keys(D);for(const k of thK)st.setProperty('--'+k,D[k]);document.documentElement.classList.toggle('cl',!!P.cl);MB.reset();const y=d.zl==d.za?'#ffffff':d.zl;PS.v=(PS.v||0)+1;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=P.cl?palette(P.th,1).d.zg:d.zg}
  [[d.z2,'#ffffff',d.za,y,'#ffffff',d.zl],[d.zb2,'#ffffff','#0b0c10',d.zi=='#ffffff'?d.zl:'#ffffff','#ffffff',d.zl],['#0b0c10',d.zl,d.za,y,'#ffffff',d.zl],[mx(d.zg,'#ffffff',.2),'#ffffff','#0b0c10',mx(d.zl,'#ffffff',.4),'#ffffff',mx(d.zl,'#ffffff',.4)]].forEach((c,i)=>c.forEach((v,j)=>PS[i][j]=v))}
 setTh();
 /* essayer un theme : fondu court, message, retour possible */
@@ -4481,8 +4499,8 @@ let cuT;function cuDit(undo){clearTimeout(cuT);let e=$('#cut');if(!e){e=document
 /* v : cle d'un theme ou trois couleurs ; apres : ce que l'ecran doit remettre a jour */
 function cuMet(v,apres=()=>{},av=P.th){const pose=x=>cuFondu(()=>{if(x===undefined)delete P.th;else P.th=x;P.nc=1;save();setTh();apres()});pose(v);journal('theme_change',{id:cuNow()});cuDit(()=>{pose(av);setTimeout(()=>journal('theme_change',{id:cuNow()}),0)})}
 /* joueurs deja la : on propose une fois, on ne change rien tout seul */
-const cuCarte=()=>P.ob&&P.lvl!=null&&!P.nc&&cuNow()!='vivant'&&!bkDu()?`<div id="cuc"><span class="cuv" aria-hidden="true" style="${thCss('vivant')}"><i></i><i></i></span><span><b>De nouvelles couleurs</b><small>Un bleu plus vif, et une couleur réservée à tes réussites.</small></span><button class="go" id="cu1">Essayer les nouvelles couleurs</button><button class="nn" id="cu0">Non merci</button></div>`:'';
-function cuBind(){if(!$('#cuc'))return;$('#cu0').onclick=()=>{P.nc=1;save();$('#cuc').remove()};$('#cu1').onclick=()=>cuMet('vivant',()=>{const y=scrollY;route();scrollTo(0,y)})}
+const cuCarte=()=>P.ob&&P.lvl!=null&&!P.nc&&!P.cl&&!bkDu()?`<div id="cuc"><span class="cuv" aria-hidden="true"><i></i><i></i></span><span><b>De nouvelles couleurs</b><small>Un mode clair : blanc, noir et bleu. Tu reviens en arrière en touchant la tour.</small></span><button class="go" id="cu1">Essayer les nouvelles couleurs</button><button class="nn" id="cu0">Non merci</button></div>`:'';
+function cuBind(){if(!$('#cuc'))return;$('#cu0').onclick=()=>{P.nc=1;save();$('#cuc').remove()};$('#cu1').onclick=()=>{P.nc=1;save();$('#cuc').remove();scrollTo({top:0,behavior:calm()?'auto':'smooth'});const b=$('.top>.tour');b.focus({preventScroll:true});setTimeout(()=>modeMet(b),calm()?0:450)}}
 /* le curseur : une tour noire la nuit, une tour blanche le jour. Pour changer, elle saute sur le pion d'a cote */
 const trPc=(k,c)=>`<svg class="${c}" viewBox="0 0 45 45"><use href="#a${k}"/></svg>`,
 tour=()=>`<button class="tour" role="switch" aria-checked="${!!P.cl}" aria-label="Mode clair"><i class="ca"></i><i class="cb"></i><span class="trc"><span class="rn">${trPc('bP','n')+trPc('wP','b')}</span></span><span class="tr0">${trPc('bR','n')+trPc('wR','b')}</span></button>`;
@@ -4513,7 +4531,7 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('.tour');if(b){
 const trTop=f=>(...a)=>f(...a).replace('<div class="in">',tour()+'<div class="in">');
 function pageTh(){const cur=()=>okT(P.th)?'':(THS.find(x=>x[0]==P.th)||THS[0])[0],T3=[['Fond','60 %'],['Cartes','30 %'],['Accent','10 %']];
  const pv=t=>`<span class="tcp"><svg viewBox="0 -14 276 336" aria-hidden="true"><use href="#lN"/></svg><span class="tcc"><i></i></span></span><span class="tcb"><i></i><i></i><i></i></span>`;
- list('profil',top_('Mes couleurs','Choisis une ambiance. Tout le site change tout de suite.','<button class="back" data-go="profil">‹ Profil</button>','aP')+`</div></header><div class="g"><div class="in"><div class="tml"><span><b class="tmx">${P.cl?'Mode clair':'Mode sombre'}</b><small>Touche la tour pour changer.</small></span>${tour()}</div><div class="grid tcs">${THS.map(t=>`<button class="it" data-th="${t[0]}" aria-pressed="${t[0]==cur()}" style="${thCss(t[0])}">${pv()}<h3>${t[1]}</h3><p class="st">${t[0]==cur()?'Choisi':'Essayer'}</p></button>`).join('')}</div>
+ list('profil',top_('Mes couleurs','Choisis une ambiance. Tout le site change tout de suite.','<button class="back" data-go="profil">‹ Profil</button>','aP')+`</div></header><div class="g"><div class="in"><div class="tml"><span><b class="tmx">${P.cl?'Mode clair':'Mode sombre'}</b><small>Touche la tour pour changer.</small></span>${tour()}</div><div class="grid tcs">${THS.map(t=>`<button class="it tm" data-th="${t[0]}" aria-pressed="${t[0]==cur()}" style="${thCss(t[0])}">${pv()}<h3>${t[1]}</h3><p class="st">${t[0]==cur()?'Choisi':'Essayer'}</p></button>`).join('')}</div>
  <h2 class="sec">Sur mesure</h2><p class="foot">Compose ton thème avec trois couleurs. Si le texte devient difficile à lire, je rectifie un peu.</p><div class="tcm">${T3.map(([n,q],i)=>`<label for="tc${i}"><input type="color" id="tc${i}" value="${thOf(P.th)[i]}"><span><b>${n}</b>${q}</span></label>`).join('')}</div><p class="foot" id="tcx" role="status"></p>
  <h2 class="sec">Tes pièces</h2><p class="foot">Le set Atelier suit ton thème. Les autres gardent leurs propres couleurs.</p><button class="act sec2" data-go="sets">Changer de set</button></div></div>`);
  const mark=()=>document.querySelectorAll('[data-th]').forEach(x=>{const o=x.dataset.th==cur();x.setAttribute('aria-pressed',o);x.querySelector('.st').textContent=o?'Choisi':'Essayer'});
