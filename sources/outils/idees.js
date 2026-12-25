@@ -1,8 +1,6 @@
-/* node outils/idees.js : chaque scene de « L'idee en images » est jouable, chaque fleche part d'une piece du bon camp et suit son deplacement */
-const {Chess}=require('chess.js'),fs=require('fs'),h=fs.readFileSync(__dirname+'/../../index.html','utf8');
-const S=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n'),a=S.indexOf('const IDEES={'),b=S.indexOf('function jouerIdee(');
-const oi=S.indexOf('const OPENINGS=');if(a<0||oi<0)throw new Error('introuvable');
-const V={};for(const m of S.slice(a,b).matchAll(/'([a-z0-9-]+-\d)':\[\[/g))V[m[1]]=1;
-const F=new Function('Chess',S.slice(a,b)+';return{IDEES,idTour,idScene}')(Chess);let bad=0,n=0;
-for(const k in F.IDEES)for(const s of F.IDEES[k]){n++;if(s.length<4||s[1].length>105||!/[.!]$/.test(s[1])){bad++;console.log(k,s[1])}}
-console.log(Object.keys(F.IDEES).length+' variantes, '+n+' scènes, '+bad+' en défaut');process.exit(bad?1:0);
+/* node outils/idees.js : chaque film de « L'idee en images » a une question, un resultat, des coups bien formes et des phrases courtes */
+const fs=require('fs'),D=fs.readFileSync(__dirname+'/../studio/idees.txt','utf8').trim().split('\n');let k,n=0,bad=0;const F={};
+const mal=(...a)=>{bad++;console.log(k,...a)};
+for(const l of D){if(l[0]=='#'){k=l.slice(1);F[k]=[];continue}const[p,t,x,m='',c='',f='']=l.split('|');n++;F[k].push(t);if(!/^(\+|\d+)$/.test(p)||!/^[QDSsPR]?$/.test(t))mal('entete',l);if(!x||x.length>115||!/[.!?]$/.test(x))mal('texte',x);for(const q of(m+' '+f).split(' ').filter(Boolean))if(!/^!?([a-h][1-8]){2}$/.test(q))mal('coup',q);for(const q of c.split(' ').filter(Boolean))if(!/^[a-h][1-8]$/.test(q))mal('case',q)}
+for(k in F){if(!F[k].includes('Q'))mal('sans question');if(F[k][F[k].length-1]!='R')mal('sans resultat')}
+console.log(Object.keys(F).length+' variantes, '+n+' scènes, '+bad+' en défaut');process.exit(bad?1:0);

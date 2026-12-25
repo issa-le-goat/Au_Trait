@@ -466,7 +466,9 @@ Qb6 Tu attaques b2.
 Qb3 Ils proposent l'échange.
 c4 Tu gagnes de l'espace et chasses la dame.
 Qc2 Elle recule.
-Bf5 Le coup malin : si la dame prend, ...Dxb2 attaque la tour a1 et gagne gros. Il ne marche que si le cavalier est encore en b1.
+Nf6 Ton cavalier défend d5. C'est indispensable avant de sortir le fou.
+Nf3 Développement.
+Bf5 Le coup malin : si la dame prend, ...Dxb2 attaque la tour a1 et gagne gros. Il marche car d5 est défendu et leur cavalier est encore en b1.
 Qc1 Elle doit reculer encore.
 e6 Tu te développes avec plusieurs temps d'avance.`},
 {name:'Solide : ...e6 et ...Fd6',idea:"Tu proposes l'échange de leur bon fou.",plan:"Installe ton cavalier en e4 : c'est la case faible de leur schéma.",line:`Nf6 Développement.

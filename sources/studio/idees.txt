@@ -1,0 +1,582 @@
+#italienne-0
+4|Q|Les noirs ont défendu e5. Quelle est la case la plus fragile chez eux ?
+4||f7 : seul le roi la défend.||f7
+5|D|Donc le fou va en c4. Il vise f7 tout de suite.||f7|c4f7
+6|S|Et si tu fonces en f7 ? Le roi reprend : tu as donné un fou pour un pion.|c4f7 !e8f7|f7
+7|D|Donc tu prépares. Le pion c3 soutiendra la poussée d4.||d4|c3d4
++|P|Il manque un attaquant. Ton cavalier passe par f1, puis g3.|d2f1 f1g3|g3 f5|g3f5
++|R|Tout est prêt : d4 ouvre le jeu, avec toutes tes pièces derrière.|d2f1 f1g3 d3d4|d4
+#italienne-1
+6|Q|Tu veux jouer c3 et d4 vite. Comment gagner du temps ?||c3 d4
+7|D|Tu offres le pion b4. Il attaque le fou, qui doit réagir.||b4|b4c5
+8||Le fou a pris. Il est maintenant juste devant c3.||b4 c3
+9|D|Donc c3 arrive avec une menace : le fou doit encore bouger.|||c3b4
+11|D|Et d4 suit aussitôt. Un pion donné, deux coups d'avance.||d4 e4|d4e5
++|P|Fou en a3 : le roi noir ne peut plus roquer.|c1a3|f8|a3f8
++|R|Un pion de moins, mais leur roi reste au centre et tes pièces arrivent.|c1a3 d1b3|e8|c4d5
+#italienne-2
+6|Q|Ton fou vise f7. Qui peut l'aider ?||f7|c4f7
+7|D|Le cavalier, en g5. À deux contre un, f7 est en danger.||f7|g5f7 c4f7
+10|Q|Les noirs ont fermé la diagonale, puis repris en d5. Comment faire sortir leur roi ?||e8 d5
+12|D|En donnant ton cavalier en f7 : le roi doit prendre.||f7
+13|D|Échec avec la dame en f3. Elle attaque aussi d5.||d5|f3f7 f3d5
+13|S|Et si le roi recule ? Tu prends d5 avec échec, et le mat approche.|!f7g8 c4d5|g8|d5g8
+15|D|Pour garder d5, il doit donc aller en e6. Tu ajoutes un attaquant.||e6 d5|c3d5 c4d5 f3d5
++|R|Ton but : ouvrir les colonnes d et e contre ce roi, avec d4 et la tour en e1.|d2d4 e1g1 f1e1|e6
+#italienne-3
+9|Q|Tu as gagné le pion d5. Que vont faire les noirs ?||d5
+10||Ils ne reprennent pas : ils attaquent ton fou.||c4|!a5c4
+11|D|Donc tu bouges le fou avec échec, sans perdre de temps.||e8|b5e8
+14||Le pion c6 attaque encore ton fou.||b5|!c6b5
+15|D|Il rentre en e2, à l'abri. Ton pion de plus est toujours là.||e2
+19|D|Ils chassent ton cavalier avec e4. Il saute en e5, au lieu de reculer.||e5
++|R|Finis ton développement : d4, petit roque. Ensuite, ton pion de plus comptera.|d2d4 e1g1|d4 g1
+#espagnole-0
+4|Q|Tu attaques e5, mais le cavalier c6 le défend. Que faire ?||e5 c6|f3e5
+5|D|Attaquer le défenseur : le fou va en b5.||c6|b5c6
+6|s|Et si tu prends tout ? La dame noire arrive en d4 et récupère son pion.|b5c6 !d7c6 f3e5 !d8d4|e5 e4|!d4e5 !d4e4
+7|D|Donc tu ne te presses pas. Le fou recule, la pression reste.||a4
+15||Le pion c3 prépare d4, et laisse une case au fou, en c2.||d4 c2|c3d4
+21|D|Voilà d4 : ton centre est complet.||d4 e4|d4e5
++|R|Le centre tient. Ton cavalier peut donc voyager jusqu'en g3, vers le roi noir.|b1d2 d2f1 f1g3|f5 h5|g3f5
+#espagnole-1
+8|Q|Les noirs ont pris e4. Faut-il courir après ce pion ?||e4
+9|D|Non : tu ouvres le centre avec d4, car leur roi y est encore.||d4 e8|d4e5
+11||Le cavalier attaquait ton fou. Tu l'échanges en c6.||c6
+13|D|Tu reprends ton pion, en attaquant le cavalier.||e5|e5d6
+16||Les dames sont parties. Le roi noir ne peut plus roquer.||d8
+17|Q|Compte les pions à l'aile roi. Que vois-tu ?||e5 f2 g2 h2 f7 g7 h7
++|R|Quatre contre trois ! Avance-les : à la fin, l'un d'eux peut passer.|h2h3 g2g4|e5 f2 g4 h3|g4f5
+#espagnole-2
+6|Q|Ton fou est attaqué. Et si tu l'échangeais ?||b5|!a6b5
+8||Les noirs reprennent : ils ont deux pions sur la même colonne.||c7 c6
+11|D|Donc tu ouvres le centre. Tu veux garder plus de pions qu'eux à l'aile roi.||d4|d4e5
+17||Compte à l'aile roi : quatre pions contre trois.||e4 f2 g2 h2
++|P|Alors échange des pièces : moins il en reste, plus tes pions comptent.|b1c3 c1e3|e3 c3
++|R|En finale, tes quatre pions en font passer un. Les leurs, doublés, ont du mal.|b1c3 c1e3 f2f4|e4 f4 g2 h2
+#ecossaise-0
+4|Q|Tes pièces attendent derrière les pions. Comment ouvrir vite ?||c1 f1
+5|D|Avec d4 : tu provoques l'échange au centre.||d4 e5|d4e5
+8||Ton cavalier a repris, mais le fou l'attaque.||d4|!c5d4 !c6d4
+9|D|Tu le soutiens en sortant une pièce : fou en e3.||d4|e3d4
+11|D|La dame noire s'y met aussi. Donc c3 ajoute un défenseur.||d4|c3d4 e3d4
+16||Elle change alors de cible : e4.||e4|!g6e4
++|R|Le cavalier garde e4, puis f4 chasse leur meilleure pièce.|b1d2 f2f4|e5|f4e5
+#ecossaise-1
+8|Q|Les noirs attaquent e4. Comment répondre sans reculer ?||e4|!f6e4
+9|D|Tu échanges d'abord en c6, pour libérer ton pion e.||c6
+11|D|Il avance, et chasse le cavalier.||e5|e5f6
+12||La dame noire cloue ce pion. Mais elle enferme son propre fou !||e7 f8|!e7e5
+13|D|Ta dame soutient e5. Le cavalier noir est vraiment attaqué.||e5|e2e5 e5f6
+17||Ils clouent ton pion c4. Tu le soutiens avec b3.||c4|b3c4
++|R|Fou en b2, l'autre en g2 : tes deux fous regardent tout leur camp.|c1b2 g2g3 f1g2|b2 g2|b2e5
+#ecossaise-2
+6|Q|Faut-il reprendre d4 tout de suite ?||d4|f3d4
+7|D|Pas forcément. D'abord une pièce qui menace : le fou vers f7.||f7|c4f7
+9|D|Leur cavalier attaque e4 ? Le pion avance et l'attaque à son tour.||f6|e5f6
+10||Ils répondent par d5, contre ton fou.||c4|!d5c4
+11|D|Donc il bouge utile : en b5, il cloue le cavalier.||c6|b5c6
+13||Ce cavalier cloué ne défend plus d4. Tu reprends le pion.||d4|d4c6
++|R|Il reste leur cavalier e4. Chasse-le avec f3, puis installe ton fou.|f2f3 c1e3|e4 e3|f3e4
+#gambit-dame-0
+2|Q|Le pion d5 empêche ta poussée e4. Comment l'enlever ?||d5 e4|!d5e4
+3|D|Tu l'attaques avec c4. S'il prend, il quitte le centre.||d5|c4d5
+4||Les noirs tiennent avec e6. Mais leur fou c8 est enfermé.||c8 e6
+7|D|Tu vises le défenseur de d5 : le fou attaque le cavalier f6.||f6|g5f6
+13||La colonne c va s'ouvrir. Ta tour y est déjà.||c1
+17||Les noirs ont pris c4 : leur pion d5 n'est plus là.||d5 e4
++|R|La poussée e4 redevient possible : roque, soutiens-la, puis avance.|e1g1 d1e2 e3e4|d4 e4|e4d5
+#gambit-dame-1
+4|Q|Les noirs ont pris c4. As-tu vraiment perdu un pion ?||c4
+7|D|Non : e3 ouvre la route de ton fou vers c4.||c4|f1c4
+7|s|Et s'ils gardent le pion avec b5 ? Ton pion a4 attaque leur chaîne.|!b7b5 a2a4|b5 c4|a4b5
+9||Le pion est repris, et ton fou est déjà actif.||c4
+13|D|Ils préparent b5 pour chasser ton fou. Donc tu joues a4.||b5|a4b5
++|P|La tour en d1 se place derrière ton pion d.|f1d1|d1 d4
++|R|Puis d5 ouvre le centre, pendant que leur roi y est encore.|f1d1 d4d5|d5 e8|d5e6
+#gambit-dame-2
+4||Les noirs soutiennent d5 avec c6. Leur fou c8 reste libre.||c8 d5
+8|Q|Ils prennent c4. Que préparent-ils pour le garder ?||c4
+9|D|La poussée b5. Donc tu joues a4 avant.||b5|a4b5
+10||Leur fou surveille e4, la poussée dont tu rêves.||e4|!f5e4
+13|D|Tu reprends ton pion en sortant une pièce.||c4
++|P|Pour jouer e4, il faut plus de soutien : dame en e2.|d1e2|e4
++|R|e4 arrive : leur fou doit reculer, et ton centre domine.|d1e2 e3e4|d4 e4|e4f5
+#londres-0
+2|Q|Si tu joues e3 tout de suite, quelle pièce sera enfermée ?||e3
+3|D|Le fou c1. Donc tu le sors d'abord.||f4
+9||Ensuite viennent e3 et c3 : d4 est protégé deux fois.||d4|c3d4 e3d4
+12||Les noirs veulent échanger ton bon fou.||f4|!d6f4
+13|D|Tu recules en g3. S'ils prennent là, ton pion h reprend et ta tour s'ouvre.||g3 h1
+17|D|Le centre est solide, donc ton cavalier peut sauter en e5.||e5
++|R|f4 soutient ce cavalier, puis la dame rejoint l'attaque vers h7.|f2f4 d1f3|e5 h7|d3h7
+#londres-1
+10|Q|La dame noire attaque b2. Quel est le bon réflexe ?||b2|!b6b2
+11|D|Dame contre dame : tu défends b2, et tu proposes l'échange.||b3|b3b6
+11|s|Et s'ils prennent ? Ton pion a reprend, et ta tour a une colonne ouverte.|!b6b3 a2b3|a1|a1a7
+12||Ils préfèrent c4. Mais du coup, plus rien n'attaque d4.||c4 d4
+13|Q|Leur chaîne de pions est bloquée. Où la frapper ?||c4 d5
+15|D|À sa base, d5 : c'est le coup e4.||d5|e4d5
++|R|Ton centre peut avancer, le leur est figé. Développe-toi derrière.|g1f3 f1e2|e4 d4
+#sicilienne-0
+1|Q|Les blancs veulent les pions e4 et d4 ensemble. Comment les gêner ?||d4 e4|!d2d4
+2|D|Avec c5 : s'ils jouent d4, tu échanges un pion de côté contre un pion du centre.||d4|c5d4
+9|Q|Quelle case leurs pièces aimeraient-elles occuper chez toi ?||b5|!c3b5 !d4b5
+10|D|b5. Le petit coup a6 la leur interdit.||b5|a6b5
+12|D|Plus de saut en b5, donc tu peux chasser le cavalier avec e5.||e5|e5d4
+19||Leur roi part à l'aile dame. C'est là que tu vas attaquer.||c1
++|R|b5, dame en c7, tour en c8 : tout arrive vers leur roi.|b7b5 d8c7 a8c8|c8 c1
+#sicilienne-1
+9|Q|Où placer ton fou pour qu'il serve toute la partie ?||f8
+12|D|En g7 : il regarde le centre, et derrière, l'aile dame.||g7 d4
+17||Les blancs ont roqué côté dame. Ils vont lancer leurs pions contre ton roi.||c1 h4|!h2h4
+17|Q|On t'attaque sur un côté. Où faut-il répondre ?
+18|D|Au centre, et tout de suite : d5.||d5|d5e4
++|s|S'ils échangent, la colonne b s'ouvre devant leur roi.|!e4d5 f6d5 !d4c6 b7c6|b8 b2
++|R|Ta tour arrive en b8, ton fou aide de loin : c'est toi qui attaques.|!e4d5 f6d5 !d4c6 b7c6 a8b8|b2|b8b2 g7c3
+#sicilienne-2
+3|Q|Pourquoi c3 ? Que préparent les blancs ?||d4|!d2d4
+4|D|Un grand centre. Mais leur cavalier n'a plus c3 pour défendre e4 : attaque-le !||e4 c3|f6e4
+6||Le pion avance, et ton cavalier s'installe en d5.||d5
+12|D|Un pion trop avancé se grignote : d6 attaque e5.||e5|d6e5
+17||Ils répondent par d5, contre ton cavalier.||c6|!d5c6
+18|D|Il bouge en attaquant leur bon fou.||b3|a5b3
+20|R|Le fou est échangé. Leur pion d5 est seul, et deux de tes pièces le visent.||d5|b6d5 d8d5
+#francaise-0
+5|Q|Le centre est fermé. Où attaque-t-on une chaîne de pions ?||d4 e5
+6|D|À sa base : d4. C'est le coup c5.||d4|c5d4
+10||Pion et cavalier visent d4. La dame regarde aussi b2.||d4 b2|c5d4 c6d4 b6b2
+11||Les blancs veulent pousser b4 pour respirer.||b4|!b2b4
+12|D|Donc c4 : s'ils poussent b4, tu peux prendre en passant.||b3 b4
+14||Ton cavalier surveille b3. L'aile dame est verrouillée.||b3|a5b3
++|R|Là-bas, plus de danger. Tu attaques donc l'autre bout de la chaîne avec f6.|g8e7 f7f6|e5|f6e5
+#francaise-1
+5|Q|Qu'est-ce qui défend le pion e4 ?||e4|!c3e4
+6|D|Le cavalier c3. Donc tu le cloues : e4 n'est plus protégé.||c3 e4|b4c3
+11||Tu donnes ton fou, mais leurs pions c sont doublés.||c2 c3
+13||En échange, leur dame menace ton roi. C'est le prix à payer.||g7|!g4g7
+15|Q|Leur fou vise h7. Que faut-il faire avant d'attaquer ?||h7|!d3h7
++|D|Fermer la route : f5 arrête le fou, et attaque la dame.|f7f5|f5|f5g4
++|R|Ton roi respire. Ta dame peut enfin aller attaquer les pions c.|f7f5 d8a5|c3|a5c3
+#francaise-2
+4|Q|Quel est le gros défaut de la française ?||c8 e6
+6|D|Le fou c8, enfermé par e6. Ici, e6 a disparu : il est libre !||c8|c8g4
+13||Les blancs clouent ton cavalier.||f6|!g5f6
+14|D|Tu fais pareil chez eux : l'équilibre est gardé.||f3|g4f3
++|P|Le pion c6 renforce d5. Le cavalier d7 protège celui de f6.|c7c6 b8d7|d5 f6|c6d5 d7f6
++|R|Ta tour prend la colonne e, la seule ouverte : c'est là que tout se joue.|c7c6 b8d7 f8e8|e8 e1
+#caro-kann-0
+1|Q|Tu veux jouer d5. Quel pion peut l'aider sans enfermer le fou c8 ?||d5 c8
+2|D|Le pion c, en c6. Le fou garde sa diagonale.||c6 c8
+8|D|Il sort donc avant e6, et attaque le cavalier.||f5|f5e4
+11|Q|Les blancs jouent h4. Pourquoi ce coup bizarre ?||h4
+11|S|Regarde : si tu ne fais rien, h5 enferme ton fou.|a7a6 !h4h5|g6|!h5g6
+12|D|Donc h6 : le fou pourra se cacher en h7.||h7|g6h7
++|R|Pas de faiblesse. Mets ton roi à l'abri, puis libère-toi avec c5.|g8f6 f8e7 e8g8 c6c5|c5 g8|c5d4
+#caro-kann-1
+5|Q|Le centre est fermé. Quelle pièce doit sortir avant e6 ?||c8 e6
+6|D|Le fou : une fois en f5, e6 ne l'enferme plus.||f5
+10|D|Ta position est solide, donc tu attaques la base de la chaîne.||d4|c5d4
+13||Leur cavalier a repris, et il vise ton fou.||f5|!d4f5
+14|D|Tu le protèges en sortant un cavalier.||f5|e7f5
++|P|Le fou recule en g6 : il laisse sa place au cavalier.|f5g6|g6 f5
++|R|Cavalier en f5 : d4 et e5 sont attaqués en même temps.|f5g6 e7f5|d4 e5|f5d4 c6e5
+#caro-kann-2
+6|Q|Compte les pions à l'aile dame. Qui en a le plus ?||a7 b7 a2 b2 c2
+6||Les blancs : trois contre deux. On dirait un défaut, mais c'est ton plan.||a7 b7
+13||D'abord, un danger : la dame blanche attaque b7.||b7|!b3b7
+14|D|Ta dame le défend en d7.||b7|d7b7
++|P|Maintenant, avance ton petit groupe : b5, puis b4.|a7a6 b7b5 b5b4|c3|b4c3
++|R|Après l'échange, leur pion c3 est seul. Tu as une cible pour toute la partie.|a7a6 b7b5 b5b4 b4c3 !b2c3|c3
+#scandinave-0
+1|Q|Peut-on attaquer e4 dès le premier coup ?||e4
+2|D|Oui, avec d5. Les blancs doivent répondre tout de suite.||e4|d5e4
+5|Q|Ta dame a repris, et le cavalier l'attaque. Où aller ?||d5|!c3d5
+6|D|En a5 : difficile à chasser, et elle surveille c3.||a5 c3|a5c3
+10||c6 lui prépare une sortie, en c7.||c7|a5c7
+14||Ton fou est sorti avant e6 : aucune pièce enfermée.||f5 e6
++|R|Ta structure est solide. Roque, puis attaque leur centre avec c5.|f8e7 e8g8 c6c5|c5 g8|c5d4
+#scandinave-1
+3|Q|Si ta dame reprend en d5, que va-t-il se passer ?||d5|d8d5
+3|s|Le cavalier blanc sort en l'attaquant : tu perds un temps.|d8d5 !b1c3|d5|!c3d5
+4|D|Donc tu prépares la reprise avec ton cavalier.||d5|f6d5
+9|Q|Ils te chassent, et leur centre grandit. Une force, ou une cible ?||c4 d4|!c4d5
+12|D|Une cible ! Ton fou en g7 attaque d4.||d4|g7d4
+16||Ton cavalier l'attaque aussi.||d4|c6d4 g7d4
++|R|Il ne manque que e5 : leur centre doit céder ou avancer.|e7e5|d4|e5d4 c6d4
+#est-indienne-0
+7|Q|Les blancs ont tout le centre. Est-ce grave ?||c4 d4 e4
+12|D|Non : ton roi est à l'abri, et tu frappes avec e5.||e5|e5d4
+15|Q|Ils ferment avec d5. Vers où pointent tes pions ?||d6 e5
+18|D|Vers leur roi. Donc c'est là que tu attaques. Ton cavalier libère le pion f.||f5|f7f5
+22||f5, puis f4 : tu gagnes de la place devant leur roi.||f4 g1
++|P|La tour passe par f6 pour aller en g6.|f8f6 f6g6|g6 g1
++|R|h5, puis g4 : la colonne g va s'ouvrir en face du roi.|f8f6 f6g6 h7h5 g5g4|g1 g4
+#est-indienne-1
+9|Q|f3 protège bien e4. Mais quelle pièce perd sa meilleure case ?||f3 e4
+9||Leur cavalier : il ne peut plus sortir en f3, donc d4 est moins soutenu.||g1 f3 d4
+12|D|Donc tu attaques d4, avec c5.||d4|c5d4
+12|s|Et s'ils prennent c5 ? Les dames s'échangent, et ton fou g7 se réveille.|!d4c5 d6c5 !d1d8 f8d8 !e3c5 b8c6|g7 c5
+14||Ils tiennent d4. Ton cavalier ajoute sa pression.||d4|c6d4 c5d4
++|R|Tu ouvres alors une deuxième porte : tour en b8, puis b5.|a8b8 b7b5|b5 c4|b5c4
+#est-indienne-2
+9|Q|Quatre pions avancés. Qui va tous les défendre ?||c4 d4 e4 f4
+12|D|Personne ne peut tout garder. Commence par c5.||d4|c5d4
+14|D|Ils avancent en d5. Alors e6 ouvre le jeu.||d5|e6d5
+18|D|La colonne e s'ouvre : ta tour se met en face de e4.||e4|e8e4 f6e4
+18|S|S'ils oublient de le défendre, tu le prends.|!a2a3 f6e4|e4
++|R|e4 est leur point faible. Avec a6 et b5, tu vas chasser son défenseur.|a7a6 b7b5|e4 c3|e8e4 f6e4
+#alien-0
+9|Q|Ton cavalier regarde f7. Et s'il prenait ?||f7|g5f7
+12||Tu perds un cavalier, mais le roi noir est dehors.||f7
+13|D|Donc il faut aller vite : l'autre cavalier arrive.||e5|f3e5
+15|D|Échec. Le roi recule, et il n'a presque plus de cases.||g8|e5f7
+17|D|Le fou donne échec à son tour. Les noirs vont bloquer en e6.||e6|c4e6
+20||Tu attaques leur fou avec g4. Il recule en h7, et bouche la sortie de son roi !||h7 g8
+21|R|Ton fou prend en e6 : échec et mat.||g8|e6g8
+#alien-1
+14|Q|Ton cavalier est cloué devant ta dame. Peut-il bouger quand même ?||f3 d1|!g4f3
+15|D|Oui, s'il donne échec : ils n'ont pas le temps de prendre ta dame.||f7|e5f7
+17|D|Le roi recule, et ton cavalier prend le fou qui le clouait.||g4
+19|D|Ils reprennent. Mais tu places un échec, et ils doivent bloquer.||e6|c4e6
+21||Ta dame reprend en g4. Compte : autant de pièces, et un pion de plus pour toi.||g4
++|R|Leur roi enferme encore sa tour. Roque, tour en e1, et vise e6.|e1g1 f1e1|e6 h8|e1e6 g4e6 c4e6
+#alien-2
+14|Q|Les noirs ferment la diagonale. Où sont-ils encore faibles ?||f7 g6 h7
+15|D|Autour du roi : g6 et h7 sont mal gardées. Ton fou vient en d3.||g6 h7|d3h7
+19|D|Pas de précipitation : ton roi se met à l'abri, et la tour arrive en e1.||e1 g1|e1e6
+21||Le pion c3 libère la case c2 pour ton fou.||c2|d3c2
++|P|Il recule en c2, et la dame passe devant : deux pièces vers h7.|d3c2 d1d3|h7|d3h7
++|R|Le cavalier en e5 complète l'attaque : c'est ta réponse à la pièce donnée.|d3c2 d1d3 f3e5|e5 h7|d3h7 e5f7
+#alien-3
+14|Q|Les noirs attaquent d4. Faut-il le sauver ?||d4|!c5d4
+15|D|Non : tant que tu donnes échec, c'est toi qui décides.||f7|c4f7
+17|D|Encore un échec, et ton cavalier est au cœur de leur camp.||e5|e5f7
+19|D|Il s'installe en g6 : la tour h8 est attaquée, et coincée.||h8|g6h8
+23||Ta dame soutient ce cavalier gênant.||g6|d3g6
++|R|Leur tour h8 ne joue plus. Attaque e6 avant qu'elle sorte.|f1e1|h8 e6|e1e6 c4e6
+#moderne-0
+3|Q|Les blancs prennent le centre. Faut-il se battre tout de suite ?||d4 e4
+4|D|Non : tu le surveilles de loin, avec le fou en g7.||d4|g7d4
+9||Leur dame et leur fou visent h6 : ils t'attendent si tu roques.||h6|!e3h6
+10|D|Donc tu ne roques pas. Tu avances à l'aile dame : a6 et b5.||b5|b5b4
+13||Et leur roi va justement de ce côté !||c1
+16|D|h5 arrête leur pion h, pour être tranquille.||h5
++|R|Maintenant c5 : tu ouvres des lignes vers leur roi.|c7c5 a8c8|c5 c1|c5d4
+#moderne-1
+7|Q|Trois pions blancs au centre. Que menacent-ils ?||d4 e4 f4
+7||La poussée e5, pour t'étouffer.||e5|!e4e5
+10|D|Tu te prépares : b5, et ton fou ira en b7.||b7|c8b7
+12||Ce fou regarde e4. Si ce pion avance, sa ligne s'ouvre.||e4|b7e4
+15||Justement, e5 arrive : ton fou b7 respire.||b7 f3|b7f3
+16|D|Et c5 frappe d4, le pion qui soutient e5.||d4|c5d4
+16|R|Deux pions attaqués à la fois : leur centre se fissure.||d4 e5|c5d4 d6e5
+#moderne-2
+7|Q|Les blancs jouent calmement. Que faire de ce temps ?
+10|D|Finir ton développement : cavalier sorti, roi à l'abri.||f6 g8
+12|D|c6 garde b5 et d5 : leurs cavaliers n'y viendront pas.||b5 d5|c6b5 c6d5
+16|D|Tout est prêt, donc tu frappes avec e5.||d4|e5d4
+16|S|Et s'ils prennent deux fois en e5 ? Ils perdent une pièce.|!d4e5 d6e5 !f3e5 d7e5|e5
++|R|Dame en c7, tour en e8 : e5 est solide, et tu regardes e4.|d8c7 f8e8|e5 e4|f6e4
+#moderne-3
+5|Q|Avec c4, quel pion blanc ne pourra plus protéger d4 ?||d4
+5||Le pion c : il est passé devant. La case d4 devient ta cible.||c4 d4
+8|D|Cavalier et fou la visent ensemble.||d4|c6d4 g7d4
+12|D|Quand ils poussent d5, ton cavalier saute en d4.||d4
+12|s|Et s'ils le prennent ? Ton pion reprend, et attaque leur cavalier.|!e3d4 e5d4|c3|d4c3
+16||Le centre est fermé : tu joues f5, vers leur roi.||f5|f5e4
++|R|Ton cavalier et ton roque complètent : e4 est sous pression.|g8f6 e8g8|e4|f5e4 f6e4
+#contre-alien-0
+11|Q|On te sacrifie un cavalier. Faut-il avoir peur ?||f7
+12|D|Non, prends-le : une pièce de plus, ça compte.||f7
+14|D|Ils veulent ouvrir le centre. Fais-le avant eux, avec c5.||d4|c5d4
+16|D|Échec en c4 ? Ton pion e6 bouche la diagonale.||e6
+19||Leur cavalier coince ta tour h8 : voilà leur compensation.||h8|!g6h8
++|D|Donc calme le jeu. Cavalier en e5 : il attaque la dame et le fou.|c6e5|d3 c4|e5d3 e5c4
++|R|Ils prennent, tu reprends. À chaque échange, leur attaque diminue.|c6e5 !g6e5 d6e5|e5
+#contre-alien-1
+13|Q|Par où vont-ils attaquer ton roi ?||f7|!f1c4
+14|D|Par la diagonale de c4 à f7. Donc tu la fermes avec e6.||e6 f7
+16||Ton fou sort, et surveille e5, la case que veut leur cavalier.||e5|d6e5
+18|D|La tour bouge, et laisse g8 à ton roi.||g8|f7g8
+20||Ton roi est rentré, avec une pièce de plus : le plus dur est fait.||g8
++|R|Il reste à te libérer : dame en c7, puis c5.|d8c7 c6c5|c5|c5d4
+#contre-alien-2
+9|Q|Ce cavalier prépare un sacrifice en f7. Comment l'éviter ?||f7|!g5f7
+10|D|Avec e6 : tu fermes la diagonale avant qu'ils frappent.||e6
+10|S|Et s'ils insistent en f7 ? Tu prends, et ils n'ont pas d'attaque.|!g5f7 e8f7|f7
+12|D|Maintenant, h6 chasse le cavalier pour de bon.||g5|h6g5
+13||Il finit au bord. Tu as gagné du temps.||h3
+14|D|Ce temps te sert à attaquer d4.||d4|c5d4
++|R|Développe ton fou et roque : une partie calme, comme tu voulais.|f8e7 e8g8|g8 d4|c5d4 c6d4
+#contre-caro-0
+4|Q|Échanger en d5, ou avancer en e5 ?||d5 e5|e4d5 e4e5
+5|D|Avancer : le cavalier g8 perd sa meilleure case, f6.||f6|e5f6
+10||Les noirs attaquent ta base, d4.||d4|!c5d4
+11|D|Fou en e3 : tu la défends en te développant.||d4|e3d4
+13||Ton cavalier reprend, et attaque leur fou.||f5|d4f5
+17|D|Le deuxième cavalier soutient le premier. d4 et e5 sont tenus.||d4 e5|f3e5 f3d4
++|R|Le centre tient, donc tu peux attaquer : roque, puis c4.|e1g1 c2c4|d5|c4d5
+#contre-caro-1
+6|Q|La Caro-Kann est solide. Comment forcer un jeu ouvert ?||d5
+7|D|Attaque d5 tout de suite, avec c4.||d5|c4d5
+9|D|Puis une deuxième pièce sur la même cible.||d5|c4d5 c3d5
+14|Q|Après l'échange, ton pion d4 est seul. Est-ce grave ?||d4
+19||En finale, oui. Mais ici, il donne la case e5 à ton cavalier.||e5|f3e5
++|R|Donc attaque avant la finale : tours en e1 et c1, fou vers h7.|f1e1 a1c1|h7 e1 c1|d3h7
+#contre-caro-2
+8|Q|Leur fou est sorti. Et si on le chassait ?||f5
+9|D|Ton cavalier l'attaque en g3. Il doit reculer.||f5|g3f5
+11|D|h4 prépare h5, pour l'enfermer.||g6|h4h5
+11|S|S'ils n'y pensent pas, le fou est perdu.|!a7a6 h4h5|g6|h5g6
+15||Ils ont dû jouer h6. Alors h5 s'installe, et gêne leur roi.||h5
+19|D|Tu échanges ce fou : leur meilleure pièce est partie.||d3
++|R|Grand roque, cavalier en e5 : tu es en avance partout.|e1c1 f3e5|e5 c1|e5f7
+#contre-moderne-0
+6|Q|Les noirs te laissent le centre. Combien de pions y mettre ?||d4 e4
+7|D|Trois ! f4 prépare déjà la poussée e5.||e5|f4e5 d4e5
+11||Cavalier et fou se placent derrière les pions.||f3 d3
+14||Ils finissent par attaquer d4.||d4|!c5d4
+15|D|Tu avances en d5 : ils manquent de place, et leur cavalier reste au bord.||d5 a6
++|P|Ta dame s'approche de leur roi : e1, puis h4.|d1e1 e1h4|h4|h4h7
++|R|f5 ouvre la route à ton fou et à ta tour. Tout vise le roi.|d1e1 e1h4 f4f5|g8 f5|f5g6 h4h7
+#contre-moderne-1
+6|Q|Quelle pièce défend le mieux leur aile roi ?||g7
+9|D|Le fou g7. Ta dame et ton fou s'alignent pour l'échanger en h6.||h6|e3h6
+11||f3 protège e4, et interdit g4 aux noirs.||e4 g4|f3e4 f3g4
+13|D|Ton roi va de l'autre côté. Tes pions h et g sont donc libres.||c1 g2 h2
+15|D|h4 prépare h5, pour ouvrir la colonne de ta tour.||h5|h4h5
++|P|Attends que leur cavalier quitte g8. Alors l'échange marche.|!g8f6 e3h6 !g7h6 d2h6|h6
++|R|Puis g4 soutient h5 : la colonne h va s'ouvrir contre leur roi.|!g8f6 e3h6 !g7h6 d2h6 g2g4|h5|g4h5 h4h5
+#contre-moderne-2
+6|Q|Leur fou g7 vise d4. Comment le rendre inutile ?||d4 g7|!g7d4
+7|D|Avec c3 : sa diagonale mène droit dans un mur.||c3 d4|c3d4
+8||Ils attaquent alors e4.||e4|!f6e4
+9|D|Ton fou d3 le protège en se développant.||e4|d3e4
+13||h3 empêche leur fou de venir en g4.||g4|h3g4
+15||La tour garde e4 une deuxième fois.||e4|e1e4 d3e4
++|R|Tout est défendu. Cavalier en d2, puis a4 : tu gagnes de l'espace tranquillement.|b1d2 a2a4|a4 d4
+#contre-italienne-0
+5|Q|Le fou vise f7. Faut-il paniquer ?||f7|!c4f7
+6|D|Non : sors ton cavalier, en attaquant e4.||e4|f6e4
+9||c3 prépare d4, mais aussi b4 contre ton fou.||d4 b4|!c3d4 !b2b4
+14|D|Donc tu ranges ton fou en a7 : il garde sa diagonale, loin des pions.||a7
+18|D|Leur meilleure pièce est le fou c4. Propose l'échange.||c4|e6c4
++|R|Tu peux alors jouer d5 : c'est toi qui prends le centre.|f8e8 d6d5|d5|d5e4
+#contre-italienne-1
+7|Q|f7 est attaqué deux fois. Comment couper le fou ?||f7|!g5f7 !c4f7
+8|D|Avec d5 : la diagonale est fermée.||d5|d5c4
+9|S|Reprendre avec le cavalier ? Dangereux : ils sacrifient en f7 et ton roi sort.|f6d5 !g5f7 e8f7 !d1f3|f7|!f3f7 !f3d5
+10|D|Donc tu attaques le fou, avec le cavalier en a5.||c4|a5c4
+18|D|Puis tu chasses leurs pièces une par une : h6, et e4.||f3|e4f3
+20||Un pion de moins, mais tes pièces sortent toutes avec une menace.||e5|d6e5
++|R|Roque, tour en e8 : ton avance vaut bien un pion.|e8g8 f8e8|e5|d6e5 e8e5
+#contre-italienne-2
+7|Q|On t'offre un pion. Piège, ou cadeau ?||b4
+8|D|Prends-le. Mais sache pourquoi : ils veulent du temps.||b4
+10||Ton fou recule en a5. Il surveille encore c3.||c3|a5c3
+14|D|Donc dépêche-toi : ce cavalier prépare d5 et le roque.||d5|e7d5
+16|D|Rends le pion avec d5 : leur fou c4 est arrêté net.||c4|d5c4
+18||Ton cavalier se pose juste devant d4, leur pion isolé.||d5 d4
++|R|Roque, fou en e6 : leur attaque est finie, et d4 reste faible.|e8g8 c8e6|d4|c6d4
+#contre-italienne-3
+7|Q|Le centre s'ouvre. Que peux-tu prendre ?||d4 e4
+10|D|d4, puis e4 : pendant qu'ils roquent, tu te sers.||d4 e4
+11||La tour cloue ton cavalier devant ton roi.||e4 e8|!e1e4
+12|D|d5 le défend, et attaque leur fou.||e4 c4|d5e4 d5c4
+15||Ils ont rendu le fou pour attaquer ta dame.||d5|!c3d5
+16|D|Elle s'échappe en a5. Il te reste un pion de plus, en d4.||a5 d4
+18|D|Après l'échange, ton fou ferme la colonne e devant ton roi.||e6 e8
++|R|Grand roque : ta tour soutient d4, et tes pions peuvent avancer.|e8c8|d4|d8d4
+#contre-espagnole-0
+7|Q|Ils ont roqué sans défendre e4. Peut-on le prendre ?||e4|f6e4
+8|D|Oui, mais pas pour le garder.||e4
+10|D|Ton cavalier recule en attaquant le fou : ils doivent se décider.||b5|d6b5
+16|Q|Les dames sont parties. Ton roi ne roquera plus : est-ce grave ?||d8
+18||Non : sans dames, il ne craint pas grand-chose.||e8
+20|D|h5 freine g4, qui chasserait ton cavalier.||g4|h5g4
++|R|Tes deux fous sortent, tes pièces se tiennent : c'est le mur de Berlin.|c8e6 f8e7|e6 e7 f5
+#contre-espagnole-1
+11|Q|Tu as pris e4, et ils attaquent e5. Faut-il tout garder ?||e5|!d4e5
+11|s|Si tu prends encore en d4, leur tour cloue ton cavalier : c'est risqué.|e5d4 !f1e1|e4 e8|!e1e4
+12|D|Donc tu chasses d'abord le fou avec b5.||a4|b5a4
+14|D|Puis d5 soutient ton cavalier.||e4|d5e4
+16||Ton fou soutient d5 à son tour : tout s'enchaîne.||d5|e6d5
+20|R|Fou en c5, cavalier en e4 : f2 est attaqué deux fois. C'est toi qui es actif.||f2|c5f2 e4f2
+#contre-espagnole-2
+10||Ton fou cloue leur cavalier devant la dame.||f3|g4f3
+11|Q|h3 attaque ton fou. Reculer, ou prendre ?||g4|!h3g4
+12|D|Ni l'un ni l'autre : tu joues h5 !||h5|h5g4
+12|s|S'ils prennent, tu reprends : ta tour a la colonne h, et f3 est attaqué.|!h3g4 h5g4|h2 f3|g4f3 h8h2
+12|S|Et s'il part en prenant e5 ? Ta dame arrive en h4, et le mat suit.|!h3g4 h5g4 !f3e5 d8h4|h2 h1|h4h2
+14|D|Donc ils ne prennent pas. Ta dame ajoute sa pression sur f3.||f3|f6f3 g4f3
++|R|Ton cavalier passe par g6 pour aller en f4 : tout regarde leur roi.|e7g6 g6f4|f4 g1
+#contre-ecossaise-0
+7|Q|Leur cavalier est fort en d4. Comment en profiter ?||d4
+8|D|En le prenant pour cible : ton fou sort dessus.||d4|c5d4 c6d4
+10|D|Ta dame aussi. Ils sont obligés de défendre.||d4|f6d4 c5d4
+14|D|Pendant ce temps, ton cavalier saute en e5 et attaque leur fou.||c4|e5c4
+16|D|Et ta dame change de cible : e4 et g2.||e4 g2|g6e4 g6g2
++|R|Chaque pièce est sortie avec une menace. Il ne reste qu'à roquer.|e8g8|g8 e5
+#contre-ecossaise-1
+7|Q|Ils ont repris en d4. Quel pion n'est pas défendu ?||e4 d4
+8|D|e4. Attaque-le, ils doivent décider vite.||e4|f6e4
+11||Ils avancent, et attaquent ton cavalier.||f6|!e5f6
+12|D|Ne le bouge pas : ta dame cloue ce pion devant leur roi !||e5 e1|e7e5
+15||Ils recommencent avec c4.||d5|!c4d5
+16|D|Même idée : ton fou cloue c4 devant leur dame.||c4 e2|a6c4
++|R|Fou en g7, roque : la dame et le fou tombent sur e5.|f8g7 e8g8|e5|g7e5 e7e5
+#contre-ecossaise-2
+9|Q|Ton cavalier est attaqué. Faut-il reculer ?||f6|!e5f6
+10|D|Non, contre-attaque : d5 vise leur fou.||c4|d5c4
+10|s|S'ils prennent ton cavalier, tu prends leur fou. Personne ne perd rien.|!e5f6 d5c4|c4 f6
+12|D|Leur fou a bougé, donc ton cavalier saute en e4.||e4
+14|D|Ils visent c6. Ton fou le protège.||c6|d7c6
+18||Bilan : deux fous pour toi, et un cavalier superbe en e4.||c5 d7 e4
++|R|Roque. Ta prochaine cible, c'est f2.|e8g8|f2|e4f2
+#contre-gambit-dame-0
+6|Q|Tu tiens d5 avec e6. Quelle pièce en souffre ?||e6
+14|D|Le fou c8. Le coup b6 lui prépare une autre route.||c8 b7|c8b7
+16||Ils échangent en d5. Tant mieux : tu manquais de place.||d5
+20||Et en reprenant, e6 a disparu : ton fou est libre des deux côtés.||c8|c8g4 c8b7
++|P|Il se place en e6, pour défendre d5.|c8e6|d5|e6d5
++|R|Puis c5, et la tour en c8 : tu as autant d'espace qu'eux.|c8e6 c7c5 f8c8|c5 c8|c5d4
+#contre-gambit-dame-1
+3|Q|Défendre d5 avec e6 enferme un fou. Une autre idée ?||d5 c8
+4|D|c6 : le même soutien, mais le fou reste libre.||c8|c6d5
+9||Tu prends c4, et ils dépensent un coup pour jouer a4.||a4
+10|D|Pendant ce temps, ton fou sort et contrôle e4.||e4|f5e4
+14|D|L'autre fou gêne le cavalier c3, qui soutient e4.||c3|b4c3
++|R|e4 est sous contrôle. Tu peux donc te libérer avec e5.|b8d7 d8e7 e6e5|e5|e5d4
+#contre-gambit-dame-2
+4|Q|Tu as pris c4. Peut-on garder ce pion ?||c4
+7|s|Essaie b5 : a4 attaque ta chaîne, et tu dois te battre pour un pion.|b7b5 !a2a4|b5 c4|!a4b5
+8|D|Plus simple : tu le laisses partir, et tu te développes.||e6
+10|D|Pendant qu'ils le reprennent, tu attaques d4.||d4|c5d4
+14||Les dames s'échangent : plus d'attaque à craindre.||d1
++|R|Finale égale : b5, fou en b7, et ton roi sert au centre, en e7.|b7b5 c8b7 e8e7|b7 e7
+#contre-gambit-dame-3
+6||Tu as offert un pion pour planter le tien en d4.||d4
+7|Q|e3 a l'air naturel. Où est le problème ?||e3
+8|D|L'échec en b4 ! Leur fou doit bloquer.||b4 e1
+10|D|Tu prends e3, et tu laisses ton fou exprès.||e3 b4|!d2b4
+12|D|Ils le prennent. Alors f2 tombe, avec échec.||f2|f2e1
+13|S|Une dame en g1 ? Non : ils échangent les dames, puis la prennent.|f2g1 !d1d8 e8d8 !h1g1|g1
+14|D|Un cavalier ! C'est échec, donc ils n'ont pas le temps.||e2|g1e2
+16|R|Et ton fou donne échec : derrière le roi, la dame est perdue.||e2 d1|g4e2
+#contre-londres-0
+3|Q|Le fou est parti en f4. Qu'a-t-il laissé derrière lui ?||f4
+8|D|Le pion b2, sans défenseur. Ta dame le vise.||b2|b6b2
+9||Ils opposent leur dame.||b3|!b3b6
+10|D|c4 la chasse, et tu gagnes de l'espace.||b3|c4b3
+12|D|Avant de continuer, ton cavalier protège d5. Tu vas voir pourquoi.||d5|f6d5
+14|D|Maintenant, ton fou peut chasser la dame encore une fois.||c2|f5c2
+14|S|Et si elle le prend ? Tu prends b2, et la tour a1 est perdue.|!c2f5 b6b2|a1|b2a1
++|R|L'aile dame est à toi : recule ta dame, puis b5 et b4.|b6d8 b7b5 b5b4|c3|b4c3
+#contre-londres-1
+6|Q|Quelle est la pièce la plus utile du Londres ?||c7
+8|D|Le fou f4. Propose donc de l'échanger.||f4|d6f4
+9||Il recule en g3, et garde sa diagonale.||g3
+14||Regarde e4 : ton pion d5 et ton cavalier la contrôlent.||e4|d5e4 f6e4
+16|D|c5 attaque leur centre, pour les occuper ailleurs.||d4|c5d4
++|R|Et ton cavalier s'installe en e4 : il gêne tout leur jeu.|f6e4|e4|e4g3 e4d2
+#contre-sicilienne-0
+12|Q|e5 chasse ton cavalier. Mais quelle case ont-ils affaiblie ?||e5
+13||d5 : aucun pion noir ne peut plus la garder.||d5|c3d5
+15|D|f3 protège e4, et prépare g4.||e4 g4|f3e4 f3g4
+19|D|Chaque roi de son côté : c'est une course. Tes pions sont prêts à partir.||c1 g8
+21|D|g4, puis g5 : le cavalier f6 devra partir.||f6|g4g5
++|P|Or ce cavalier gardait d5. S'il part, la case est mieux à toi.|g4g5 !f6h5|d5|c3d5
++|R|Ensuite, roi en b1 et h4 : tu ouvres leur roi avant qu'ils ouvrent le tien.|g4g5 h2h4 c1b1|g8 b1
+#contre-sicilienne-1
+12|Q|Quelle pièce noire défend leur roi et attaque ton camp ?||g7
+15|D|Le fou g7. Ta dame et ton fou s'alignent pour l'échanger en h6.||h6|e3h6
+17|D|Ton autre fou freine d5, et vise f7.||d5 f7|c4d5 c4f7
+19|D|Grand roque : ta tour h1 reste en face de leur roi.||h1 c1
+23|D|h4 prépare h5, pour lui ouvrir la colonne.||h5|h4h5
++|P|D'abord l'échange : leur roi perd son gardien.|e3h6 !g7h6 d2h6|h6 g8
++|R|Puis h5 : la dame et la tour arrivent sur h7.|e3h6 !g7h6 d2h6 h4h5|h7|h6h7 h5g6
+#contre-sicilienne-2
+2|Q|Tu veux jouer d4 et garder un pion au centre. Comment ?||d4|!c5d4
+3|D|Avec c3 : s'ils prennent en d4, ton pion reprend.||d4|c3d4
+6||Leur dame sort tôt. Tu ne peux pas l'attaquer en c3, ton pion y est.||d5 c3
+7|D|Peu importe : tu prends le centre.||d4|d4c5
+13||Tes pièces sont sur de bonnes cases, et ton roi est à l'abri.||f3 d3 g1
++|R|Et c4 attaque enfin la dame : tu gagnes un temps et de l'espace.|c3c4|d5|c4d5
+#contre-sicilienne-3
+4|Q|Ils ont pris d4. Reprendre, ou accélérer ?||d4|d1d4
+5|D|Accélérer : avec c3, tu donnes ce pion pour ouvrir le jeu.||c3|c3d4
+7||Un pion de moins, mais les colonnes c et d sont ouvertes.||c3 c1 d1
+11|D|Ton fou vise f7, et freine d5.||f7 d5|c4f7 c4d5
+15|D|La dame laisse sa place à la tour.||d1|f1d1
++|R|Tours en d1 et c1 : leurs pièces ont toujours quelqu'un en face.|c1e3 a1c1|c1 d1|d1d6
+#contre-francaise-0
+4|Q|Leur fou c8 est mal parti. Comment l'enfermer pour de bon ?||c8 e6
+5|D|Avec e5 : leur pion e6 ne peut plus avancer.||e5 e6
+6||Ils attaquent ta base, d4.||d4|!c5d4
+7|D|c3 la soutient.||d4|c3d4
+10||Cavalier et dame ajoutent leur pression.||d4 b2|!c6d4 !b6b2
+13|D|a3, puis b4 : tu gagnes de la place, et leur dame ne vise plus b2.||b4|b4c5
+17|D|Ton fou en b2 défend encore d4.||d4|b2d4
++|R|d4 tient, leur plan a échoué. À toi d'avancer à l'aile roi.|f1e2 e1g1 g2g4|g4 f5|g4f5
+#contre-francaise-1
+4|Q|e4 est attaqué. Que risque ton cavalier s'il va en c3 ?||e4 c3|!d5e4
+4|s|Un clouage en b4 : il ne défend plus vraiment e4.|b1c3 !f8b4|c3|!b4c3
+5|D|Donc il va en d2 : là, personne ne le cloue.||d2|d2e4
+9||Tu gagnes de l'espace avec e5, et ton fou regarde h7.||h7|d3h7
+18|Q|Ils ont cassé ta chaîne avec f6. Quel pion ont-ils affaibli ?||f6
+18||e6 : plus aucun pion ne peut le défendre.||e6
++|R|Voilà ta cible. Fou en f4, tour en e1, et tu contrôles e5.|c1f4 f1e1|e6 e5|f4e5
+#contre-francaise-2
+4|Q|Tu veux une partie simple. Quel coup règle tout ?||d5|e4d5
+6|Q|La position est symétrique. Alors, où est ton avantage ?
+7||C'est toi qui joues le premier : tu as un temps d'avance.||f3
+13|D|Donc tu cloues avant eux.||f6|g5f6
++|P|La colonne e est la seule ouverte : ta tour la prend d'abord.|f1e1|e1
++|R|Puis ton cavalier se pose en e5, au milieu.|f1e1 f3e5|e5|e5f7
+#contre-scandinave-0
+4|Q|Leur dame est sortie très tôt. Comment en profiter ?||d5
+5|D|Attaque-la avec une pièce qui se développe.||d5|c3d5
+13||Regarde cette ligne : ton fou, ton cavalier, puis leur dame.||d2 c3 a5
+14|Q|Que se passe-t-il si ton cavalier s'en va ?||c3
+15|D|Ton fou attaque la dame ! Et ton cavalier menace f6.||a5|d2a5 d5f6
+15|S|Et si elle prend le fou ? La tienne reprend.|!a5d2 d1d2|d2
+18||Elle recule, et tu échanges en f6 : leurs pions sont abîmés.||f6 f7
++|R|Leur roi n'a plus de bon abri. Roque, dame en e2, puis c4.|e1g1 d1e2 c2c4|f6 f7
+#contre-scandinave-1
+6|Q|Leur dame est en d6, au milieu. Qui peut l'embêter ?||d6
+11|D|Ton cavalier, en passant par e5.||e5|e5c4
+13|D|Puis c4 : il attaque la dame, elle doit bouger.||d6|c4d6
+14|Q|Elle va en c7. Vois-tu une ligne vers elle ?||c7
++|D|La diagonale : fou en f4 !|c1f4|c7|f4c7
++|R|Encore un temps gagné. Grand roque, et toutes tes pièces jouent.|c1f4 e1c1|c1 f4
+#contre-scandinave-2
+4|Q|Ils veulent reprendre d5. Faut-il s'y accrocher ?||d5|!f6d5
+5|D|Non : prends plutôt le centre, avec d4.||d4
+7|D|Leur cavalier a repris ? c4 le chasse.||d5|c4d5
+13||h3 empêche leur fou de venir en g4 clouer ton cavalier.||g4 f3|h3g4
+17|D|Dame et fou regardent h6 : leur fou g7 est ta cible.||h6|e3h6
++|P|Pas trop vite : ton fou garde d4. Pousse d'abord d5, contre leur cavalier.|d4d5|d5 c6|d5c6
++|R|Il saute en e5 ? Tu l'échanges, puis ton fou va en h6 attaquer la tour.|d4d5 !c6e5 f3e5 !g7e5 e3h6|h6 f8|h6f8
+#contre-est-indienne-0
+15|Q|Le centre est fermé. Vers où pointent tes pions ?||c4 d5
+17|D|Vers l'aile dame. Donc b4 : tu attaques là.||b4|c4c5
+18||Eux partent vers ton roi. C'est une course.||f4|!h5f4
+20||Ils jouent f5, mais plus aucun pion ne garde e6.||e6
+21|D|Ton cavalier vise ce trou.||e6|g5e6
++|P|Et de l'autre côté, c5 arrive.|c4c5|d6|c5d6
++|R|Cavalier en b5 : tu entres en c7 avant qu'ils touchent ton roi.|c4c5 c3b5|c7|b5c7 c5d6
+#contre-est-indienne-1
+8|Q|Ils attaquent souvent un roi qui a fait petit roque. Et si le tien n'y allait pas ?||g1
+9|D|Commence par rendre e4 solide, avec f3.||e4|f3e4
+13|D|Ils jouent e5 ? Tu fermes le centre avec d5.||d5
+17|D|Grand roque : ton roi est loin de leurs pions.||c1
+19||Ton fou soutient e4. Toutes tes pièces sont en place.||e4|d3e4
++|R|Maintenant g4 : c'est leur roi qui est en danger.|c1b1 g2g4|g8|g4h5 g4f5
+#contre-est-indienne-2
+12|Q|Leur force, c'est l'attaque. De quelle pièce ont-ils le plus besoin ?
+13|D|De la dame. Donc tu ouvres la colonne d.||d1 d8
+15|D|Et tu échanges les dames : plus d'attaque.||d8
+17|D|Ton fou cloue le cavalier devant la tour.||f6 d8|g5f6
+19|D|Grand roque : ta tour arrive tout de suite sur la colonne ouverte.||d1|d1d7
++|R|Cavalier en d5 : il vise c7 et f6. Une finale agréable, sans danger.|c3d5|c7 f6|d5c7 d5f6

@@ -1,5 +1,5 @@
 /* Garde l'appli sur le telephone pour qu'elle s'ouvre sans internet. Fichier fabrique par sources/publier.py. */
-const V = 'au-trait-8834cdf521', BASE = ["./", "installer.js", "manifest.webmanifest", "problemes.json", "sons.json", "logo/icone.svg", "logo/icone-180.png", "logo/icone-192.png", "logo/icone-512.png", "polices/figtree-400.woff2", "polices/figtree-600.woff2", "polices/figtree-700.woff2", "polices/gabarito-700.woff2", "polices/gabarito-800.woff2"], LOURD = ["tb-BB.txt", "tb-BN.txt", "tb-P.txt", "tb-Q.txt", "tb-R.txt", "tb-RR.txt", "stockfish.asm.js", "stockfish-licence.txt"];
+const V = 'au-trait-8fabfd8c1f', BASE = ["./", "installer.js", "manifest.webmanifest", "problemes.json", "sons.json", "logo/icone.svg", "logo/icone-180.png", "logo/icone-192.png", "logo/icone-512.png", "polices/figtree-400.woff2", "polices/figtree-600.woff2", "polices/figtree-700.woff2", "polices/gabarito-700.woff2", "polices/gabarito-800.woff2"], LOURD = ["tb-BB.txt", "tb-BN.txt", "tb-P.txt", "tb-Q.txt", "tb-R.txt", "tb-RR.txt", "stockfish.asm.js", "stockfish-licence.txt"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
