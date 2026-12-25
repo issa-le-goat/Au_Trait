@@ -34,10 +34,11 @@ h=h[:i]+""":root{--zx:#fff;--zxr:255 255 255;--zq:#111217}
 .tour{position:relative;display:block;flex:none;width:98px;height:50px;padding:0;border-radius:14px;box-shadow:0 0 0 1px rgb(var(--zxr)/.3);-webkit-tap-highlight-color:transparent}.tour:focus-visible{outline:3px solid var(--zx);outline-offset:3px}
 .tour>i{position:absolute;top:1px;width:48px;height:48px;background:var(--zn)}.tour .ca{left:1px;border-radius:13px 0 0 13px}.tour .cb{left:49px;border-radius:0 13px 13px 0;background:var(--zm)}
 .tour span{position:absolute;left:3px;top:0;width:44px;height:46px;transform-origin:50% 96%;pointer-events:none}.tour svg{position:absolute;inset:0;width:44px;height:46px;--wf:#fff;--wo:#14161c;--bf:#1d2029;--bo:#0b0c10}
-.tour .rn{left:51px}.tour[aria-checked=true] .rn{left:3px}.tour[aria-checked=true] .tr0{left:51px}
+.tour[aria-checked=true] .tr0{left:51px}
 .tour .tr0 .b,.tour .rn .n,.tour[aria-checked=true] .tr0 .n,.tour[aria-checked=true] .rn .b{opacity:0}.tour[aria-checked=true] .tr0 .b,.tour[aria-checked=true] .rn .n{opacity:1}
-.tour .pr{margin-left:3px;left:0;z-index:0}.tour .tr0{z-index:1}.tour.va .tr0{will-change:transform}
-.top>.tour{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--sat,env(safe-area-inset-top,0px)) + 8px)}
+.tour .trc{left:1px;top:1px;width:96px;height:48px;overflow:hidden;border-radius:13px}.tour .rn{left:50px;top:-1px}.tour[aria-checked=true] .rn{left:2px}.tour .pr{top:0;z-index:0}.tour .tr0{z-index:2}
+.tour :is(.trw,.tre){opacity:0}.tour .trw{position:absolute;top:22px;width:60px;height:46px;margin-left:-30px;border-radius:50%;border:3px solid var(--zx);z-index:1;pointer-events:none}.tour .tre{position:absolute;top:36px;width:8px;height:8px;margin-left:-4px;border-radius:2px;border:1px solid;z-index:3;pointer-events:none}
+.top>.tour{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--sat,env(safe-area-inset-top,0px)) + 18px)}
 .tml{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 20px}.tml b{display:block;font:700 20px/1.2 Gabarito,Figtree,sans-serif}.tml small{display:block;margin-top:2px;font-size:14px;color:var(--zs)}
 .fdt::view-transition-old(root),.fdt::view-transition-new(root){animation-duration:.34s;animation-timing-function:linear}.fdt::view-transition-old(tour){display:none}.fdt::view-transition-new(tour){animation:none;opacity:1}.fdt::view-transition-group(tour){animation:none}
 /* le jour */
