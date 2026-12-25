@@ -33,6 +33,7 @@ python3 studio/textes.py
 python3 studio/rappels.py
 python3 studio/serie.py
 python3 studio/accueil.py
+python3 studio/serie10.py
 python3 studio/build.py
 echo ok
 python3 publier.py
