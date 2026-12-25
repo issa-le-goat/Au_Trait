@@ -9,6 +9,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 ## Ce qu'il y a dedans
 
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
+- **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en prenant la dame
 - **Des couleurs qui ont un sens** : l'accent montre où appuyer, une autre couleur est réservée aux réussites
 - **Le déclic** : une position, l'idée, une autre position. En trois minutes, on voit ce qu'on vient d'apprendre
 - **Ma séance** : chaque jour, quelques révisions, trois problèmes et une ouverture, avec une vraie fin
