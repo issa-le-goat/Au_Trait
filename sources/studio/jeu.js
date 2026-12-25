@@ -5,7 +5,7 @@ function pbJeu(p,o){const L=p.mv,g=new Chess(p.start),t0=T;let k=0,ind=o.ind||0,
  const joue=m=>{const s=sol(),t=new Chess(g.fen()),w=t.move(m),juste=w.from==s.from&&w.to==s.to&&w.promotion==s.promotion;if(!k&&!miss)o.essai&&o.essai(juste||t.in_checkmate());
   if(juste||t.in_checkmate()){last=g.move(m);k++;if(k>=L.length||g.in_checkmate())return bravo();B.show(g,last,null);snd('pas',.05,k);o.dit('','attente');return wait(()=>{last=mk(g,L[k][0]);k++;if(k>=L.length)return bravo();o.pas&&o.pas(k,miss,ind);pose();o.dit('Et ensuite ?')},calm()?200:600)}
   if(p.alt&&p.alt[k]&&p.alt[k]==w.san.replace(/[+#]/,'')){pose();return o.dit('Ce coup gagne aussi. Il y a encore mieux.')}
-  miss++;o.pas&&o.pas(k,miss,ind);pose();B.shake();o.dit('Pas celui-là.','oups')};
+  miss++;o.pas&&o.pas(k,miss,ind);pose();B.shake();o.dit(p.soft?'Pas le coup de la partie. Cherche encore.':'Pas celui-là.','oups')};
  pose();return{indice(){if(fini)return;ind++;o.pas&&o.pas(k,miss,ind);const s=sol();ind>1?B.arrow([s.from,s.to]):B.arrow([s.from]);o.dit(ind>1?`Joue ${fr(s.san)}.`:'Regarde la pièce entourée.')},finie:()=>fini,mieux:()=>t0==T,etat:()=>({k,miss,ind})}}
 /* un resultat compte partout pareil : niveau, revisions, XP, journal */
 function pbCompte(p,r,mode){const ok=r.ok;journal('probleme_fini',{reussi:true,ecart:p.r?p.r-EL():null,premier_coup:ok,indice:r.ind>0,theme:p.c,mode});rate(p,ok);const sk='p:'+p.k;if(ok){if(SR()[sk])srOk(sk)}else srKo(sk);const n=P.p[p.k]?2:Math.round((10+10*LV(p))*(r.ind?.5:1));P.p[p.k]=1;gain(n,'p');save()}
