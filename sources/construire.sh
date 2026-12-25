@@ -36,6 +36,7 @@ python3 studio/accueil.py
 python3 studio/serie10.py
 python3 studio/gouts.py
 python3 studio/garder.py
+python3 studio/defi.py
 python3 studio/build.py
 echo ok
 python3 publier.py
