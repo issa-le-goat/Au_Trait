@@ -4,7 +4,7 @@ def r(a,b,n=1):
     global h
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 r("function coachCard(){",open('studio/mois.js').read()+"function coachCard(){")
-r("${veCarte()}<div id=\"kc\">","<div id=\"moz\">${moisCarte()}</div>${veCarte()}<div id=\"kc\">")
+r("${veCarte(1)}<div id=\"kc\">","<div id=\"moz\">${moisCarte()}</div>${veCarte(1)}<div id=\"kc\">")
 r("attente('problemes',A.at.t0);jbPret();","attente('problemes',A.at.t0);if($('#moz'))$('#moz').innerHTML=moisCarte();jbPret();")
 r("""<h2 class="sec">À travailler</h2><p>${w?""","""${moisProg()}<h2 class="sec">À travailler</h2><p>${w?""")
 # le jour ou une erreur est corrigee, et un journal des signaux plus long
