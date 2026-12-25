@@ -1,0 +1,14 @@
+/* Joueurs simules : le choix des problemes suit-il les regles ? Lancer depuis sources/ : node outils/gouts.js */
+const fs=require('fs'),R=eval('(()=>{'+fs.readFileSync('studio/gouts-regles.js','utf8')+';return{gouScores,gouPaniers,gouChoix,gouVrai,gouParts,gouRate}})()');
+let ko=0;const ok=(n,c,x='')=>{if(!c)ko++;console.log(c?'OK  ':'RATE',n,x)};
+const I=['mats','fourchettes','clouages','enfilades','decouvertes','echanges','avantage','promotion'],J=1440;let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const tire=(G,n,o={})=>{const L=[],suite=[];for(let i=0;i<n;i++){const x=R.gouChoix(G,1e6,I,{suite,rnd,...o});L.push(x);suite.push(x.c)}return L},part=(L,f)=>L.filter(f).length/L.length,trois=L=>L.some((x,i)=>i>1&&x.c==L[i-1].c&&x.c==L[i-2].c),toutes=L=>I.every(c=>L.some(x=>x.c==c)),pc=x=>Math.round(x*100)+' %';
+const res=(p,n=60)=>Array.from({length:n},(_,i)=>{const c=I[i%8];return[1e6-(n-i)*60,c,p(c),'k'+i]});
+{const G=[...res(c=>c=='clouages'||c=='enfilades'?'e':'r'),[1e6-5,'mats','+','k']],L=tire(G,300),f=part(L,x=>x.r=='f'),a=part(L,x=>x.r=='a'),d=part(L,x=>x.r=='d'||x.r=='v');ok('faible en clouages : 50 / 30 / 20 a 10 points pres',Math.abs(f-.5)<.1&&Math.abs(a-.3)<.1&&Math.abs(d-.2)<.1,[f,a,d].map(pc).join(' '));ok('  aucune idee ne disparait',toutes(L));ok('  jamais trois fois la meme',!trois(L));ok('  chaque raison est vraie',L.every(x=>R.gouVrai(x.r,x.c,G,1e6,I)==x.r));ok('  « rates souvent » seulement pour les idees ratees',L.every(x=>x.r!='f'||['clouages','enfilades'].includes(x.c)))}
+{const G=[...res(c=>c=='clouages'?'e':'r')],L=tire(G,300);ok('une seule idee faible : elle domine sans tout prendre',part(L,x=>x.c=='clouages')>.35&&part(L,x=>x.c=='clouages')<.55&&!trois(L),pc(part(L,x=>x.c=='clouages')))}
+{const G=res(c=>c=='promotion'?'p':'r'),L=tire(G,300);ok('passe les finales : on lui en donne moins, sans les supprimer',part(L,x=>x.c=='promotion')<.08&&L.some(x=>x.c=='promotion'),pc(part(L,x=>x.c=='promotion')))}
+{const L=tire([],300);ok('nouveau : equilibre, « je decouvre ton niveau »',L.every(x=>x.r=='n')&&I.every(c=>Math.abs(part(L,x=>x.c==c)-.125)<.1)&&!trois(L))}
+{const G=res(c=>c=='clouages'?'e':'r'),L=tire(G,300,{ada:0});ok('adaptation coupee : equilibre',L.every(x=>x.r=='x')&&I.every(c=>Math.abs(part(L,x=>x.c==c)-.125)<.1))}
+{const v=[1e6-60*J,'mats','e'],n=[1e6-J,'mats','r'],S=R.gouScores([v,v,v,n,n,n],1e6,I).mats.f,T=R.gouScores([[1e6,'mats','e'],n],1e6+14*J,I).mats,U=R.gouScores([[1e6,'mats','e'],n],1e6,I).mats;ok('le recent compte plus, moitie en 14 jours',S<.3&&T.f<U.f,S.toFixed(2));ok('scores entre 0 et 1',Object.values(R.gouScores(res(()=>'-'),1e6,I)).every(x=>x.f>=0&&x.f<=1&&x.a>=0&&x.a<=1))}
+{const G=[...res(c=>c=='clouages'?'e':'r'),[1e6,'mats','+']],o=R.gouParts(G,1e6,I,1);ok('les poids de la page font 100 %',Math.abs(Object.values(o).reduce((a,b)=>a+b)-1)<1e-9)}
+process.exit(ko?1:0);
