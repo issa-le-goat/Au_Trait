@@ -27,6 +27,7 @@ python3 studio/progres.py
 python3 studio/semaine.py
 python3 studio/fin.py
 python3 studio/declic.py
+python3 studio/couleurs.py
 python3 studio/build.py
 echo ok
 python3 publier.py

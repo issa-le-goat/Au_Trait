@@ -9,6 +9,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 ## Ce qu'il y a dedans
 
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
+- **Des couleurs qui ont un sens** : l'accent montre où appuyer, une autre couleur est réservée aux réussites
 - **Le déclic** : une position, l'idée, une autre position. En trois minutes, on voit ce qu'on vient d'apprendre
 - **Ma séance** : chaque jour, quelques révisions, trois problèmes et une ouverture, avec une vraie fin
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
@@ -23,7 +24,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Ton cavalier** : il se dessine trait par trait quand tu montes de niveau
 - **Des sons enregistrés** : vraies pièces sur un échiquier, hauteur qui varie à chaque coup
 - **Un coffret à ouvrir** à chaque niveau, avec un nouveau set d'échiquier dedans
-- 50 sets d'échiquier à débloquer, 6 thèmes de couleurs et un mode sur mesure
+- 50 sets d'échiquier à débloquer, 7 thèmes de couleurs et un mode sur mesure
 - Un mode léger pour les vieux téléphones
 
 ## L'installer sur ton téléphone

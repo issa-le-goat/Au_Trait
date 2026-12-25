@@ -1,0 +1,9 @@
+/* essayer un theme : fondu court, message, retour possible */
+const cuNow=()=>okT(P.th)?'perso':P.th||THS[0][0];
+function cuFondu(f){if(calm()||!document.startViewTransition)return f();const H=document.documentElement.classList;H.add('fdu');document.startViewTransition(f).finished.catch(()=>{}).then(()=>H.remove('fdu'))}
+let cuT;function cuDit(undo){clearTimeout(cuT);let e=$('#cut');if(!e){e=document.createElement('div');e.id='cut';e.innerHTML='<span role="status"></span><button>Annuler</button>';document.body.append(e)}const s=e.firstChild,b=e.lastChild,fin=()=>{clearTimeout(cuT);cuT=setTimeout(()=>e.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')?fin():e.remove(),8000)};s.textContent='';setTimeout(()=>s.textContent='Couleurs changées.',30);b.hidden=false;b.onclick=()=>{undo();s.textContent='Couleurs remises.';b.hidden=true;clearTimeout(cuT);cuT=setTimeout(()=>e.remove(),2500)};fin()}
+/* v : cle d'un theme ou trois couleurs ; apres : ce que l'ecran doit remettre a jour */
+function cuMet(v,apres=()=>{},av=P.th){const pose=x=>cuFondu(()=>{if(x===undefined)delete P.th;else P.th=x;P.nc=1;save();setTh();apres()});pose(v);journal('theme_change',{id:cuNow()});cuDit(()=>{pose(av);setTimeout(()=>journal('theme_change',{id:cuNow()}),0)})}
+/* joueurs deja la : on propose une fois, on ne change rien tout seul */
+const cuCarte=()=>P.ob&&P.lvl!=null&&!P.nc&&cuNow()!='vivant'&&!bkDu()?`<div id="cuc"><span class="cuv" aria-hidden="true" style="${thCss('vivant')}"><i></i><i></i></span><span><b>De nouvelles couleurs</b><small>Un bleu plus vif, et une couleur réservée à tes réussites.</small></span><button class="go" id="cu1">Essayer les nouvelles couleurs</button><button class="nn" id="cu0">Non merci</button></div>`:'';
+function cuBind(){if(!$('#cuc'))return;$('#cu0').onclick=()=>{P.nc=1;save();$('#cuc').remove()};$('#cu1').onclick=()=>cuMet('vivant',()=>{const y=scrollY;route();scrollTo(0,y)})}
