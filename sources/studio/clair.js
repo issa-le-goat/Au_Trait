@@ -14,9 +14,11 @@ const JOUR=@@J;
 const CMIX=!!(window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb,red,blue 20%)')),
 melange=(v,cl)=>{const T={...MEL,...(cl?MELC:MELS)},g=n=>n[0]=='#'?n:v[n]||(v[n]=T[n][1]?mx(g(T[n][0]),g(T[n][1]),T[n][2]/100):g(T[n][0]));for(const n in T)g(n);return v},
 /* corrections : seulement ce qui serait illisible avec le melange normal */
-palette=(t,cl)=>{const W='#ffffff',K='#000000',base=!t||t==THS[0][0],[a0,b0,c0,g0,s0]=thOf(t),a=till(a0,K,x=>con(x,W)>=6.2),b=till(b0,W,x=>con(x,a)>=8||x==W),c=cl?till(c0,K,x=>con(x,W)>=3):till(c0,W,x=>con(x,a)>=3),
- R=cl?base?{c60:JOUR[0],c30:JOUR[1],c10:JOUR[2]}:{c60:W,c30:a,c10:c}:{c60:a,c30:b,c10:c},X=cl?R.c30:W;if(!cl&&s0)R.z1=s0;if(g0)R.zb1=mx(g0,W,cl?.38:0);
+palette=(t,cl)=>{const W='#ffffff',K='#000000',nom=okT(t)?0:JOUR[t]?t:THS[0][0],J=cl&&nom?JOUR[nom]:0,base=nom==THS[0][0],[a0,b0,c0,g0,s0]=thOf(t),a=till(a0,K,x=>con(x,W)>=6.2),b=till(b0,W,x=>con(x,a)>=8||x==W),c=cl?till(c0,K,x=>con(x,W)>=3):till(c0,W,x=>con(x,a)>=3),
+ R=J?{c60:J[0],c30:J[1],c10:J[2]}:cl?{c60:W,c30:a,c10:c}:{c60:a,c30:b,c10:c},X=cl?R.c30:W;if(!cl&&s0)R.z1=s0;const lu=J?J[3]:g0;if(lu)R.zb1=mx(lu,W,cl?.38:0);
  const d=melange({zx:X,...R},cl),fx=(n,vers,ok)=>{if(!ok(d[n])){const x=till(d[n],vers,ok);R[n]=d[n]=x}};
  fx('zl',cl?K:W,x=>con(x,d.z1)>=4.5);fx('zd',cl?W:K,x=>con(x,d.zk3)>=4.5&&con(x,d.zk)>=4.5);fx('zs',X,x=>con(x,d.z1)>=4.5);fx('zt',d.zq,x=>con(x,d.zk3)>=4.5);
- d.zi=con(d.za,W)>=4.4?W:mx(d.za,'#08080a',.92);if(d.zi!=W)R.zi=d.zi;d.zw=cuW(cl?till(c0,W,x=>con(x,a)>=3):c,s0||mx(a,W,.085));if(d.zw!='#ffc933')R.zw=d.zw;d.zwi=con(d.zw,'#13234a')>=4.5?'#13234a':K;if(d.zwi==K)R.zwi=K;if(base&&CMIX)delete R.c60,delete R.c30,delete R.c10;return{d,R}},
-derive=(...o)=>palette(o,0).d,teinte=t=>{const{d,R}=palette(t,P.cl);return CMIX?R:d};
+ d.zi=con(d.za,W)>=4.4?W:mx(d.za,'#08080a',.92);if(d.zi!=W)R.zi=d.zi;d.zw=J&&J[4]||cuW(d.za,cl?K:s0||mx(a,W,.085));if(d.zw!='#ffc933')R.zw=d.zw;d.zwi=con(d.zw,'#13234a')>=4.5?'#13234a':K;if(d.zwi==K)R.zwi=K;return{d,R,base}},
+derive=(...o)=>palette(o,0).d,teinte=t=>{const{d,R}=palette(t,P.cl);return CMIX?R:d},
+/* la palette de depart est deja dans le CSS : rien a redire, on peut donc l'essayer en direct */
+teinteR=t=>{const D=teinte(t);if(CMIX&&palette(t,P.cl).base)delete D.c60,delete D.c30,delete D.c10;return D};

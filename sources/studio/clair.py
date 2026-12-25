@@ -21,14 +21,23 @@ def regle(m):
     return s+'{'+b+'}'
 c=re.sub(r'([^{}]*)\{([^{}]*)\}',regle,c)
 h=h[:i]+c+h[j:]
-BASE=open('couleurs.css').read();TR=[re.findall(r'--c\d0:\s*(#[0-9a-fA-F]{6})',x) for x in re.findall(r':root[^{]*\{([^}]*)\}',BASE)];assert len(TR)==2 and all(len(x)==3 for x in TR),'couleurs.css : trois couleurs par bloc'
-JS=open('studio/clair.js').read().replace('@@J',json.dumps([x.lower() for x in TR[1]]))
-r("['bleu','Obsidienne et bleu','#111217','#dfe5eb','#1f6bff']","['bleu','Obsidienne et bleu',"+','.join(f"'{x.lower()}'" for x in TR[0])+"]")
+PAL={}
+for n,cl,b in re.findall(r'^\.(\w+)(\.cl)?\{([^}]*)\}',open('couleurs.css').read(),re.M):
+    v=dict(re.findall(r'--(\w+):\s*(#[0-9a-fA-F]{6})\b',b));assert {'c60','c30','c10'}<=set(v),f'couleurs.css, {n} : il manque une couleur'
+    PAL[n+(cl and '.cl')]=[v[k].lower() for k in('c60','c30','c10')]+([v['lueur'].lower()] if 'lueur' in v else [])
+    if cl and 'reussite' in v:PAL[n+'.cl']=(PAL[n+'.cl']+[None])[:4]+[v['reussite'].lower()]
+BASE=''.join(f":root{'.cl' if i else ''}{{--c60:{t[0]};--c30:{t[1]};--c10:{t[2]}}}\n" for i,t in enumerate((PAL['bleu'],PAL['bleu.cl'])))
+JS=open('studio/clair.js').read().replace('@@J',json.dumps({k[:-3]:t for k,t in PAL.items() if k.endswith('.cl')}))
+def theme(m):
+    t=PAL.pop(m.group(1));assert m.group(1)+'.cl' in PAL,m.group(1)
+    q=m.group(3).split(',')  # surface propre au theme, gardee telle quelle
+    return f"['{m.group(1)}','{m.group(2)}',"+','.join(f"'{x}'" for x in t[:3])+(f",'{t[3]}'" if len(t)>3 else ',null' if len(q)>4 else '')+(','+q[4] if len(q)>4 else '')+']'
+a=h.index('const THS=[[');b=h.index(']];',a)+3;h=h[:a]+re.sub(r"\['(\w+)','([^']+)',([^\]]*)\]",theme,h[a:b])+h[b:];assert not [k for k in PAL if not k.endswith('.cl')],PAL
 # l'ancien calcul disparait : une seule table, pour le CSS et pour le secours
 k=h.index("function derive(a,b,c,g,s){");m=h.index("const thOf=",k);h=h[:k]+h[m:]
 r("const thOf=t=>okT(t)?t:","const thOf=t=>Array.isArray(t)?t:")
 r("Object.entries(derive(...thOf(t)))","Object.entries(teinte(t))")
-r("function setTh(){const d=derive(...thOf(P.th));for(const k in d)document.documentElement.style.setProperty('--'+k,d[k]);",JS+"let thK=[];function setTh(){const d=derive(...thOf(P.th)),D=teinte(P.th),st=document.documentElement.style;thK.forEach(k=>st.removeProperty('--'+k));thK=Object.keys(D);for(const k of thK)st.setProperty('--'+k,D[k]);document.documentElement.classList.toggle('cl',!!P.cl);")
+r("function setTh(){const d=derive(...thOf(P.th));for(const k in d)document.documentElement.style.setProperty('--'+k,d[k]);",JS+"let thK=[];function setTh(){const d=derive(...thOf(P.th)),D=teinteR(P.th),st=document.documentElement.style;thK.forEach(k=>st.removeProperty('--'+k));thK=Object.keys(D);for(const k of thK)st.setProperty('--'+k,D[k]);document.documentElement.classList.toggle('cl',!!P.cl);")
 r("if(m)m.content=d.zg","if(m)m.content=P.cl?palette(P.th,1).d.zg:d.zg")
 r('<button class="it" data-th=','<button class="it tm" data-th=')
 r("function pageTh(){",open('studio/clair2.js').read()+"function pageTh(){")
@@ -42,7 +51,7 @@ v=lambda n:n if n[0]=='#' else f'var(--{n})'
 css=lambda T:';'.join(f"--{n}:"+(v(x[0]) if len(x)<2 else f"color-mix(in srgb,{v(x[0])},{v(x[1])} {x[2]}%)") for n,x in T.items())
 c=h[h.rindex('<style>',0,h.rindex('</style>\n<svg width')):h.rindex('</style>\n<svg width')];a=re.search(r'\n:root\{--zg:[^}]*\}\n',c);assert a
 h=h.replace(a.group(0),"""
-"""+re.sub(r"/\*.*?\*/\s*","",BASE,flags=re.S)+"""/* tout le reste en est un melange */
+"""+BASE+"""/* tout le reste en est un melange */
 :root,.tm{--zx:#fff;--zi:#fff;--zw:#ffc933;--zwi:#13234a;"""+css({**o[0],**o[1]})+"""}
 :root.cl,.cl .tm{--zx:var(--c30);"""+css(o[2])+"""}
 """,1)
@@ -58,6 +67,7 @@ h=h[:i]+""":root{--zxr:255 255 255}:root.cl{--zxr:17 18 23}
 .top>.tour{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--sat,env(safe-area-inset-top,0px)) + 18px)}
 .tml{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 20px}.tml b{display:block;font:700 20px/1.2 Gabarito,Figtree,sans-serif}.tml small{display:block;margin-top:2px;font-size:14px;color:var(--zs)}
 .fdt::view-transition-old(root),.fdt::view-transition-new(root){animation-duration:.34s;animation-timing-function:linear}.fdt::view-transition-old(tour){display:none}.fdt::view-transition-new(tour){animation:none;opacity:1}.fdt::view-transition-group(tour){animation:none}
+#list .tcs .tm .st{color:var(--zt)}#list .tcs .tm h3{color:var(--zq)}
 /* le jour */
 .cl :is(.th svg,.it.th svg){--bf:#2a2e39;--bo:#dfe5eb}
 .cl :is(.cof,#emp){--zx:#fff;--zxr:255 255 255;--zs:#cfd9ea;--zl:#a9c6ff;--zg:var(--c30);--z1:color-mix(in srgb,var(--c30) 82%,#fff)}

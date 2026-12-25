@@ -1,7 +1,32 @@
-/* LES TROIS COULEURS DU SITE. Pour essayer un coloris, change ces lignes puis lance construire.sh.
-   --c60 : le fond    --c30 : les cartes    --c10 : ce sur quoi on appuie
-   Tout le reste en est un melange (table MEL dans studio/clair.js). */
-/* sombre */
-:root{--c60:#111217;--c30:#dfe5eb;--c10:#1f6bff}
-/* clair */
-:root.cl{--c60:#ffffff;--c30:#111217;--c10:#1f6bff}
+/* TOUTES LES COULEURS DU SITE. Pour essayer un coloris, change ces lignes puis lance construire.sh.
+   --c60 : le fond    --c30 : les cartes    --c10 : ce sur quoi on appuie    --lueur : le halo en haut de page (facultatif)
+   --reussite : seulement en clair, si le dore ressemble trop a --c10 (facultatif)
+   Chaque palette a deux lignes : sombre, puis clair (.cl). Tout le reste est un melange (table MEL dans studio/clair.js). */
+
+/* Obsidienne et bleu : la palette de depart */
+.bleu{--c60:#111217;--c30:#dfe5eb;--c10:#1f6bff}
+.bleu.cl{--c60:#ffffff;--c30:#111217;--c10:#1f6bff}
+
+/* Noir, blanc et or */
+.or{--c60:#0b0b0d;--c30:#ffffff;--c10:#d4a72c;--lueur:#c0922a}
+.or.cl{--c60:#fffcf3;--c30:#0b0b0d;--c10:#ba850a;--lueur:#e5b83a;--reussite:#7fdca6}
+
+/* Noir et rouge course */
+.rouge{--c60:#111217;--c30:#dfe5eb;--c10:#e11d35}
+.rouge.cl{--c60:#ffffff;--c30:#111217;--c10:#e11d35}
+
+/* Charbon, violet et vert acide : le vert acide devient la lueur, le violet devient l'action */
+.neon{--c60:#18181c;--c30:#ece6ff;--c10:#b9f500;--lueur:#723bfa}
+.neon.cl{--c60:#f8f5ff;--c30:#18181c;--c10:#723bfa;--lueur:#a8e000}
+
+/* Emeraude et citron */
+.emeraude{--c60:#016550;--c30:#fdfbfe;--c10:#ccfb26;--lueur:#19a884}
+.emeraude.cl{--c60:#fbfff0;--c30:#016550;--c10:#4a8200;--lueur:#bdf01a}
+
+/* Marine, lin et rose bonbon */
+.marine{--c60:#14224f;--c30:#f5ede0;--c10:#ff78b7;--lueur:#5f7de0}
+.marine.cl{--c60:#fbf5eb;--c30:#14224f;--c10:#d92b78;--lueur:#ff78b7}
+
+/* Bleu vivant */
+.vivant{--c60:#13234a;--c30:#f5f8fc;--c10:#1f6bff}
+.vivant.cl{--c60:#edf3ff;--c30:#13234a;--c10:#1f6bff}

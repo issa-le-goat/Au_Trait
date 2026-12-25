@@ -462,6 +462,7 @@ body #tabs .nth{background:var(--zk)}body .pil :is([aria-current],[data-on]){col
 .top>.tour{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--sat,var(--sat,env(safe-area-inset-top,0px))) + 18px)}
 .tml{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 20px}.tml b{display:block;font:700 20px/1.2 Gabarito,Figtree,sans-serif}.tml small{display:block;margin-top:2px;font-size:14px;color:var(--zs)}
 .fdt::view-transition-old(root),.fdt::view-transition-new(root){animation-duration:.34s;animation-timing-function:linear}.fdt::view-transition-old(tour){display:none}.fdt::view-transition-new(tour){animation:none;opacity:1}.fdt::view-transition-group(tour){animation:none}
+#list .tcs .tm .st{color:var(--zt)}#list .tcs .tm h3{color:var(--zq)}
 /* le jour */
 .cl :is(.th svg,.it.th svg){--bf:#2a2e39;--bo:#dfe5eb}
 .cl :is(.cof,#emp){--zx:#fff;--zxr:255 255 255;--zs:#cfd9ea;--zl:#a9c6ff;--zg:var(--c30);--z1:color-mix(in srgb,var(--c30) 82%,#fff)}
@@ -4479,17 +4480,19 @@ zb1:['c10','c60',0],zb2:['zb1','c60',55],zb3:['zb1','c60',84]},
 MELS={zb1:['c10','#ffffff',14],zm:['c30','#ffffff',45],zn:['zn0','zb1',32],zn0:['c30','c60',40]},
 MELC={zb1:['c10','#ffffff',38],zm:['c60','c30',2],zn:['zn0','c10',32],zn0:['c60','c30',44]};
 /*FIN*/
-const JOUR=["#ffffff", "#111217", "#1f6bff"];
+const JOUR={"bleu": ["#ffffff", "#111217", "#1f6bff"], "or": ["#fffcf3", "#0b0b0d", "#ba850a", "#e5b83a", "#7fdca6"], "rouge": ["#ffffff", "#111217", "#e11d35"], "neon": ["#f8f5ff", "#18181c", "#723bfa", "#a8e000"], "emeraude": ["#fbfff0", "#016550", "#4a8200", "#bdf01a"], "marine": ["#fbf5eb", "#14224f", "#d92b78", "#ff78b7"], "vivant": ["#edf3ff", "#13234a", "#1f6bff"]};
 const CMIX=!!(window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb,red,blue 20%)')),
 melange=(v,cl)=>{const T={...MEL,...(cl?MELC:MELS)},g=n=>n[0]=='#'?n:v[n]||(v[n]=T[n][1]?mx(g(T[n][0]),g(T[n][1]),T[n][2]/100):g(T[n][0]));for(const n in T)g(n);return v},
 /* corrections : seulement ce qui serait illisible avec le melange normal */
-palette=(t,cl)=>{const W='#ffffff',K='#000000',base=!t||t==THS[0][0],[a0,b0,c0,g0,s0]=thOf(t),a=till(a0,K,x=>con(x,W)>=6.2),b=till(b0,W,x=>con(x,a)>=8||x==W),c=cl?till(c0,K,x=>con(x,W)>=3):till(c0,W,x=>con(x,a)>=3),
- R=cl?base?{c60:JOUR[0],c30:JOUR[1],c10:JOUR[2]}:{c60:W,c30:a,c10:c}:{c60:a,c30:b,c10:c},X=cl?R.c30:W;if(!cl&&s0)R.z1=s0;if(g0)R.zb1=mx(g0,W,cl?.38:0);
+palette=(t,cl)=>{const W='#ffffff',K='#000000',nom=okT(t)?0:JOUR[t]?t:THS[0][0],J=cl&&nom?JOUR[nom]:0,base=nom==THS[0][0],[a0,b0,c0,g0,s0]=thOf(t),a=till(a0,K,x=>con(x,W)>=6.2),b=till(b0,W,x=>con(x,a)>=8||x==W),c=cl?till(c0,K,x=>con(x,W)>=3):till(c0,W,x=>con(x,a)>=3),
+ R=J?{c60:J[0],c30:J[1],c10:J[2]}:cl?{c60:W,c30:a,c10:c}:{c60:a,c30:b,c10:c},X=cl?R.c30:W;if(!cl&&s0)R.z1=s0;const lu=J?J[3]:g0;if(lu)R.zb1=mx(lu,W,cl?.38:0);
  const d=melange({zx:X,...R},cl),fx=(n,vers,ok)=>{if(!ok(d[n])){const x=till(d[n],vers,ok);R[n]=d[n]=x}};
  fx('zl',cl?K:W,x=>con(x,d.z1)>=4.5);fx('zd',cl?W:K,x=>con(x,d.zk3)>=4.5&&con(x,d.zk)>=4.5);fx('zs',X,x=>con(x,d.z1)>=4.5);fx('zt',d.zq,x=>con(x,d.zk3)>=4.5);
- d.zi=con(d.za,W)>=4.4?W:mx(d.za,'#08080a',.92);if(d.zi!=W)R.zi=d.zi;d.zw=cuW(cl?till(c0,W,x=>con(x,a)>=3):c,s0||mx(a,W,.085));if(d.zw!='#ffc933')R.zw=d.zw;d.zwi=con(d.zw,'#13234a')>=4.5?'#13234a':K;if(d.zwi==K)R.zwi=K;if(base&&CMIX)delete R.c60,delete R.c30,delete R.c10;return{d,R}},
-derive=(...o)=>palette(o,0).d,teinte=t=>{const{d,R}=palette(t,P.cl);return CMIX?R:d};
-let thK=[];function setTh(){const d=derive(...thOf(P.th)),D=teinte(P.th),st=document.documentElement.style;thK.forEach(k=>st.removeProperty('--'+k));thK=Object.keys(D);for(const k of thK)st.setProperty('--'+k,D[k]);document.documentElement.classList.toggle('cl',!!P.cl);MB.reset();const y=d.zl==d.za?'#ffffff':d.zl;PS.v=(PS.v||0)+1;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=P.cl?palette(P.th,1).d.zg:d.zg}
+ d.zi=con(d.za,W)>=4.4?W:mx(d.za,'#08080a',.92);if(d.zi!=W)R.zi=d.zi;d.zw=J&&J[4]||cuW(d.za,cl?K:s0||mx(a,W,.085));if(d.zw!='#ffc933')R.zw=d.zw;d.zwi=con(d.zw,'#13234a')>=4.5?'#13234a':K;if(d.zwi==K)R.zwi=K;return{d,R,base}},
+derive=(...o)=>palette(o,0).d,teinte=t=>{const{d,R}=palette(t,P.cl);return CMIX?R:d},
+/* la palette de depart est deja dans le CSS : rien a redire, on peut donc l'essayer en direct */
+teinteR=t=>{const D=teinte(t);if(CMIX&&palette(t,P.cl).base)delete D.c60,delete D.c30,delete D.c10;return D};
+let thK=[];function setTh(){const d=derive(...thOf(P.th)),D=teinteR(P.th),st=document.documentElement.style;thK.forEach(k=>st.removeProperty('--'+k));thK=Object.keys(D);for(const k of thK)st.setProperty('--'+k,D[k]);document.documentElement.classList.toggle('cl',!!P.cl);MB.reset();const y=d.zl==d.za?'#ffffff':d.zl;PS.v=(PS.v||0)+1;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=P.cl?palette(P.th,1).d.zg:d.zg}
  [[d.z2,'#ffffff',d.za,y,'#ffffff',d.zl],[d.zb2,'#ffffff','#0b0c10',d.zi=='#ffffff'?d.zl:'#ffffff','#ffffff',d.zl],['#0b0c10',d.zl,d.za,y,'#ffffff',d.zl],[mx(d.zg,'#ffffff',.2),'#ffffff','#0b0c10',mx(d.zl,'#ffffff',.4),'#ffffff',mx(d.zl,'#ffffff',.4)]].forEach((c,i)=>c.forEach((v,j)=>PS[i][j]=v))}
 setTh();
 /* essayer un theme : fondu court, message, retour possible */
