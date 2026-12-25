@@ -32,6 +32,7 @@ python3 studio/clair.py
 python3 studio/textes.py
 python3 studio/rappels.py
 python3 studio/serie.py
+python3 studio/accueil.py
 python3 studio/build.py
 echo ok
 python3 publier.py
