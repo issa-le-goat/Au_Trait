@@ -5,7 +5,7 @@ def r(a,b,n=1):
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 r("function coachCard(){",open('studio/vendredis.js').read()+open('studio/vendredi.js').read()+"function coachCard(){")
 r("if(h=='defier')return pageDefier();","if(h=='defier')return pageDefier();if(h=='vendredis')return pageVe();if(a[0]=='vendredi')return playVe(h.slice(9));")
-r('<div id="kc">${J?jbLiens()','${veCarte(1)}<div id="kc">${J?jbLiens()')
+r('${J?jbHtml():""}<div id="kc">','${veCarte(1)}${J?jbHtml():""}<div id="kc">')
 r('sur ${MATES.length}</div></div>`}','sur ${MATES.length}</div></div>${veCarte()}`}')
 r("!location.hash.startsWith('#position-')","!/^#(position|vendredi)-/.test(location.hash)")
 r("gouFusion(R);","gouFusion(R);if(R.ve)P.ve=Object.fromEntries([...new Set([...Object.keys(P.ve||{}),...Object.keys(R.ve)])].map(k=>[k,Math.min((P.ve||{})[k]||9,R.ve[k]||9)]));")

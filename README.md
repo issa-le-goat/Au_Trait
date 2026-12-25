@@ -8,7 +8,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 
 ## Ce qu'il y a dedans
 
-- **Une position à jouer dès l'ouverture** : sur l'accueil, à ton niveau, ou la reprise exacte de ce qui est en cours
+- **Une position à jouer sur l'accueil**, à ton niveau, et la grande carte pour reprendre ce qui est en cours
 - **Série de 10** : dix problèmes au doigt, dont une pépite, avec une vraie fin
 - **Un choix qui s'adapte** : la moitié pour renforcer, un tiers d'idées aimées, le reste pour découvrir, avec la raison sous chaque problème
 - **Mes positions** : garder, ranger et rejouer jusqu'à 300 positions

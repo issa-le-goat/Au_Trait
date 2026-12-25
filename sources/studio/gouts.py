@@ -23,7 +23,7 @@ r("const s10Plus=(p,e)=>{};","const s10Plus=(p,e,r)=>{if(p.c!='celebres')e.inser
 r("s10Plus(p,pan);","s10Plus(p,pan,rz);")
 r("P.pas10=[...(P.pas10||[]).filter(x=>x!=k),k].slice(-30);","P.pas10=[...(P.pas10||[]).filter(x=>x!=k),k].slice(-30);glNote(p.c,'p',k);")
 # accueil
-r('<button class="jbl" id="jba"></button></div></section>','<button class="jbl" id="jba"></button></div><p id="jbr" hidden></p></section>')
+r('<button class="jbl" id="jba"></button></div></div></section>','<button class="jbl" id="jba"></button></div><p id="jbr" hidden></p></div></section>')
 r("let j=0;A.jbt=0;","const rz=gouCode(p,(A.rz||{})[p.k]||'v');let j=0;A.jbt=0;")
 r("'C\\'est ça !','ok');bg.textContent='Continuer';","'C\\'est ça !','ok');$('#jbr').textContent=gouTxt(p.c,rz);$('#jbr').hidden=p.c=='celebres'||p.c=='pion';journal('choix_raison',{raison:rz});bg.textContent='Continuer';")
 # profil : l'ancien reglage devient une page
