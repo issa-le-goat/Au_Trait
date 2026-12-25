@@ -21,6 +21,7 @@ python3 studio/niveau.py
 python3 studio/reprise.py
 python3 studio/seance.py
 python3 studio/moment.py
+python3 studio/duel.py
 python3 studio/build.py
 echo ok
 python3 publier.py
