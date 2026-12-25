@@ -29,6 +29,8 @@ python3 studio/fin.py
 python3 studio/declic.py
 python3 studio/couleurs.py
 python3 studio/clair.py
+python3 studio/textes.py
+python3 studio/rappels.py
 python3 studio/build.py
 echo ok
 python3 publier.py
