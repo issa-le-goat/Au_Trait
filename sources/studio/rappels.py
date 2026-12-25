@@ -5,7 +5,7 @@ def r(a,b,n=1):
     global h
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 r("function pageU(){",open('studio/rappels-regles.js').read()+open('studio/rappels.js').read()+"function pageU(){")
-r("if(h=='semaine')return pageW();","if(h=='semaine')return pageW();if(h=='rappels')return pageR();if(a[0]=='rappel')return rapOuvre(a[1],decodeURIComponent(a.slice(2).join('-')));")
+r("if(h=='semaine')return pageW();","if(h=='semaine')return pageW();if(h=='rappels')return pageRap();if(a[0]=='rappel')return rapOuvre(a[1],decodeURIComponent(a.slice(2).join('-')));")
 r("['empreintes','Mes empreintes',(P.em||[]).length?`","['rappels','Mes rappels',rapPhr()],['empreintes','Mes empreintes',(P.em||[]).length?`")
 # ma semaine garde le rythme ; l'heure et l'agenda passent dans les rappels
 i=h.index('<h2 class="sec"><label for="smh">À quelle heure ?</label></h2>${smHs(S.h||18)}');j=h.index('\n<h2 class="sec">Pause</h2>',i)

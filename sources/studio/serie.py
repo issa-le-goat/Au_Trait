@@ -4,7 +4,7 @@ def r(a,b,n=1):
     global h
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 r("function pageU(){",open('studio/serie-regles.js').read()+open('studio/serie.js').read()+"function pageU(){")
-r("if(h=='rappels')return pageR();","if(h=='rappels')return pageR();if(h=='serie')return pageS1();")
+r("if(h=='rappels')return pageRap();","if(h=='rappels')return pageRap();if(h=='serie')return pageS1();")
 r("['rappels','Mes rappels',rapPhr()],","['serie','Ma série',(n=>n?serS(n):'Un étage par jour joué')(P.ser?serE().n:0)],['rappels','Mes rappels',rapPhr()],")
 # un jour compte des qu'une vraie activite est notee
 r("function journal(nom,donnees={}){try{","function journal(nom,donnees={}){setTimeout(()=>{try{serNote(nom)}catch(e){}},0);try{")
