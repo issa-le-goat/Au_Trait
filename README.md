@@ -12,6 +12,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en sautant sur un pion
 - **Trois couleurs suffisent** : `--c60` (fond), `--c30` (cartes), `--c10` (action) : chaque palette a sa version sombre et sa version claire, dans `sources/couleurs.css`. Tout le reste en est un mélange
 - **Des couleurs qui ont un sens** : l'accent montre où appuyer, une autre couleur est réservée aux réussites
+- **Ma série** : une tour qui monte d'un étage par jour joué, avec des jours de repos qui ne cassent rien
 - **Moins de texte** : une phrase, et le reste derrière « Pourquoi ? » ; réglage « Explications » dans le profil
 - **Mes rappels** : deux semaines de rendez-vous dans l'agenda du joueur, un message différent à chaque fois ; rien n'est envoyé
 - **Le déclic** : une position, l'idée, une autre position. En trois minutes, on voit ce qu'on vient d'apprendre
