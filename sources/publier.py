@@ -40,7 +40,7 @@ assert n == 1
 # hors de Claude, les images de parties passent par le partage du telephone ou un telechargement
 a = 'let DLN=null;'
 assert corps.count(a) == 1
-corps = corps.replace(a, "let DLN=window.claude?null:{save:async({filename:n,data:b})=>{const f=new File([b],n,{type:b.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=n;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}};")
+corps = corps.replace(a, "let DLN=window.claude?null:{save:async({filename:n,data:b})=>{const f=new File([b],n,{type:b.type});if(b.type!='text/calendar'&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=n;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}};")
 # l'appli reste entre la barre de l'heure et la barre du bas du telephone
 debut = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', '', debut)
 page = tete + debut + '\n<style>\n' + open('site/installer.css').read() + '</style>\n</head>\n<body>' + corps + '\n<script src="installer.js"></script>\n</body>\n</html>\n'

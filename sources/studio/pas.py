@@ -3,7 +3,7 @@ h=open('studio/app.html').read()
 def r(a,b,n=1):
     global h
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
-r("const last=()=>{const L=P.last;if(L){",open('studio/pas.js').read()+"const last=()=>{const L=P.last;if(L&&L.h=='pas'&&!(ppFini()&&(P.pp||{}).oc)||!L&&P.lvl===0&&!ppFini())return ppCarte();if(L&&L.h!='pas'){")
+r("const last=()=>{const L=P.last;if(L){",open('studio/pas.js').read()+"const last=()=>{const L=P.last;if(L&&L.h=='pas'&&!(ppFini()&&(P.pp||{}).oc)||!L&&P.lvl===0&&!ppFini()&&!Object.keys(P.o||{}).length)return ppCarte();if(L&&L.h!='pas'){")
 r("if(a[0]=='p'&&PUZZLES[a[1]]){","if(a[0]=='pas'){if(a[1]=='test')return playPQ();const p=PAS.find(p=>p.k==a[1]);return p?playPas(p):pagePas()}if(a[0]=='oc'){const o=OPENINGS.find(o=>o.id==a.slice(1,-1).join('-'));if(o&&o.vars[a[a.length-1]])return playO(o,+a[a.length-1],'learn',o.side=='w'?9:10)}if(a[0]=='p'&&PUZZLES[a[1]]){")
 r("/^#(p|c|d|r)/.test(location.hash)","/^#(p(?!as)|c|d|r)/.test(location.hash)")
 # coups interdits : on dit pourquoi

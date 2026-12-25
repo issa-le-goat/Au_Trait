@@ -8,12 +8,17 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 
 ## Ce qu'il y a dedans
 
+- **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
+- **Ma séance** : chaque jour, quelques révisions, trois problèmes et une ouverture, avec une vraie fin
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
-- **Problèmes** : 733 positions, du facile au bien tordu
+- **Problèmes** : 733 positions, choisies selon ton niveau
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
 - **Leçons** : quoi faire après l'ouverture, et comment mater
 - **Tes gaffes** : tes erreurs reviennent en exercices
+- **Duel entre potes** : un lien, les cinq mêmes problèmes, sans compte
+- **Mes progrès** : ta courbe, ce que tu retiens, et quoi travailler
+- **Ma semaine** : ton rythme, sans série à tenir, et un rendez-vous dans ton agenda si tu veux
 - **Ton cavalier** : il se dessine trait par trait quand tu montes de niveau
 - **Des sons enregistrés** : vraies pièces sur un échiquier, hauteur qui varie à chaque coup
 - **Un coffret à ouvrir** à chaque niveau, avec un nouveau set d'échiquier dedans
