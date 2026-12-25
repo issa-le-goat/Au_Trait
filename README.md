@@ -9,6 +9,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 ## Ce qu'il y a dedans
 
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
+- **Le déclic** : une position, l'idée, une autre position. En trois minutes, on voit ce qu'on vient d'apprendre
 - **Ma séance** : chaque jour, quelques révisions, trois problèmes et une ouverture, avec une vraie fin
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
 - **Problèmes** : 733 positions, choisies selon ton niveau
