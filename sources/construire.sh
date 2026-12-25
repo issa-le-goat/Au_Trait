@@ -39,6 +39,7 @@ python3 studio/garder.py
 python3 studio/defi.py
 python3 studio/attente.py
 python3 studio/vendredi.py
+python3 studio/mois.py
 python3 studio/build.py
 echo ok
 python3 publier.py
