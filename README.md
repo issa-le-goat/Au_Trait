@@ -18,6 +18,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Duel express** : trois minutes au plus contre un bot, à partir de 60 positions équilibrées, avec ou sans pendule
 - **Un adversaire à ta taille** : le bot le plus proche de ton niveau de jeu, et trois sorties claires après deux défaites
 - **Le film de ta partie** : jusqu'à trois moments vérifiés par le moteur, et un lien qui rejoue la partie
+- **Succès** : un logo dessiné par ouverture jouée ou contrée, un pour les problèmes, un pour les bots, un pour le dernier niveau ; les cinq plus durs sont dorés
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
 - **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en sautant sur un pion
 - **Trois couleurs suffisent** : `--c60` (fond), `--c30` (cartes), `--c10` (action) : chaque palette a sa version sombre et sa version claire, dans `sources/couleurs.css`. Tout le reste en est un mélange
@@ -88,7 +89,7 @@ Il faut Python 3 et Node. Le dossier `sources/site/` contient ce qui rend l'appl
 
 Pour ajouter des problèmes faciles depuis la base ouverte de Lichess : `python3 outils/ajouter_faciles.py lichess_db_puzzle.csv 200`, puis `node outils/verifier.js` (il faut `pip install chess`). Les défis tirent dans `studio/duels.json`, qui ne doit pas changer : sinon les anciens codes donneraient d'autres problèmes.
 
-`node outils/express.js verif` contrôle les positions du duel express, `node outils/adversaire.js` simule 1 000 parties par profil. Le fichier `studio/arenes.json` est une proposition, il n'est pas branché.
+`node outils/express.js verif` contrôle les positions du duel express, `node outils/adversaire.js` simule 1 000 parties par profil.
 
 `node outils/gouts.js` simule des joueurs pour vérifier le choix des problèmes. Les positions du vendredi sont dans `studio/vendredis.js` ; `node outils/vendredis.js` contrôle leurs coups, et une fiche sans `ok:1` ne s'affiche pas.
 
