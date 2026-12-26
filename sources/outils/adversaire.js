@@ -1,0 +1,6 @@
+/* Joueurs simules : l'adversaire propose est-il a leur taille ? node outils/adversaire.js */
+const fs=require('fs'),R=eval('(()=>{'+fs.readFileSync('studio/adversaire-regles.js','utf8')+';return{BR,jeuNiveau,jeuPropose,attendu}})()');let ko=0;const ok=(n,c,x='')=>{if(!c)ko++;console.log(c?'OK  ':'RATE',n,x)};
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,B=R.BR.map((r,i)=>['b'+i,r]).filter(b=>b[1]);
+for(const[n,V,m0]of[['debutant',800,800],['moyen',1350,1200],['fort',1850,1600]]){const L=[];let g=0,t=0,ex=0;for(let k=0;k<1000;k++){const q=R.jeuPropose(L.slice(-200),B,m0),f=B.find(b=>b[0]==q.id)[1],p=R.attendu(V,f),z=rnd(),r=z<p-.05?1:z<p+.05?.5:0;L.push([q.id,r,0,k]);if(k>=30&&q.w!='serie'){g+=r;t++;ex+=p}}const e=B.some(b=>Math.abs(R.attendu(V,b[1])-.5)<=.1);ok(n+' : entre 40 et 60 % quand un bot existe',!e||g/t>.4&&g/t<.6,Math.round(g/t*100)+' % sur '+t+' parties, bot proche : '+(e?'oui':'non'))}
+ok('moins de 5 parties : estimation',R.jeuPropose([['b1',1,0,1]],B,1000).w=='estime');ok('trois victoires : le bot suivant',(q=>q.w=='serie'&&q.id=='b2')(R.jeuPropose([['b1',1,0,1],['b1',1,0,2],['b1',1,0,3]],B,800)));ok('les parties aidees ne comptent pas dans le niveau',R.jeuNiveau([['b1',1,1,1],['b1',1,1,2]],()=>900,1000).n==0);ok('nulle entre les deux',R.jeuNiveau(Array(20).fill(['b',.5,0,1]),()=>1500,1000).R>1300);
+process.exit(ko?1:0);
