@@ -55,6 +55,7 @@ python3 studio/nonstop.py
 python3 studio/relire.py
 python3 studio/accueil2.py
 python3 studio/partout.py
+python3 studio/derniere.py
 python3 studio/large.py
 python3 studio/build.py
 echo ok
