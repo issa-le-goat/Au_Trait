@@ -8,14 +8,14 @@ i=h.index('const cvS=x=>');j=h.index('function openCav(){',i);h=h[:i]+open('stud
 r("d.setAttribute('aria-label','Ton cavalier');","d.setAttribute('aria-label',cvMaj(cvTon(cvD(now))));")
 r("l==now?`Ton cavalier, niveau ${l}`:`Au niveau ${l}`","l==now?`${cvMaj(cvTon(cvD(l)))}, niveau ${l}`:`Au niveau ${l}, ${cvLe(cvD(l))}`")
 i=h.index('const cvHome=()=>');j=h.index('\n',i)
-h=h[:i]+"""const cvHome=()=>{const s=cvS(P.xp),k=s.k,o=P.cq===s.i?P.cv||0:k;if(k!=o)setTimeout(()=>{P.cv=k;save()},1600);return`<button class="cvb" aria-label="Voir l'avancement de ${s.D.f1?'ma':'mon'} ${s.D.n}">${cav(P.xp,k>o?o:-1)}</button>`};"""+h[j:]
+h=h[:i]+"""const cvHome=()=>{const D=cvS(P.xp).D;return`<button class="cvb" aria-label="Voir les pièces des autres niveaux. En ce moment : ${D.n}">${cav(P.xp)}</button>`};"""+h[j:]
 # l'introduction montre la piece de ton niveau ; a la toute premiere visite, le pion entier
 r("need(SETS.length):P.xp;\n const mark","need(10)-.01:P.xp;\n const mark")
 r("<path d=\"${B0}${M0}\"/>","<path d=\"${cvS(X0()).D.o}\"/>")
 i=h.index(' const B0="M97.3');j=h.index('first=!P.ob&&!P.xp;',i);h=h[:i]+' const '+h[j:]
 r('<div class="obk">${cav(need(SETS.length))}</div>','<div class="obk">${cav(need(10)-.01)}</div>')
-r("Ton cavalier vient de gagner un trait. Plus tu joues, plus il se dessine, et tu débloques des échiquiers.","Ton pion vient de gagner un trait. Plus tu joues, plus il se dessine, et tous les dix niveaux une pièce plus forte prend sa place.")
-r("Plus tu joues, plus ton cavalier se dessine, et tu débloques des échiquiers.","Plus tu joues, plus ton pion se dessine, et tous les dix niveaux une pièce plus forte prend sa place.")
+r("Ton cavalier vient de gagner un trait. Plus tu joues, plus il se dessine, et tu débloques des échiquiers.","Plus tu joues, plus tu montes, et tu débloques des échiquiers. Tous les dix niveaux, une pièce plus forte prend la place de ton pion.")
+r("Plus tu joues, plus ton cavalier se dessine, et tu débloques des échiquiers.","Plus tu joues, plus tu montes, et tu débloques des échiquiers. Tous les dix niveaux, une pièce plus forte prend la place de ton pion.")
 # un palier passe : l'activite se finit, puis on passe par l'accueil
 r("const b=lvOf(P.xp);save();if(q)return","const b=lvOf(P.xp);if(cvI(b)>cvI(a))A.cqd=1;save();if(q)return")
 # le coffre attend que la nouvelle piece ait fini son entree
