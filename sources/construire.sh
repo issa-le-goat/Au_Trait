@@ -46,6 +46,7 @@ python3 studio/film.py
 python3 studio/succes.py
 python3 studio/bilan.py
 python3 studio/importe.py
+python3 studio/course.py
 python3 studio/large.py
 python3 studio/build.py
 echo ok
