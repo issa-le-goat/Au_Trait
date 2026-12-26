@@ -9,6 +9,7 @@ for k in 'KQRBNP':
 SCH={'w':dict(G='#eef1f5',W='#ffffff',w='#12141b',N='#12141b',n='#eef1f5',A='#1f6bff',S='#ccd6e6',I='#12141b'),
      'b':dict(G='#12141b',W='#f2f4f7',w='#12141b',N='#12141b',n='#f2f4f7',A='#1f6bff',S='#262c3d',I='#f2f4f7'),
      'c':dict(G='#1f6bff',W='#ffffff',w='#12141b',N='#12141b',n='#ffffff',A='#ffffff',S='#1553d4',I='#12141b'),
+     'm':dict(G='#17337d',W='#ffffff',w='#0b1226',N='#0b1226',n='#ffffff',A='#5e95ff',S='#0f2459',I='#0b1226'),
      'o':dict(G='#dfa91f',W='#fff4d2',w='#2b1d04',N='#2b1d04',n='#ffe9ad',A='#fff4d2',S='#c18a10',I='#2b1d04')}
 V=lambda c,k:f"var(--l{k},{c[k]})" if k in c else k
 class L:
