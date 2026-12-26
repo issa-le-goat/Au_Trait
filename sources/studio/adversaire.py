@@ -4,6 +4,8 @@ def r(a,b,n=1):
     global h
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 r("function coachCard(){",open('studio/adversaire-regles.js').read()+open('studio/adversaire.js').read()+"function coachCard(){")
+# les parties d'avant sont relues au demarrage, avant toute nouvelle partie
+r("}journal('ouverture',","}BL();journal('ouverture',")
 # page Jouer
 r("${f?'':`<button class=\"xca\"","${f?'':jeuCarte()}${f?'':`<button class=\"xca\"")
 r("if(G)$('#res').onclick=()=>go('partie');","jeuBind();if(G)$('#res').onclick=()=>go('partie');")

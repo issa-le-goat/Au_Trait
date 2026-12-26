@@ -15,6 +15,9 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Créer un défi** : une position de ta partie, vérifiée par le moteur, qu'un ami joue sans compte
 - **La position du vendredi** : une vraie partie par semaine, la même pour tout le monde, toujours jouable ensuite
 - **Ton mois en images** : jusqu'à cinq cartes tirées de tes données
+- **Duel express** : trois minutes au plus contre un bot, à partir de 60 positions équilibrées, avec ou sans pendule
+- **Un adversaire à ta taille** : le bot le plus proche de ton niveau de jeu, et trois sorties claires après deux défaites
+- **Le film de ta partie** : jusqu'à trois moments vérifiés par le moteur, et un lien qui rejoue la partie
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
 - **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en sautant sur un pion
 - **Trois couleurs suffisent** : `--c60` (fond), `--c30` (cartes), `--c10` (action) : chaque palette a sa version sombre et sa version claire, dans `sources/couleurs.css`. Tout le reste en est un mélange
@@ -84,6 +87,8 @@ bash construire.sh
 Il faut Python 3 et Node. Le dossier `sources/site/` contient ce qui rend l'appli installable. `sources/studio/logo.py`, qui refait les images du logo, demande en plus `fonttools` et la police Gabarito.
 
 Pour ajouter des problèmes faciles depuis la base ouverte de Lichess : `python3 outils/ajouter_faciles.py lichess_db_puzzle.csv 200`, puis `node outils/verifier.js` (il faut `pip install chess`). Les défis tirent dans `studio/duels.json`, qui ne doit pas changer : sinon les anciens codes donneraient d'autres problèmes.
+
+`node outils/express.js verif` contrôle les positions du duel express, `node outils/adversaire.js` simule 1 000 parties par profil. Le fichier `studio/arenes.json` est une proposition, il n'est pas branché.
 
 `node outils/gouts.js` simule des joueurs pour vérifier le choix des problèmes. Les positions du vendredi sont dans `studio/vendredis.js` ; `node outils/vendredis.js` contrôle leurs coups, et une fiche sans `ok:1` ne s'affiche pas.
 

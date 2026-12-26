@@ -42,6 +42,7 @@ python3 studio/vendredi.py
 python3 studio/mois.py
 python3 studio/express.py
 python3 studio/adversaire.py
+python3 studio/film.py
 python3 studio/large.py
 python3 studio/build.py
 echo ok
