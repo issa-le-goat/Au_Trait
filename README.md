@@ -23,6 +23,8 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **La course aux problèmes** : trois minutes ou sans chrono, de plus en plus dur, trois erreurs au plus, puis on revoit ses erreurs. Le niveau ne bouge pas
 - **Ta première partie** : Pépin te laisse une tour et un fou, avec trois aides qu'on enlève une par une. `node sources/outils/premiere.js` mesure les chances de gagner
 - **Mamie Odette** : une gentille mamie qui joue terriblement bien. Le but est de tenir, et un lien (`#odette`) ouvre directement une partie contre elle
+- **La pièce de l'accueil** : pion, puis fou au niveau 10, cavalier à 20, tour à 30, dame à 40 et roi à 50. Chaque nouvelle pièce écrase la précédente
+- **Plein soleil** : six plateaux avec de vraies pièces en 3D et leurs ombres, ouverts à tous. Les images sont fabriquées avec Blender par `sources/outils/soleil`
 - **Succès** : 49 logos dessinés, du plus facile au plus dur : chaque ouverture jouée et contrée, dix-sept mats, le coup brillant, la prise en passant, 10, 20 et 30 jours de suite, les problèmes, les bots et le dernier niveau. Les neuf plus durs sont dorés. `node sources/outils/succes.js` contrôle les motifs de mat
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
 - **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en sautant sur un pion
