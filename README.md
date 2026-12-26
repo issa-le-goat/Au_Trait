@@ -18,6 +18,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Duel express** : trois minutes au plus contre un bot, à partir de 60 positions équilibrées, avec ou sans pendule
 - **Un adversaire à ta taille** : le bot le plus proche de ton niveau de jeu, et trois sorties claires après deux défaites
 - **Le film de ta partie** : jusqu'à trois moments vérifiés par le moteur, et un lien qui rejoue la partie
+- **Le bilan de partie** : une phrase vraie, la courbe et trois moments à toucher au plus. `node sources/outils/bilan.js` contrôle les phrases sur 20 parties
 - **Succès** : 49 logos dessinés, du plus facile au plus dur : chaque ouverture jouée et contrée, dix-sept mats, le coup brillant, la prise en passant, 10, 20 et 30 jours de suite, les problèmes, les bots et le dernier niveau. Les neuf plus durs sont dorés. `node sources/outils/succes.js` contrôle les motifs de mat
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
 - **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en sautant sur un pion
