@@ -18,7 +18,7 @@
   const fini = () => { try { const p = JSON.parse(localStorage.getItem('atelier')) || {}; return Object.keys(p.o || {}).length + Object.keys(p.ls || {}).length + ((p.pp || {}).pion ? 1 : 0) > 0 } catch (e) { return false } };
 
   const poser = () => {
-    const c = document.querySelector('#list .home ~ .g .cont') || document.querySelector('#list .cont');
+    const c = document.querySelector('#list .hq .hl');
     if (!c || !document.querySelector('.home') || document.querySelector('#pose') || lu() === 'non') return;
     if (!fini()) return;
     const d = document.createElement('div');
@@ -26,12 +26,12 @@
     if (!ios && !android) {
       d.className = 'qr';
       d.innerHTML = QR + '<span><b>Emmène Au trait sur ton téléphone</b><small>Scanne le code avec l\'appareil photo. Pour garder ta progression, copie ton lien dans Profil.</small></span><button class="nn">Non merci</button>';
-      (document.querySelector('.hl') || c.parentNode).append(d);
+      c.append(d);
       d.querySelector('.nn').onclick = () => { note('non'); d.remove() };
       return;
     }
     d.innerHTML = '<img src="logo/icone-180.png" alt="" width="52" height="52"><span><b>Mets Au trait sur ton téléphone</b><small>Une vraie icône, en plein écran, même sans internet.</small></span><button class="go">Installer</button><button class="nn">Non merci</button>';
-    c.after(d);
+    c.append(d);
     d.querySelector('.nn').onclick = () => { note('non'); d.remove() };
     d.querySelector('.go').onclick = async () => {
       if (invite) { const i = invite; invite = null; i.prompt(); const r = await i.userChoice; if (r.outcome === 'accepted') d.remove(); return }
