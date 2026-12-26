@@ -15,6 +15,6 @@ r("${f?'':jeuCarte()}${f?'':`<button class=\"xca\"","${f?'':P.lvl===0||P.pg&&P.p
 r("un('ser',serVal);","""un('ser',serVal);un('pg',x=>ob(x)&&['n','w','l','x'].every(k=>x[k]===undefined||int(x[k],0,99999))&&(x.a===undefined||ob(x.a)&&Object.entries(x.a).every(([k,v])=>PRA[k]&&int(v,0,1)))&&(!x.g||ob(x.g)&&Object.hasOwn(PRH,x.g.h)&&Array.isArray(x.g.m)&&x.g.m.length<600&&(x.g.k===undefined||ob(x.g.k))&&(g=>x.g.m.every(s=>san(s)&&g.move(s)))(new Chess(PRH[x.g.h][0]))));""")
 r("gouFusion(R);","gouFusion(R);if(R.pg&&(!P.pg||(R.pg.n||0)>(P.pg.n||0)))P.pg={...R.pg,...(P.pg&&P.pg.g?{g:P.pg.g}:{})};")
 i=h.rindex('</style>\n<svg width')
-h=h[:i]+""".cxc2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--z1);color:var(--zx)}.cxc2 p{width:100%;margin:0}.cxc2 .act{margin:0}.prs{display:grid;gap:10px}.prs p{margin:0}.xca .kv0{width:44px;height:44px;stroke:none}
+h=h[:i]+""".cxc2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--z1);color:var(--zx)}.cxc2 p{width:100%;margin:0}.cxc2 .act{margin:0}.prs{display:grid;gap:10px}.prs p{margin:0}.xca .kv0{width:44px;height:44px;min-width:0;margin:0;stroke:none;grid-row:auto;padding:0}
 """+h[i:]
 open('studio/app.html','w').write(h)
