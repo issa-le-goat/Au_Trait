@@ -62,7 +62,15 @@ r("'Amène le pion à dame, sans pat','c-pion'","'Amène-le à dame','c-pion'")
 r("'Les blancs matent, le roi noir se défend au mieux','mats'","'Mat de base','mats'")
 r("/pris une dame/.test(p.why)&&!/donné une dame/.test(p.why)","/Tu gagnes [^.]*une dame/.test(p.why)&&!/contre [^.]*une dame/.test(p.why)")
 i=h.rindex('</style>\n<svg width')
-h=h[:i]+"""/* l'entete : trois rangs de cases, la piece et le texte sur la meme ligne de sol */
+h=h[:i]+"""/* la page garde sa hauteur pendant que la liste bouge (rebond, menu) : sinon le navigateur la fait remonter */
+body:has(>#list:not([hidden])){height:auto;min-height:100%}
+/* le menu : fond fixe a plat, une croix, les pieces posees au bord */
+body:is(.dw,.hz){background:var(--zg)!important}body:is(.dw,.hz)::before{background:conic-gradient(rgb(var(--zxr)/.045) 25%,transparent 0 50%,rgb(var(--zxr)/.045) 0 75%,transparent 0) 0 0/112px 112px!important}
+.dwt{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:6px;align-items:center}#dw .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dw .who{grid-template-columns:54px minmax(0,1fr)}#dw .who .kv0{width:54px;height:54px}#dw .dwx{width:48px;min-height:48px;padding:0;justify-content:center}#dw .dwx:hover{padding:0}.dwx svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
+@media(max-height:799px){.crew{display:none!important}}
+@media(hover:none){html body #dw button:hover:not(:active,:focus-visible),html body #dw button:hover:not(:active,:focus-visible) :is(b,small,em){color:var(--zx)}#dw button:not(.who):hover{padding-left:12px}#dw .dl2 button:hover{padding-left:10px}#dw .dwx:hover{padding:0}}.dmt span{white-space:nowrap}@media(max-width:359px){#dw .dl2 button{font-size:16px;gap:9px}#dw .ic{width:32px;height:32px}}
+#dw>.crew{flex:0 1 170px;min-height:0;height:auto;padding:14px 10px 0;gap:2px}.crew::before{display:none}.crew .dwp{height:120px;width:auto;flex:none;margin-bottom:-3px}.crew .dwp:nth-child(2){height:146px;margin-inline:-6px;z-index:1}
+/* l'entete : trois rangs de cases, la piece et le texte sur la meme ligne de sol */
 .top{--q:clamp(97px,25vw,112px)}#list .top{overflow-x:clip;overflow-y:visible;padding-bottom:0!important}#list .top .in,#list .top.home .in,#list .top.long .in{min-height:calc(3*var(--q) - 60px);padding-bottom:20px}
 #list .top::before{inset:-60vh 0 0;background:linear-gradient(var(--d1),var(--d1)) 100% calc(100% - 2*var(--q)),linear-gradient(var(--d3),var(--d3)) calc(100% - 2*var(--q)) calc(100% - 2*var(--q)),linear-gradient(var(--d2),var(--d2)) calc(100% - var(--q)) calc(100% - var(--q)),linear-gradient(var(--d3),var(--d3)) calc(100% - 3*var(--q)) calc(100% - var(--q)),linear-gradient(var(--d2),var(--d2)) 100% 100%,linear-gradient(var(--d3),var(--d3)) calc(100% - 2*var(--q)) 100%,linear-gradient(var(--d3),var(--d3)) calc(100% - var(--q)) calc(100% - 3*var(--q)),linear-gradient(var(--d3),var(--d3)) 100% calc(100% - 4*var(--q))!important;background-size:calc(var(--q) + .5px) calc(var(--q) + .5px)!important;background-repeat:no-repeat!important}
 #list .top .pct{height:278px!important;width:auto;right:12px!important;bottom:-3px!important;z-index:-1;animation:none}#list .top .pcn{right:-22px!important}#list .cvb{bottom:-15px;height:290px}
@@ -78,6 +86,14 @@ h=h[:i]+"""/* l'entete : trois rangs de cases, la piece et le texte sur la meme 
 #re,#rob{padding:0}@media(max-aspect-ratio:1/1){.sol .main #board{margin-top:9px}}@media(max-width:699px){#list .bkb .act,#cp,#im{width:100%}.fd:has(#cp){display:grid;gap:10px}}
 @media(min-width:1000px){.xgo{bottom:0!important}}@media(min-width:760px){#list .top .pct{right:4%!important}#list .top h1{max-width:60%}#list .top:not(.home) p{max-width:min(52ch,60%)}}
 """+h[i:]
+# le menu : une fermeture en cours n'eteint plus un menu rouvert, le focus ne se perd plus, la page garde sa place
+r("function drawer(o){const D=$('#dw'),l=$('#list'),Y=scrollY,on=document.body.classList;if(o){closeAll();","let dwN=0,dwL=0;const dwFond=o=>{for(const x of['#tabs','#hb'])if($(x))$(x).inert=o;const b=$('#hb button');if(b&&b.getAttribute('aria-label')!='Retour')b.setAttribute('aria-expanded',o)};\nfunction drawer(o){const D=$('#dw'),l=$('#list'),Y=scrollY,on=document.body.classList,n=++dwN;if(o)closeAll();for(const a of l.getAnimations())if(!a.animationName)a.cancel();window.rbZero&&!on.contains('dw')&&rbZero();dwFond(!!o);if(o){dwL=innerWidth;")
+r("f=()=>{l.style.clipPath='';l.style.transformOrigin='';D.hidden=true};m?m.onfinish=f:f();scY=Y}}","f=()=>{if(n!=dwN)return;l.style.clipPath='';l.style.transformOrigin='';D.hidden=true};m?m.onfinish=f:f();scY=Y;const b=$('#hb button');if(b)b.focus({preventScroll:true})}}\naddEventListener('resize',()=>{if(document.body.classList.contains('dw')&&innerWidth!=dwL)drawer(0)});")
+r("if(document.body.classList.contains('dw')){document.body.classList.remove('dw');","if(document.body.classList.contains('dw')){dwN++;document.body.classList.remove('dw');document.documentElement.classList.remove('dwl');dwFond(false);")
+r('D.innerHTML=`<button class="who" data-a="profil">','D.innerHTML=`<div class="dwt"><button class="who" data-a="profil">')
+r("<small>Niveau ${lv}${P.hid?'':`, ${EL()} Elo`}</small>","<small>Niveau ${lv}</small>")
+r('</span></span></button><div class="dmt">','</span></span></button><button class="dwx" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dmt">')
+r("${rel('aR')}${rel('aN')}${rel('aQ')}</div>`;D.hidden=false}","${['R','N','Q'].map(k=>pcTop(k).replace('art pct','dwp')).join('')}</div>`;D.hidden=false;D.scrollTop=0;D.querySelector('.dwx').onclick=()=>drawer(0)}")
 # coins en squircle : la courbe native la ou elle existe, l'arrondi d'avant ailleurs. A rayon egal un squircle parait plus carre, d'ou --sq
 j=h.rindex('</style>\n<svg width');css=h[:j]
 def ray(m):
