@@ -1,0 +1,4 @@
+/* node outils/relire.js */
+const fs=require('fs'),R=eval('(()=>{'+fs.readFileSync('studio/relire-regles.js','utf8')+';return{rlPerte,rlSorte,rlNote}})()');let ko=0;const ok=(n,c,x='')=>{if(!c)ko++;console.log(c?'OK  ':'RATE',n,x)};
+const E=(c,s,s2,m='a',b='b')=>[{c,s,m,b},{c:c=='w'?'b':'w',s:s2}];
+ok('gaffe des blancs',R.rlSorte(E('w',50,-400),0,{})=='ga');ok('gaffe des noirs',R.rlSorte(E('b',-50,400),0,{})=='ga');ok('meilleur coup, même si la note bouge',R.rlSorte(E('w',50,-400,'a','a'),0,{})=='me');ok('déjà gagné, reste gagné',R.rlPerte(E('w',29990,1500),0)==0);ok('mat raté vers égalité',R.rlSorte(E('w',29990,0),0,{})=='ga');ok('théorie sauf si mauvaise',R.rlSorte(E('w',30,0),0,{th:1})=='th'&&R.rlSorte(E('w',30,-250),0,{th:1})=='er');ok('note vue des noirs',R.rlNote(-150,'b')=='+1,5'&&R.rlNote(29990,'b')=="mat pour l'autre");process.exit(ko?1:0);

@@ -37,6 +37,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Ma séance** : chaque jour, quelques révisions, trois problèmes et une ouverture, avec une vraie fin
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
 - **Problèmes** : 2 067 positions, choisies selon ton niveau
+- **Bilan de tes vraies parties** : chaque coup noté et expliqué sur l'appareil, et tes erreurs gardées en problèmes
 - **Non-stop** : les problèmes s'enchaînent au doigt. La difficulté monte et descend avec toi, et on y croise tes ouvertures, des pièges, des révisions et des types rares
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, et un coach qui explique les coups
