@@ -22,6 +22,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Tes vraies parties** : relie ton compte Chess.com ou Lichess, et l'appli lit tes nouvelles parties seulement quand tu appuies. `node sources/outils/importe.js` teste les règles
 - **La course aux problèmes** : trois minutes ou sans chrono, de plus en plus dur, trois erreurs au plus, puis on revoit ses erreurs. Le niveau ne bouge pas
 - **Ta première partie** : Pépin te laisse une tour et un fou, avec trois aides qu'on enlève une par une. `node sources/outils/premiere.js` mesure les chances de gagner
+- **Mamie Odette** : une gentille mamie qui joue terriblement bien. Le but est de tenir, et un lien (`#odette`) ouvre directement une partie contre elle
 - **Succès** : 49 logos dessinés, du plus facile au plus dur : chaque ouverture jouée et contrée, dix-sept mats, le coup brillant, la prise en passant, 10, 20 et 30 jours de suite, les problèmes, les bots et le dernier niveau. Les neuf plus durs sont dorés. `node sources/outils/succes.js` contrôle les motifs de mat
 - **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
 - **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en sautant sur un pion
