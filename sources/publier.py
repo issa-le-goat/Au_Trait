@@ -67,7 +67,7 @@ json.dump({
         {'src': 'logo/ecran-1.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': "L'accueil"},
         {'src': 'logo/ecran-2.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': 'Une leçon'}],
 }, open(R + 'manifest.webmanifest', 'w'), ensure_ascii=False, indent=2)
-base = ['./', 'installer.js', 'manifest.webmanifest', 'problemes.json', 'sons.json', 'logo/icone.svg', 'logo/icone-180.png', 'logo/icone-192.png', 'logo/icone-512.png'] + ['polices/' + f for f in sorted(os.listdir(R + 'polices'))]
+base = ['./', 'installer.js', 'manifest.webmanifest', 'problemes.json', 'problemes-2.json', 'sons.json', 'logo/icone.svg', 'logo/icone-180.png', 'logo/icone-192.png', 'logo/icone-512.png'] + ['polices/' + f for f in sorted(os.listdir(R + 'polices'))]
 lourd = sorted(f for f in os.listdir(R) if f.startswith('tb-')) + ['stockfish.asm.js', 'stockfish-licence.txt'] + sorted('soleil/' + f for f in os.listdir(os.path.join(R, 'soleil')))
 e = hashlib.sha256()
 for f in ['index.html'] + base[1:] + lourd: e.update(open(R + f, 'rb').read())

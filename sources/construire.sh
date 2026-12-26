@@ -51,6 +51,7 @@ python3 studio/premiere.py
 python3 studio/odette.py
 python3 studio/rang.py
 python3 studio/soleil.py
+python3 studio/nonstop.py
 python3 studio/large.py
 python3 studio/build.py
 echo ok
