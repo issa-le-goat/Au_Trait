@@ -100,7 +100,7 @@ Nc6 Tu attaques d4 tout de suite.
 Be3 Défend d4.
 e5 Tu obliges les blancs à décider.
 d5 Ils ferment.
-Nd4 Ton cavalier s'installe au cœur de leur position.
+Nd4 Ton cavalier s'installe au milieu de leur position.
 Nge2 Ils veulent l'échanger.
 Nxe2 Tu échanges avant de perdre un pion.
 Bxe2 Ils reprennent.

@@ -315,7 +315,7 @@ Bd6 Vise h2.
 O-O Roque.
 O-O Roque. La colonne e est la seule ouverte.
 Bg5 Cloue ton cavalier.
-Bg4 Tu cloues le leur : symétrie parfaite.`}]},
+Bg4 Tu cloues le leur : tout est symétrique.`}]},
 {id:'caro-kann',name:'Défense Caro-Kann',side:'b',level:'Débutant',idea:"Comme la française, mais avec c6 : ton fou c8 peut sortir. Une structure très solide.",
 trunk:`e4 Les blancs prennent le centre.
 c6 Prépare ...d5 sans enfermer le fou c8.
