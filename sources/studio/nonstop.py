@@ -42,6 +42,12 @@ r("""${CATS.map(([c,n],j)=>{const l=inC(c);if(!l.length)return'';const o=l.filte
 r("function pageP(){","const NSA=['schemas','brillants','zugzwang','sousprom','marathon','pat'];\nfunction pageP(){")
 r("La plupart des problèmes viennent","Les problèmes viennent presque tous")
 r("de vraies parties jouées sur Lichess (base ouverte, licence CC0).</p>`)","de vraies parties jouées sur Lichess (base ouverte, licence CC0). Les nouveaux ont été contrôlés coup par coup par Stockfish.</p>`)")
+# les vraies parties : visibles tout de suite, sur l'accueil, dans Jouer et dans Profil
+r('<i aria-hidden="true"></i></button>`}${neuf()&&!J?','<i aria-hidden="true"></i></button>`}${P.lvl===0&&neuf()?"":cxCarte()}${neuf()&&!J?')
+r("${f?'':jeuCarte()}","${f?'':jeuCarte()}${f?'':cxCarte()}")
+r("jeuBind();odBind();","jeuBind();odBind();cxBind();")
+q="['importer','Mes vraies parties',P.imp?`${P.imp.g.length} parties analysées`:'Chess.com ou Lichess'],"
+r(q,"");r("<div class=\"mn\">${[['progres',","<div class=\"mn\">${["+q+"['progres',")
 # le coffre attend la fin du probleme en cours
 r("function att(){if($('#cqs')||","function att(){if($('#cqs')||A.nsj&&location.hash=='#nonstop'||")
 # ---- les pages et la sauvegarde ----

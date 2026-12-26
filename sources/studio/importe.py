@@ -7,7 +7,6 @@ i=h.index('async function getCC(u)');j=h.index('/* ou la partie quitte les ligne
 i=h.index('function pageI(){');j=h.index('const B={flip:false',i);h=h[:i]+open('studio/importe-regles.js').read()+open('studio/importe.js').read()+'\n'+h[j:]
 r("...(G==DEMO?{dm:1}:{})","...(G==DEMO?{dm:1}:{im:1})")
 # accueil
-r("${veCarte()}`}${rapCarte()}","${veCarte()}`}${cxCarte()}${rapCarte()}")
 r("bkCBind();jbBind();","bkCBind();cxBind();jbBind();")
 # presentation : une question, une seule fois
 r('<span aria-hidden="true"><i></i><i></i><i></i></span><button class="obs">','<span aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="obs">')
@@ -26,7 +25,7 @@ r("const{imp,em,ps:_p,...Q}=P;","const{imp,em,cx,ps:_p,...Q}=P;")
 r("Quand tu le demandes, l\\'appli contacte Chess.com ou Lichess avec le pseudo que tu tapes.","Seulement quand tu appuies sur « Analyser », l\\'appli demande tes parties publiques à Chess.com ou à Lichess, avec ton pseudo. Jamais de mot de passe. Ton pseudo, le site et la liste des parties déjà lues restent sur cet appareil. « Oublier ce compte » efface le pseudo. Au trait n\\'est lié à aucun de ces deux sites.")
 i=h.rindex('</style>\n<svg width')
 h=h[:i]+""".obf{display:grid;gap:8px;margin-top:18px}.obf label{font-weight:600}.obf input{min-height:52px;font:inherit;font-size:18px;padding:0 16px;border-radius:14px;border:0;background:var(--zk);color:var(--zg)}#ob .obf p{margin:0;font-size:15px}#ob .obf .act{margin-top:8px}
-#cxc{margin-top:14px}#cxc .act{margin:0;width:100%}#cxc small{display:block;margin-top:6px;font-size:14px;opacity:.85}
+.cxv{margin-top:14px}.cxv small{overflow-wrap:anywhere}.cxw{margin:10px 0 0}
 .cxl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;font-size:17px;line-height:1.4}.cxl b{display:block;font-size:14px;opacity:.8;font-weight:600}.cxo>div{grid-template-columns:minmax(0,1fr) auto}.cxn{margin:0;font-size:20px;font-weight:700}#ip{display:grid;gap:10px}#ip:not(:empty){margin-top:20px}.cxi{margin:0;font-size:17px}#ip .act{margin:0;justify-self:start}
 """+h[i:]
 open('studio/app.html','w').write(h)
