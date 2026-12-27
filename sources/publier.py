@@ -106,4 +106,9 @@ sw = open('site/sw.js').read()
 for x, y in (('@@BASE@@', json.dumps({'./': emp(open(R + 'index.html', 'rb').read()), **h(base)})), ('@@LOURD@@', json.dumps(h(lourd)))): sw = sw.replace(x, y)
 open(R + 'sw.js', 'w').write(sw)
 z = lambda f: len(gzip.compress(open(R + f, 'rb').read(), 9)) // 1024
+# le LISEZ-MOI reprend les vrais nombres
+N = json.load(open('studio/nombres.json')); L = open(R + 'README.md').read()
+for a, k in ((r'(?<=\*\*Problèmes\*\* : )[\d ]+(?= positions)', 'problemes'), (r'(?<=\*\*Ouvertures\*\* : )\d+(?= variantes)', 'variantes'), (r'(?<=\*\*Jouer\*\* : )\d+(?= adversaires)', 'adversaires')):
+    L, n = re.subn(a, f'{N[k]:,}'.replace(',', ' '), L); assert n == 1, k
+open(R + 'README.md', 'w').write(L)
 print('site pret : page', z('index.html'), 'Ko, code', z('app.js'), 'Ko')

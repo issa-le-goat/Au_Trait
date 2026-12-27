@@ -64,6 +64,7 @@ python3 studio/parametres.py
 python3 studio/bugs.py
 python3 studio/visite.py
 python3 studio/ergo.py
+python3 studio/fini.py
 python3 studio/vite.py
 python3 studio/large.py
 python3 studio/ronds.py

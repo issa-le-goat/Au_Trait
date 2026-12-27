@@ -5,3 +5,4 @@ sources/studio/tmp/
 sources/package-lock.json
 __pycache__/
 .DS_Store
+sources/studio/nombres.json

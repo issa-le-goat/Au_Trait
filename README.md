@@ -11,9 +11,10 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Une position à jouer sur l'accueil**, à ton niveau, et la grande carte pour reprendre ce qui est en cours
 - **Série de 10** : dix problèmes au doigt, dont une pépite, avec une vraie fin
 - **Un choix qui s'adapte** : la moitié pour renforcer, un tiers d'idées aimées, le reste pour découvrir, avec la raison sous chaque problème
+- **Garder ta progression** : un fichier, un lien ou un code, dans **Profil → Paramètres → Garder ma progression**
 - **Mes positions** : garder, ranger et rejouer jusqu'à 300 positions
 - **Créer un défi** : une position de ta partie, vérifiée par le moteur, qu'un ami joue sans compte
-- **La position du vendredi** : une vraie partie par semaine, la même pour tout le monde, toujours jouable ensuite
+- **La position du vendredi** : une vraie partie par semaine, la même pour tout le monde, toujours jouable ensuite. 15 parties, chacune avec sa source
 - **Ton mois en images** : jusqu'à cinq cartes tirées de tes données
 - **Duel express** : trois minutes au plus contre un bot, à partir de 60 positions équilibrées, avec ou sans pendule
 - **Un adversaire à ta taille** : le bot le plus proche de ton niveau de jeu, et trois sorties claires après deux défaites
@@ -31,7 +32,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Trois couleurs suffisent** : `--c60` (fond), `--c30` (cartes), `--c10` (action) : chaque palette a sa version sombre et sa version claire, dans `sources/couleurs.css`. Tout le reste en est un mélange
 - **Des couleurs qui ont un sens** : l'accent montre où appuyer, une autre couleur est réservée aux réussites
 - **Ma série** : une tour qui monte d'un étage par jour joué, avec des jours de repos qui ne cassent rien
-- **Moins de texte** : une phrase, et le reste derrière « Pourquoi ? » ; réglage « Explications » dans le profil
+- **Moins de texte** : une phrase, et le reste derrière « Pourquoi ? » ; réglage « Explications » dans les paramètres
 - **Mes rappels** : deux semaines de rendez-vous dans l'agenda du joueur, un message différent à chaque fois ; rien n'est envoyé
 - **Le déclic** : une position, l'idée, une autre position. En trois minutes, on voit ce qu'on vient d'apprendre
 - **Ma séance** : chaque jour, quelques révisions, trois problèmes et une ouverture, avec une vraie fin
@@ -80,7 +81,7 @@ La progression est gardée sur l'appareil. La sauvegarde en ligne et le classeme
 
 ## Ce que l'appli garde
 
-Tout reste dans le navigateur : la progression, les réglages, et un petit journal (500 lignes, 90 jours) qui note quand une leçon, un problème, une partie ou une révision est finie. Il ne contient ni pseudo ni texte saisi, et il s'efface depuis **Profil → Confidentialité**.
+Tout reste dans le navigateur : la progression, les réglages, et un petit journal (500 lignes, 90 jours) qui note quand une leçon, un problème, une partie ou une révision est finie. Il ne contient ni pseudo ni texte saisi, et il s'efface depuis **Profil → Paramètres → Confidentialité**.
 
 Rien n'est envoyé. Un envoi est prévu dans `sources/studio/journal.js`, mais il ne fait rien tant que `MESURE_URL` est vide, et il demanderait d'abord l'accord du joueur.
 
