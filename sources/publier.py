@@ -76,7 +76,7 @@ page = page.replace('<script src="installer.js"></script>\n', '')
 page = re.sub(r'\n\s*\n+', '\n', page)
 assert page.count('<script') == 3 and page.count('<style') == 1
 open(R + 'index.html', 'w').write(page)
-json.dump({
+manifeste = {
     'id': './', 'name': 'Au trait', 'short_name': 'Au trait', 'lang': 'fr', 'dir': 'ltr',
     'description': 'Apprends les échecs coup par coup.',
     'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'any',
@@ -91,7 +91,14 @@ json.dump({
     'screenshots': [
         {'src': 'logo/ecran-1.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': "L'accueil"},
         {'src': 'logo/ecran-2.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': 'Une leçon'}],
-}, open(R + 'manifest.webmanifest', 'w'), ensure_ascii=False, indent=2)
+}
+ecrire = lambda f, m: json.dump(m, open(R + f, 'w'), ensure_ascii=False, indent=2)
+ecrire('manifest.webmanifest', manifeste)
+# une fiche d'installation par icone choisie dans l'appli, sinon identique
+for n in ('pion', 'fou', 'cavalier', 'tour', 'dame', 'roi'):
+    I = [{**x, 'src': f'logo/icones/{n}-{s}.png'} for x, s in zip(manifeste['icons'], ('192', '512', 'android'))]
+    assert all(os.path.exists(R + x['src']) for x in I), 'lancer python3 outils/icones.py'
+    ecrire(f'manifest-{n}.webmanifest', {**manifeste, 'icons': I})
 base = ['app.js', 'installer.js', 'manifest.webmanifest', 'problemes.json', 'problemes-2.json', 'sons.json', 'logo/icone.svg', 'logo/icone-180.png', 'logo/icone-192.png', 'logo/icone-512.png'] + ['polices/' + f for f in sorted(os.listdir(R + 'polices'))]
 lourd = sorted(f for f in os.listdir(R) if f.startswith('tb-')) + ['stockfish.asm.js', 'stockfish-licence.txt'] + sorted('soleil/' + f for f in os.listdir(os.path.join(R, 'soleil')))
 h = lambda L: {f: emp(open(R + f, 'rb').read()) for f in L}

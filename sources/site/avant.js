@@ -7,6 +7,11 @@
     if (/^#[0-9a-f]{6}$/i.test(f || '')) c = f;
   } catch (e) {}
   r.style.setProperty('--fond', c);
+  /* l'icone choisie dans Profil, avant que le navigateur lise la fiche d'installation */
+  try {
+    const n = localStorage.getItem('icone'), m = (s, h) => document.querySelector('link[rel="' + s + '"]').setAttribute('href', h);
+    if (/^(pion|fou|cavalier|tour|dame|roi)$/.test(n || '')) { m('manifest', 'manifest-' + n + '.webmanifest'); m('icon', 'logo/icones/' + n + '.svg'); m('apple-touch-icon', 'logo/icones/' + n + '-180.png') }
+  } catch (e) {}
   /* l'appli est deja sur le telephone */
   if (navigator.serviceWorker && navigator.serviceWorker.controller) r.classList.add('vif');
 })();
