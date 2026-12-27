@@ -6,7 +6,7 @@ def r(a,b,n=1):
 # le niveau : une ligne sous le bouton, qui s'ouvre au doigt. La grande question reste dans la presentation et dans Ma journee
 r("${P.lvl==null?`<div id=\"kc\">${coachCard()}</div>`:nv?","${P.lvl==null?`<div id=\"kc\" class=\"nvr\"><button id=\"nvq\" aria-expanded=\"false\" aria-controls=\"nvl\">Tu sais déjà jouer ? <u>Choisir mon niveau</u></button><div class=\"chips\" id=\"nvl\" hidden>${['Je débute','Je joue souvent','Je joue en club'].map((t,i)=>`<button data-lvl=\"${i}\">${t}</button>`).join('')}</div></div>`:nv?")
 r("else if(e.target.id=='chg')P.lvl=null;","else if(e.target.closest('#nvq')){const o=$('#nvl').hidden;$('#nvl').hidden=!o;$('#nvq').setAttribute('aria-expanded',o);return}else if(e.target.id=='chg')P.lvl=null;")
-r("if(b){P.lvl=+b.dataset.lvl;save()}else if(e.target.closest","if(b){P.lvl=+b.dataset.lvl;if(P.lvl&&P.last&&P.last.h=='pas'&&!Object.keys(P.pp||{}).length)delete P.last;save()}else if(e.target.closest")
+r("if(b){P.lvl=+b.dataset.lvl;save()}else if(e.target.closest","if(b){P.lvl=+b.dataset.lvl;if(P.lvl&&P.last&&P.last.h=='pas'&&!PAS.some(p=>ppF(p.k)))delete P.last;save()}else if(e.target.closest")
 # sans niveau choisi et sans rien de commence, on part des pieces
 r("||!L&&P.lvl===0&&!ppFini()&&!Object.keys(P.o||{}).length)return ppCarte();","||!L&&(P.lvl===0||P.lvl==null&&neuf())&&!ppFini()&&!Object.keys(P.o||{}).length)return ppCarte();")
 r("return{go:'pas-'+k,t:p.N,s:n?","return{go:'pas-'+k,t:n?p.N:'Premiers pas',s:n?")
