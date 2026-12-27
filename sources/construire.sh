@@ -59,6 +59,7 @@ python3 studio/derniere.py
 python3 studio/accueillir.py
 python3 studio/pourquoi.py
 python3 studio/teinte.py
+python3 studio/vite.py
 python3 studio/large.py
 python3 studio/build.py
 echo ok

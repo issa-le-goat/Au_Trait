@@ -1,6 +1,8 @@
 """Transforme la page construite en site installable, a la racine du depot."""
-import hashlib, json, os, re, shutil
+import gzip, hashlib, json, os, re, shutil, subprocess
 R = '../'
+emp = lambda b: hashlib.sha256(b).hexdigest()[:10]
+v = lambda f: f + '?v=' + emp(open(R + f, 'rb').read())
 shutil.copy('studio/sons.json', R + 'sons.json')
 h = open('studio/maquette/index.html').read()
 i = h.index('</style>\n<svg width') + len('</style>')
@@ -21,6 +23,7 @@ tete = '''<!doctype html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un cavalier d'échecs blanc à côté du nom Au trait">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://issa-le-goat.github.io/Au_Trait/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/icone-180.png">
@@ -49,8 +52,30 @@ for cote, nom in (('top', '--sat'), ('bottom', '--sab')):
     page = page.replace(f'env(safe-area-inset-{cote},0px)', f'var({nom},env(safe-area-inset-{cote},0px))')
 assert page.count('var(--sat,') > 5 and page.count('var(--sab,') > 5
 page = page.replace('</style>\n', '</style>\n<script>' + open('site/bords.js').read() + '</script>\n', 1)
-open(R + 'index.html', 'w').write(page)
+# version lisible, pour les essais
+open('studio/maquette/page.html', 'w').write(page)
+# version publiee : une petite page qui s'affiche tout de suite, et le code a part, garde et prepare une fois pour toutes par le navigateur
+S = list(re.finditer(r'<script>(.*?)</script>\n?', page, re.S)); assert len(S) == 4
+licence = re.match(r'\s*/\*.*?\*/', S[1][1], re.S)[0].strip(); assert 'Jeff Hlywa' in licence
+code = '\n;\n'.join(m[1] for m in S[1:]) + "\n;{const a=document.getElementById('amorce');a&&a.remove();document.documentElement.style.removeProperty('--fond')}"
+for f in ('problemes.json', 'problemes-2.json', 'sons.json'):
+    assert code.count(f"fetch('{f}')") == 1, f; code = code.replace(f"fetch('{f}')", f"fetch('{v(f)}')")
+for m in reversed(S[1:]): page = page[:m.start()] + page[m.end():]
+page = page.replace(S[0][0], '<script>' + open('site/avant.js').read().strip() + S[0][1] + '</script>\n', 1)
+CS = re.compile(r'<style>(.*?)</style>\n?', re.S); feuilles = [m[1] for m in CS.finditer(page)] + [open('site/amorce.css').read()]
+o = json.loads(subprocess.run(['node', 'site/minifier.js'], input=json.dumps({'js': code, 'css': feuilles}), capture_output=True, text=True, check=True).stdout)
+open(R + 'app.js', 'w').write(licence + '\n' + o['js'])
 open(R + 'installer.js', 'w').write(open('site/installer.js').read())
+css = re.sub(r'url\((polices/[^)]+)\)', lambda m: f'url({v(m[1])})', '\n'.join(o['css']))
+page = CS.sub('', page)
+avance = ''.join(f'<link rel="preload" href="{v("polices/" + p)}" as="font" type="font/woff2" crossorigin>\n' for p in ('gabarito-800.woff2', 'figtree-400.woff2'))
+page = page.replace('<link rel="canonical"', avance + '<link rel="canonical"', 1)
+page = page.replace('</head>', '<style>' + css + '</style>\n' + f'<script src="{v("app.js")}" defer fetchpriority="high" onerror="amoRate()"></script>\n<script src="{v("installer.js")}" defer></script>\n</head>', 1)
+page = page.replace('<body>', '<body><div id="amorce" role="status"><b>Au trait</b><i></i><p><noscript>Au trait a besoin de JavaScript pour marcher.</noscript></p></div>', 1)
+page = page.replace('<script src="installer.js"></script>\n', '')
+page = re.sub(r'\n\s*\n+', '\n', page)
+assert page.count('<script') == 3 and page.count('<style') == 1
+open(R + 'index.html', 'w').write(page)
 json.dump({
     'id': './', 'name': 'Au trait', 'short_name': 'Au trait', 'lang': 'fr', 'dir': 'ltr',
     'description': 'Apprends les échecs coup par coup.',
@@ -67,11 +92,11 @@ json.dump({
         {'src': 'logo/ecran-1.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': "L'accueil"},
         {'src': 'logo/ecran-2.png', 'sizes': '780x1560', 'type': 'image/png', 'form_factor': 'narrow', 'label': 'Une leçon'}],
 }, open(R + 'manifest.webmanifest', 'w'), ensure_ascii=False, indent=2)
-base = ['./', 'installer.js', 'manifest.webmanifest', 'problemes.json', 'problemes-2.json', 'sons.json', 'logo/icone.svg', 'logo/icone-180.png', 'logo/icone-192.png', 'logo/icone-512.png'] + ['polices/' + f for f in sorted(os.listdir(R + 'polices'))]
+base = ['app.js', 'installer.js', 'manifest.webmanifest', 'problemes.json', 'problemes-2.json', 'sons.json', 'logo/icone.svg', 'logo/icone-180.png', 'logo/icone-192.png', 'logo/icone-512.png'] + ['polices/' + f for f in sorted(os.listdir(R + 'polices'))]
 lourd = sorted(f for f in os.listdir(R) if f.startswith('tb-')) + ['stockfish.asm.js', 'stockfish-licence.txt'] + sorted('soleil/' + f for f in os.listdir(os.path.join(R, 'soleil')))
-e = hashlib.sha256()
-for f in ['index.html'] + base[1:] + lourd: e.update(open(R + f, 'rb').read())
+h = lambda L: {f: emp(open(R + f, 'rb').read()) for f in L}
 sw = open('site/sw.js').read()
-for x, y in (('@@V@@', 'au-trait-' + e.hexdigest()[:10]), ('@@BASE@@', json.dumps(base)), ('@@LOURD@@', json.dumps(lourd))): sw = sw.replace(x, y)
+for x, y in (('@@BASE@@', json.dumps({'./': emp(open(R + 'index.html', 'rb').read()), **h(base)})), ('@@LOURD@@', json.dumps(h(lourd)))): sw = sw.replace(x, y)
 open(R + 'sw.js', 'w').write(sw)
-print('site pret')
+z = lambda f: len(gzip.compress(open(R + f, 'rb').read(), 9)) // 1024
+print('site pret : page', z('index.html'), 'Ko, code', z('app.js'), 'Ko')

@@ -1,0 +1,12 @@
+#amorce{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--fond,#111217);color:#fff;text-align:center;padding:24px}
+.cl #amorce{color:#111217}
+#amorce b{font:800 44px/1 Gabarito,Figtree,sans-serif;letter-spacing:-.02em}
+#amorce i{display:block;width:150px;height:8px;border-radius:4px;background:rgb(128 134 150/.3);overflow:hidden}
+#amorce i::before{content:"";display:block;width:45%;height:100%;border-radius:4px;background:#1f6bff;animation:amo 1.1s ease-in-out infinite alternate}
+#amorce p{margin:0;font:16px/1.5 Figtree,system-ui,sans-serif;max-width:32ch}
+#amorce button{min-height:48px;padding:0 22px;border:0;border-radius:16px;background:#1f6bff;color:#fff;font:700 17px Figtree,system-ui,sans-serif}
+@keyframes amo{from{transform:translateX(-20%)}to{transform:translateX(145%)}}
+@media(prefers-reduced-motion:reduce){#amorce i::before{animation:none}}
+/* ouverture deja en memoire : l'appli arrive avant que ce texte ait le temps de clignoter */
+.vif #amorce>*{animation:amv .15s .18s both}
+@keyframes amv{from{opacity:0}}

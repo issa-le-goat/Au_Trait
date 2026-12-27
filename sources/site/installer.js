@@ -1,6 +1,19 @@
 /* Proposer d'installer l'appli sur l'ecran d'accueil. Sert seulement sur le site, pas dans la maquette. */
 (() => {
-  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Mode hors ligne indisponible :', e)));
+  if ('serviceWorker' in navigator) {
+    const sw = navigator.serviceWorker, deja = !!sw.controller;
+    /* on garde l'appli pour le hors ligne une fois l'accueil affiche et la page calme */
+    const garder = () => sw.register('sw.js').then(r => {
+      /* une appli installee reste ouverte des jours : on regarde s'il y a une nouvelle version quand on y revient */
+      let vu = Date.now();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - vu > 36e5) { vu = Date.now(); r.update().catch(() => {}) } });
+    }).catch(e => console.warn('Mode hors ligne indisponible :', e));
+    addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(garder, { timeout: 4000 }), 1500));
+    /* nouvelle version prete : elle se met en place pendant que l'appli est cachee, et seulement depuis un onglet du bas */
+    let neuve = false;
+    if (deja) sw.addEventListener('controllerchange', () => { neuve = true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && neuve && /^#?(ouvertures|problemes|jouer|mats|profil)?$/.test(location.hash) && !document.querySelector('#ob,#sheet,.unl')) location.reload() });
+  }
   const posee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if (posee) return;

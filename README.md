@@ -86,7 +86,9 @@ Rien n'est envoyé. Un envoi est prévu dans `sources/studio/journal.js`, mais i
 
 ## Modifier l'appli
 
-Ne modifie pas `index.html` à la main, il est fabriqué à partir de `sources/`.
+Ne modifie pas `index.html` ni `app.js` à la main, ils sont fabriqués et allégés à partir de `sources/`. La version lisible, pour chercher un problème, est `sources/studio/maquette/page.html` après une construction.
+
+`sw.js` donne une empreinte à chaque fichier : à une mise à jour, le téléphone ne télécharge que ce qui a changé. `python3 site/ecrans.py` refait les images montrées à l'installation.
 
 ```bash
 cd sources
