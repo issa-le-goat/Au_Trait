@@ -37,7 +37,7 @@ h=h[:i]+"""/* accueil : un damier a plat, la piece posee dessus */
 .dmt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px 4px 12px;font-weight:700;color:var(--zx)}
 @media(min-width:700px){.rct{grid-template-columns:repeat(3,minmax(0,1fr))}.top.home .in{min-height:300px}#list .cvb{height:320px;right:3%}}@media(max-width:359px){#list .cvb{height:250px}}
 /* barre du bas : la pastille flottante, seule. Le bouton + est retire partout, la recherche est la loupe en haut */
-body #tabs>#plus{display:none}body #tabs{justify-content:center}body #tabs>.pil{width:100%}body #tabs.sm>.pil{width:124px}body #tabs>.pil,body #tabs .pil button,body #tabs .nth{border-radius:99px;corner-shape:round}body #tabs .nth{background:#1f6bff}body #tabs .pil :is([aria-current],[data-on]){color:#fff!important}body #tabs .pil:has([data-on]) [aria-current]:not([data-on]){color:var(--zx)!important}#sheet>.sh{left:0;right:0;margin:auto;transform-origin:50% calc(100% + 34px)}#list{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+body #tabs>#plus{display:none}body #tabs{justify-content:center}body #tabs>.pil{width:100%}body #tabs.sm>.pil{width:124px}body #tabs>.pil,body #tabs .pil button,body #tabs .nth{border-radius:99px;corner-shape:round}body #tabs .nth{background:var(--za)}body #tabs .pil :is([aria-current],[data-on]){color:var(--zi)!important}body #tabs .pil:has([data-on]) [aria-current]:not([data-on]){color:var(--zx)!important}#sheet>.sh{left:0;right:0;margin:auto;transform-origin:50% calc(100% + 34px)}#list{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media(min-width:1000px){.in.hq{max-width:1200px}#list{padding-bottom:120px}}
 """+h[i:]
 open('studio/app.html','w').write(h)

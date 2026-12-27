@@ -557,7 +557,7 @@ body #tabs .nth{background:var(--zk)}body .pil :is([aria-current],[data-on]){col
 .dmt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px 4px 12px;font-weight:700;color:var(--zx)}
 @media(min-width:700px){.rct{grid-template-columns:repeat(3,minmax(0,1fr))}.top.home .in{min-height:300px}#list .cvb{height:320px;right:3%}}@media(max-width:359px){#list .cvb{height:250px}}
 /* barre du bas : la pastille flottante, seule. Le bouton + est retire partout, la recherche est la loupe en haut */
-body #tabs>#plus{display:none}body #tabs{justify-content:center}body #tabs>.pil{width:100%}body #tabs.sm>.pil{width:124px}body #tabs>.pil,body #tabs .pil button,body #tabs .nth{border-radius:calc(99px*var(--sq,1));corner-shape:round}body #tabs .nth{background:#1f6bff}body #tabs .pil :is([aria-current],[data-on]){color:#fff!important}body #tabs .pil:has([data-on]) [aria-current]:not([data-on]){color:var(--zx)!important}#sheet>.sh{left:0;right:0;margin:auto;transform-origin:50% calc(100% + 34px)}#list{padding-bottom:calc(104px + var(--sab,env(safe-area-inset-bottom,0px)))}
+body #tabs>#plus{display:none}body #tabs{justify-content:center}body #tabs>.pil{width:100%}body #tabs.sm>.pil{width:124px}body #tabs>.pil,body #tabs .pil button,body #tabs .nth{border-radius:calc(99px*var(--sq,1));corner-shape:round}body #tabs .nth{background:var(--za)}body #tabs .pil :is([aria-current],[data-on]){color:var(--zi)!important}body #tabs .pil:has([data-on]) [aria-current]:not([data-on]){color:var(--zx)!important}#sheet>.sh{left:0;right:0;margin:auto;transform-origin:50% calc(100% + 34px)}#list{padding-bottom:calc(104px + var(--sab,env(safe-area-inset-bottom,0px)))}
 @media(min-width:1000px){.in.hq{max-width:1200px}#list{padding-bottom:120px}}
 /* la page garde sa hauteur pendant que la liste bouge (rebond, menu) : sinon le navigateur la fait remonter */
 body:has(>#list:not([hidden])){height:auto;min-height:100%}
@@ -593,6 +593,16 @@ body:is(.dw,.hz){background:var(--zg)!important}body:is(.dw,.hz)::before{backgro
 @media(max-height:739px){.oba button{min-height:62px;padding:8px 10px;gap:4px}.oba svg{width:20px;height:20px}.oba b{font-size:13px}#ob .obm{padding-top:10px}#ob .obm>#obq{margin-top:6px}#ob .act{margin-top:8px}}
 @media(min-width:760px){#ob .obm{margin-left:max(0px,(100vw - 1200px)/2)}.obk{right:4%}#ob #obh{max-width:60%}.obm{padding-top:22px!important}}
 .nsq{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;padding:0 18px;border-radius:calc(16px*var(--sq,1));background:var(--z1);color:var(--zx);font-size:17px;font-weight:700;transition:transform .15s var(--e),background-color .2s}.nsq svg{width:22px;height:22px;fill:var(--zl)}.nsq:active{transform:scale(.97)}@media(hover:hover){.nsq:hover{background:var(--z5)}}.cl .nsq{background:#eef2f8}.cl .nsq svg{fill:var(--za)}
+/* tout ce qui se touche prend une nuance du fond : plus claire en sombre, bleutee en clair. Le choix en cours est bleu */
+body{--sh:var(--z1);--sh2:var(--z5);--shx:var(--zx);--shs:var(--zs);--sha:color-mix(in srgb,var(--c10),#fff 45%);--shl:rgb(var(--zxr)/.16);--shb:var(--za);--shi:var(--zi)}
+.cl body{--sh:#eef2f8;--sh2:#dfe7f4;--shs:color-mix(in srgb,var(--zx),#fff 26%);--sha:color-mix(in srgb,var(--c10),#000 28%)}
+#list :is(.cont,.bul,.seg,.pl,.it,.bl button,.mn,.vd,.gm,.trap,.act.sec2,.th,.th:nth-child(n),.rpx),#play .act.sec2,#panel .bul,#panel .ask,#panel .ask.bul,.tcm label,.obl button,.unl>div,#hold>div,#list #bkc .go,#list #pose .go,#list #cuc .go,#list:has(#st) #nw{color-scheme:inherit;--zk:var(--sh);--zk2:var(--shl);--zk3:var(--sh2);--zk4:rgb(var(--zxr)/.26);--zq:var(--shx);--zt:var(--shs);--zd:var(--sha);--ink:var(--shx);--soft:var(--shs);--line:var(--shl);--acc:var(--sha);--ok:var(--sha);--card:var(--sh2);--btn:var(--shb);--bti:var(--shi);--bg:var(--sh);--pip:rgb(var(--zxr)/.26);background:var(--sh);color:var(--shx)}
+#list :is(.cont,.pl,.it,.mn,.vd,.gm,.rapc,.bul,#une) :is(.act.sec2,.go),#list .bul .say b,#panel .bul .say b:not([class^=id]),#panel .bul .say b:is(.idQ,.idD),.unl .two button:not(.pri){background:var(--sh2);color:var(--shx)}
+#list :is(.th,.obl button,.it):hover,.tcm label:hover{background-color:var(--sh2)}
+.chips [aria-pressed=true],.chips [aria-pressed=true]:hover,#list .chips [aria-pressed=true]{background:var(--shb);color:var(--shi)}
+.seg [aria-pressed=true],#list .seg [aria-pressed=true]{color:var(--shi)}
+#list .it.tm .st{color:var(--shs)}
+.ovh .sec{margin:34px 0 0;padding:0}.ovh .seg{margin-top:14px}
 </style>
 <style>
 #pose{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin-top:14px;padding:14px 16px 8px;border-radius:20px;background:var(--z1);color:#fff}
@@ -5760,19 +5770,23 @@ function homeO(){const c=last(),J=jbOk(),R=J&&jbRep(),l=lvOf(P.xp),D=cvS(P.xp).D
  ${rcT(rcL(),'Mes raccourcis')}
  <button class="chg" data-go="raccourcis">Choisir mes raccourcis</button>
  ${nv||P.lvl==null?'':`<div id="une">${rcCarte()}</div>`}
- <div class="mn">${dp||R?`<button data-go="${R?R.go:c.go}"${R?' data-rep="1"':''}><span><b>${R?'Reprendre':'Continuer'}</b><small>${R?R.t:c.t}</small></span><i aria-hidden="true">›</i></button>`:''}${rcL().includes('repertoire')?'':`<button data-go="repertoire"><span><b>Toutes les ouvertures</b><small>${rcSu()} variante${rcSu()>1?'s':''} par cœur, sur ${rcTo}</small></span><i aria-hidden="true">›</i></button>`}<button data-go="jour"><span><b>Ma journée</b><small>La position du jour, ta séance et tes chiffres</small></span><i aria-hidden="true">›</i></button></div></div></div></div>`);
- dpVeille();cqGuette();bkCBind();cuBind();rapBind();kcBind();A.th=(P.last||{}).c||null}
+ <div class="mn">${dp||R?`<button data-go="${R?R.go:c.go}"${R?' data-rep="1"':''}><span><b>${R?'Reprendre':'Continuer'}</b><small>${R?R.t:c.t}</small></span><i aria-hidden="true">›</i></button>`:''}<button data-go="jour"><span><b>Ma journée</b><small>La position du jour, ta séance et tes chiffres</small></span><i aria-hidden="true">›</i></button></div></div><section class="ovh" aria-label="Les ouvertures"><h2 class="sec g">Les ouvertures</h2>${ovBloc()}</section></div></div>`);
+ ovLie();dpVeille();cqGuette();bkCBind();cuBind();rapBind();kcBind();A.th=(P.last||{}).c||null}
 /* la journee : la position a jouer, la seance, le rythme, les chiffres */
 function pageJour(){const J=jbOk(),n=o=>Object.keys(o).length,s=x=>x>1?'s':'',a=rcSu(),b=n(P.p),m=n(P.m);
  list('ouvertures',top_('Ma journée','Une position et ta séance du jour.','<button class="back" data-go="ouvertures">‹ Accueil</button>','aQ')+`</div></header><div class="g"><div class="in h2c"><div class="hl">${J?jbHtml():''}<div id="kc">${coachCard()}</div>${smCarte()}<div class="nums"><div><b>${a}</b>variante${s(a)} par cœur, sur ${rcTo}</div><div><b>${b}</b>problème${s(b)} résolu${s(b)}</div><div><b>${m}</b>mat${s(m)} réussi${s(m)}, sur ${MATES.length}</div></div><div id="moz">${moisCarte()}</div>${veCarte(1)||veCarte()}</div></div></div>`);
  jbBind();smBind();kcBind()}
 /* le repertoire */
-function pageRep(){const all=OPENINGS.flatMap(o=>o.vars.map((v,i)=>o.id+'-'+i));P.seg=P.seg||'w';
+/* les ouvertures : le choix du camp, puis les cartes */
+const ovBloc=()=>`<div class="seg" role="group" aria-label="Choisir un camp">${SG.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}<span class="thumb" style="--n:3"></span></div><p class="foot" id="sgt"></p><div class="grid" id="og"></div>`;
+function ovLie(){P.seg=P.seg||'w';
  const sec=s=>OPENINGS.filter(o=>s=='x'?o.vs:!o.vs&&o.side==s).map(o=>{const st=o.vars.map((v,i)=>P.o[o.id+'-'+i]||0),d=st.filter(x=>x==2).length;return`<button class="it" data-go="o-${o.id}">${mini(fenOf(o.vars[0].mv,parse(o.trunk).length),o.side=='b')}<h3>${o.name}</h3><span class="pips" aria-hidden="true">${st.map(x=>`<i class="${['','v','s'][x]}"></i>`).join('')}</span><span class="st ${d==st.length?'done':''}">${d} sur ${st.length} par cœur</span></button>`}).join('');
- list('ouvertures',top_('Ouvertures',`${rcSu()} variante${rcSu()>1?'s':''} par cœur, sur ${rcTo}.`,'<button class="back" data-go="ouvertures">‹ Accueil</button>','aN')+`</div></header><div class="g"><div class="in"><div class="seg" role="group" aria-label="Choisir un camp">${SG.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}<span class="thumb" style="--n:3"></span></div><p class="foot" id="sgt"></p><div class="grid" id="og"></div>${neuf()?'':'<button class="act sec2" id="rnd">Réviser au hasard</button>'}</div></div>`);
  const sg=()=>{$('#og').innerHTML=sec(P.seg);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==P.seg));$('#sgt').textContent={w:'Tu joues les blancs.',b:'Tu joues les noirs.',x:"Ton adversaire joue une de ces ouvertures : voici quoi répondre."}[P.seg]};sg();
  const si=()=>SG.findIndex(s=>s[0]==P.seg),th=$('.seg .thumb');th.style.setProperty('--i',si());const sw=(b,p)=>{const a=p??si();P.seg=SG[b][0];save();sg();slide(th,a,b)};drag($('.seg'),th,3,si,sw);
- $('.seg').onclick=e=>{const b=e.target.closest('button');if(b&&!$('.seg').dataset.mv)sw(SG.findIndex(s=>s[0]==b.dataset.v))};
+ $('.seg').onclick=e=>{const b=e.target.closest('button');if(b&&!$('.seg').dataset.mv)sw(SG.findIndex(s=>s[0]==b.dataset.v))};}
+function pageRep(){const all=OPENINGS.flatMap(o=>o.vars.map((v,i)=>o.id+'-'+i));
+ list('ouvertures',top_('Ouvertures',`${rcSu()} variante${rcSu()>1?'s':''} par cœur, sur ${rcTo}.`,'<button class="back" data-go="ouvertures">‹ Accueil</button>','aN')+`</div></header><div class="g"><div class="in">${ovBloc()}${neuf()?'':'<button class="act sec2" id="rnd">Réviser au hasard</button>'}</div></div>`);
+ ovLie();
  if($('#rnd'))$('#rnd').onclick=()=>{const s=all.filter(x=>P.o[x]),q=s.length?s:all;A.next=s.length?'test':'learn';go('o-'+q[Math.random()*q.length|0])}}
 /* choisir ses raccourcis : on touche dans l'ordre voulu */
 function pageRac(){list('ouvertures',top_('Raccourcis','Touche ce que tu veux garder sur l\'accueil, dans l\'ordre que tu préfères. Six au plus.','<button class="back" data-go="ouvertures">‹ Accueil</button>','aR')+`</div></header><div class="g"><div class="in"><p id="rcs" role="status"></p><div class="rcc" id="rcc">${Object.keys(RAC).map(k=>`<button data-k="${k}">${rcI(k)}<b>${RAC[k][0]}</b><em aria-hidden="true"></em></button>`).join('')}</div><button class="act" data-go="ouvertures">C'est bon</button><button class="chg" id="rcr">Remettre ceux du début</button></div></div>`);
