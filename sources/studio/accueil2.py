@@ -15,6 +15,7 @@ r('<button class="dj" ','<div class="dmt"><span>Mode clair</span>${tour()}</div>
 r("""<div class="dl2">${[['reviser',""","""<div class="dl2">${[['repertoire','Ouvertures',rcSu()+'/'+rcTo,'Q'],['reviser',""")
 r("b.innerHTML='<button></button><b></b>'","b.innerHTML='<button></button><button id=\"chx\" aria-label=\"Rechercher\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.500\" cy=\"10.500\" r=\"6.500\"/><path d=\"M15.500 15.500 21 21\"/></svg></button><b></b>'")
 r("x.onclick=()=>p?go(p):drawer(1);","x.onclick=()=>p?go(p):drawer(1);$('#chx').hidden=!!p;$('#chx').onclick=()=>$('#sheet')?closeAll():openSheet();")
+r("if(matchMedia('(hover:hover)').matches)f.focus()}","if(matchMedia('(hover:hover)').matches)f.focus();else{c.tabIndex=-1;c.style.outline='none';c.focus({preventScroll:true})}}")
 r("if(e.key=='Escape'){closeAll();$('#plus').focus()}","if(e.key=='Escape'){closeAll();($('#plus').getClientRects().length?$('#plus'):$('#chx')).focus()}")
 r("[...TABS.map(t=>[t[0],t[1],'Onglet',t[2]]),","[...TABS.map(t=>[t[0],t[1],'Onglet',t[2]]),['repertoire','Toutes les ouvertures','Accueil','wN'],['jour','Ma journée, position du jour','Accueil','wQ'],['raccourcis','Choisir mes raccourcis','Accueil','wR'],")
 r("const b=$('.top>.tour');b.focus({preventScroll:true});setTimeout(()=>modeMet(b),calm()?0:450)","P.cl=1;save();setTh();journal('mode_clair',{clair:true})")
@@ -35,9 +36,8 @@ h=h[:i]+"""/* accueil : un damier a plat, la piece posee dessus */
 .rcc{display:grid;gap:8px;margin:10px 0 18px}.rcc button{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:14px;background:var(--z1);color:var(--zx);text-align:left}.rcc b{flex:1;font-size:17px}.rcc em{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:16px}.rcc [aria-pressed=true]{background:var(--za);color:var(--zi)}.rcc [aria-pressed=true] em{background:var(--zi);color:var(--zq);border-color:var(--zi)}.cl .rcc [aria-pressed=false]{background:#eef2f8}#rcs{margin:0;font-weight:700}
 .dmt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px 4px 12px;font-weight:700;color:var(--zx)}
 @media(min-width:700px){.rct{grid-template-columns:repeat(3,minmax(0,1fr))}.top.home .in{min-height:300px}#list .cvb{height:320px;right:3%}}@media(max-width:359px){#list .cvb{height:250px}}
-/* telephone : la barre du bas est posee au bord, elle ne cache plus le contenu. La recherche passe en haut */
-@media(max-width:999px){body #tabs,body.dw #tabs{left:0;right:0;bottom:0;width:100%;transform:none;display:block;pointer-events:auto;background:var(--zg);border-top:1px solid rgb(var(--zxr)/.14);padding:0 6px env(safe-area-inset-bottom,0px)}body.dw #tabs{transform:translateY(130px)}body #tabs>.pil{width:100%;max-width:560px;margin:auto;padding:4px 0;border-radius:0;background:none!important;box-shadow:none!important}body #tabs>#plus{display:none}body #tabs .nth{background:none}.pil button{border-radius:12px}body #tabs .pil button{min-height:58px;gap:2px;color:var(--zx)!important;opacity:.7}body #tabs .pil :is([aria-current],[data-on]){opacity:1;font-weight:700}#list{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-body #tabs.sm .pil{width:100%}body #tabs.sm .pil button:not([aria-current]){max-width:120px;padding:0 5px;opacity:.7;flex:1 1 auto}body #tabs.sm .pil [aria-current]{display:grid;gap:2px;width:auto;flex:1 1 auto}}
-@media(min-width:1000px){#chx{display:none!important}.in.hq{max-width:1200px}#list{padding-bottom:120px}}
+/* barre du bas : la pastille flottante, seule. Le bouton + est retire partout, la recherche est la loupe en haut */
+body #tabs>#plus{display:none}body #tabs{justify-content:center}body #tabs>.pil{width:100%}body #tabs.sm>.pil{width:124px}#sheet>.sh{left:0;right:0;margin:auto;transform-origin:50% calc(100% + 34px)}#list{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+@media(min-width:1000px){.in.hq{max-width:1200px}#list{padding-bottom:120px}}
 """+h[i:]
 open('studio/app.html','w').write(h)
