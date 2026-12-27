@@ -70,6 +70,7 @@ python3 studio/large.py
 python3 studio/fluide.py
 python3 studio/debut.py
 python3 studio/moments.py
+python3 studio/decouvre.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
