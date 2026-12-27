@@ -15,7 +15,7 @@ mats:['Leçons','<path d="M12 4 2 9l10 5 10-5zM6 11.500V17c3.500 3 8.500 3 12 0v
 course:['Course','<path d="M5 22V3h14l-3 5 3 5H5"/>',()=>'Trois erreurs, et stop'],
 potes:['Défi du jour','<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.500 7-6.500s7 2.500 7 6.500M16 4.300a4 4 0 0 1 0 7.400M18.500 15.300c2.200.9 3.500 3 3.500 5.700"/>',()=>(P.df||{})[dkey()]?'Déjà fait':'Cinq problèmes'],
 positions:['Mes positions','<path d="M6 3h12v18l-6-4.500L6 21z"/>',()=>favN()?rcV(favN(),'gardée'):'Aucune gardée']};
-const rcDef=()=>P.lvl===0?['mats','jouer','jour','repertoire','serie10','nonstop']:['nonstop','jouer','jour','importer','express','serie10'],
+const rcDef=()=>P.lvl===0?['mats','repertoire','jouer','jour','serie10','nonstop']:['repertoire','jouer','nonstop','importer','jour','serie10'],
 rcL=()=>{const L=Array.isArray(P.rac)?[...new Set(P.rac)].filter(k=>typeof k=='string'&&Object.hasOwn(RAC,k)).slice(0,6):[];return L.length?L:rcDef()},
 rcI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${RAC[k][1]}</svg>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rct>button');if(b)journal('raccourci',{vers:b.dataset.go})},true);
