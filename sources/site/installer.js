@@ -61,12 +61,12 @@
         : ['Ouvre le menu du navigateur, les trois points en haut.', 'Choisis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».', 'Confirme. L\'icône apparaît avec tes autres applis.'];
     const m = document.createElement('div');
     m.id = 'aide'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'aideh');
-    m.innerHTML = '<div><h2 id="aideh">Installer Au trait</h2><ol>' + etapes.map(e => '<li>' + e + '</li>').join('') + '</ol>' + (ios && !dansAppli ? '<p id="aidep" role="status">Sur iPhone, l\'appli installée ne reprend pas la progression de Safari. Copie ton lien, puis colle-le dedans : Profil, « J\'ai un code ou un lien ».</p>' + (window.auTrait ? '<button id="aidel" type="button">Copier mon lien</button>' : '') : '') + '<button>J\'ai compris</button></div>';
+    m.innerHTML = '<div><h2 id="aideh">Installer Au trait</h2><ol>' + etapes.map(e => '<li>' + e + '</li>').join('') + '</ol>' + (ios && !dansAppli ? '<p id="aidep" role="status">Sur iPhone, l\'appli installée ne reprend pas la progression de Safari. Copie ton lien, puis colle-le dedans : Profil, Paramètres, « J\'ai un code ou un lien ».</p>' + (window.auTrait ? '<button id="aidel" type="button">Copier mon lien</button>' : '') : '') + '<button>J\'ai compris</button></div>';
     const fin = () => { m.remove(); removeEventListener('keydown', k) }, k = e => { if (e.key === 'Escape') fin() };
     m.onclick = e => {
       if (e.target.id === 'aidel') {
         const p = m.querySelector('#aidep');
-        window.auTrait.lien().then(() => { p.textContent = 'Lien copié. Installe l\'appli, puis colle-le dans Profil, « J\'ai un code ou un lien ».' }, () => { p.textContent = 'Impossible de le copier ici. Enregistre plutôt un fichier dans Profil.' });
+        window.auTrait.lien().then(() => { p.textContent = 'Lien copié. Installe l\'appli, puis colle-le dans Profil, Paramètres, « J\'ai un code ou un lien ».' }, () => { p.textContent = 'Impossible de le copier ici. Enregistre plutôt un fichier dans Profil.' });
         return;
       }
       if (e.target === m || e.target.tagName === 'BUTTON') fin();
