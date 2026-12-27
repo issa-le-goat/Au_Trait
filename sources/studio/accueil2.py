@@ -5,7 +5,7 @@ def r(a,b,n=1):
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 i=h.index('function homeO(){');j=h.index('function pageO(o){',i)
 h=h[:i]+open('studio/accueil2.js').read()+h[j:]
-r("if(h=='importer')return pageI();","if(h=='importer')return pageI();if(h=='jour')return pageJour();if(h=='repertoire')return pageRep();if(h=='raccourcis')return pageRac();")
+r("if(h=='importer')return pageI();","if(h=='importer')return pageI();if(h=='jour')return pageJour();if(h=='repertoire')return pageOuv();if(h=='raccourcis')return pageRac();")
 r("""<button class="back" data-go="ouvertures">‹ Ouvertures</button>""","""<button class="back" data-go="repertoire">‹ Ouvertures</button>""")
 r("return location.hash=='#ouvertures'||!location.hash?route():go('ouvertures')}","return location.hash=='#repertoire'?route():go('repertoire')}")
 r("un('cq',x=>int(x,0,5));","un('cq',x=>int(x,0,5));un('rac',x=>Array.isArray(x)&&x.length>0&&x.length<7&&new Set(x).size==x.length&&x.every(k=>typeof k=='string'&&Object.hasOwn(RAC,k)));")

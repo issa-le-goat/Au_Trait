@@ -5,13 +5,13 @@ def r(a,b,n=1):
     global h
     assert h.count(a)==n,(a[:90],h.count(a));h=h.replace(a,b)
 # la liste des ouvertures devient un bloc commun : accueil et page Ouvertures
-i=h.index("function pageRep(){const all=");j=h.index("\n const sec=s=>OPENINGS",i)
-r(h[i:j],"function pageRep(){const all=OPENINGS.flatMap(o=>o.vars.map((v,i)=>o.id+'-'+i));")
+i=h.index("function pageOuv(){const all=");j=h.index("\n const sec=s=>OPENINGS",i)
+r(h[i:j],"function pageOuv(){const all=OPENINGS.flatMap(o=>o.vars.map((v,i)=>o.id+'-'+i));")
 i=h.index("\n const sec=s=>OPENINGS");j=h.index("\n",i+1);sec=h[i+1:j];h=h[:i]+h[j:]
 B='<div class="seg" role="group" aria-label="Choisir un camp">${SG.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join(\'\')}<span class="thumb" style="--n:3"></span></div><p class="foot" id="sgt"></p><div class="grid" id="og"></div>'
 r(B,"${ovBloc()}")
 i=h.index("\n const sg=()=>{$('#og')");j=h.index("\n if($('#rnd'))",i);lie=h[i:j];h=h[:i]+"\n ovLie();"+h[j:]
-r("function pageRep(){","/* les ouvertures : le choix du camp, puis les cartes */\nconst ovBloc=()=>`"+B+"`;\nfunction ovLie(){P.seg=P.seg||'w';\n"+sec+lie+"}\nfunction pageRep(){")
+r("function pageOuv(){","/* les ouvertures : le choix du camp, puis les cartes */\nconst ovBloc=()=>`"+B+"`;\nfunction ovLie(){P.seg=P.seg||'w';\n"+sec+lie+"}\nfunction pageOuv(){")
 a="${rcL().includes('repertoire')?'':`<button data-go=\"repertoire\">";i=h.index(a);e="</button>`}";j=h.index(e,i)+len(e);h=h[:i]+h[j:]
 r("tes chiffres</small></span><i aria-hidden=\"true\">›</i></button></div></div></div></div>`);\n dpVeille();","tes chiffres</small></span><i aria-hidden=\"true\">›</i></button></div></div><section class=\"ovh\" aria-label=\"Les ouvertures\"><h2 class=\"sec g\">Les ouvertures</h2>${ovBloc()}</section></div></div>`);\n ovLie();dpVeille();")
 i=h.rindex('</style>\n<svg width')
