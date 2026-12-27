@@ -61,8 +61,10 @@ python3 studio/pourquoi.py
 python3 studio/teinte.py
 python3 studio/icone.py
 python3 studio/parametres.py
+python3 studio/bugs.py
 python3 studio/vite.py
 python3 studio/large.py
+python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
 echo ok
