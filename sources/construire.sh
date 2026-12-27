@@ -67,6 +67,7 @@ python3 studio/ergo.py
 python3 studio/fini.py
 python3 studio/vite.py
 python3 studio/large.py
+python3 studio/fluide.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
