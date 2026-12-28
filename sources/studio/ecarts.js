@@ -1,0 +1,25 @@
+/* ==== il ne suit pas la ligne ==== #ecart-<ouverture>-<variante>-<n> et #repondre-<partie>
+   ECA : pour chaque variante, [demi-coup, coup adverse, ma reponse, part des parties en %, idee]. Compte sur 6 236 parties Lichess sous 1450 Elo de moyenne, reponses verifiees avec Stockfish */
+const ecK=(o,vi,e)=>o.vars[vi].mv.slice(0,e[0]).map(x=>x[0]).join(' ')+' '+e[1],
+ecDe=o=>{const vu=new Set(),L=[];o.vars.forEach((v,i)=>(ECA[o.id+'-'+i]||[]).forEach((e,n)=>{const k=ecK(o,i,e);if(!vu.has(k)){vu.add(k);L.push({i,n,e})}}));return L.sort((a,b)=>a.e[0]-b.e[0]||parseInt(b.e[3])-parseInt(a.e[3]))},
+ecN=j=>`${(j>>1)+1}.${j%2?'..':''} `,
+ecRow=(o,x)=>{const m=o.vars[x.i].mv.slice(0,x.e[0]).map(y=>fr(y[0])),av=m[m.length-1];return`<button data-go="ecart-${o.id}-${x.i}-${x.n}"><span><b>${ecN(x.e[0])}${fr(x.e[1])}</b><small>${av?`Après ${av}. `:''}${typeof x.e[3]=='string'?'Vu '+x.e[3]:`${x.e[3]} partie${x.e[3]>1?'s':''} sur 100`}.</small></span><i aria-hidden="true">›</i></button>`},
+ecBloc=o=>{const L=ecDe(o);return L.length?`<h2 class="sec">S'il ne suit pas la ligne</h2><p class="foot">Les coups adverses les plus joués entre débutants, et ta réponse.</p><div class="mn ecl">${L.map(x=>ecRow(o,x)).join('')}</div><p class="foot">Compté sur 6 236 parties publiques de Lichess, sous 1450 Elo.</p>`:''};
+function pageEc(h){const m=/^(.+)-(\d+)-(\d+)$/.exec(h),o=m&&OPENINGS.find(x=>x.id==m[1]),v=o&&o.vars[m[2]],e=v&&(ECA[o.id+'-'+m[2]]||[])[m[3]];if(!e)return go('repertoire');const L=ecDe(o),k=L.findIndex(x=>ecK(o,x.i,x.e)==ecK(o,+m[2],e)),s=L[k+1];
+ ecJoue({t:o.name,s:v.name,back:'o-'+o.id,me:o.side,av:v.mv.slice(0,e[0]).map(x=>x[0]),dev:e[1],rep:e[2],idee:e[4],suite:s?['Écart suivant',()=>go(`ecart-${o.id}-${s.i}-${s.n}`)]:['Terminer',()=>go('o-'+o.id)],ligne:[v.name,()=>go(`o-${o.id}-${m[2]}`)]})}
+/* depuis Mes parties : le coup que mon adversaire a vraiment joue */
+const ecPartie=g=>g.L&&g.L.k>=2&&!g.L.mine&&g.L.y&&g.L.x&&OPENINGS.find(o=>o.id==g.L.o&&o.side==g.me&&o.vars[g.L.i]);
+async function pageRe(id){const g=P.imp&&P.imp.g.find((x,i)=>(x.id||'n'+i)==id),o=g&&ecPartie(g);if(!o)return go('importer');const v=o.vars[g.L.i],av=v.mv.slice(0,g.L.k).map(x=>x[0]),K=av.join(' ')+' '+g.L.y,c=new Chess();for(const s of av)c.move(s);if(!c.move(g.L.y))return go('importer');
+ let e=null;o.vars.forEach((_,i)=>(ECA[o.id+'-'+i]||[]).forEach(x=>{if(ecK(o,i,x)==K)e=x}));const X={t:'Que répondre ?',s:`Contre ${esc(g.o)}`,back:'importer',me:o.side,av,dev:g.L.y,suite:['Mes parties',()=>go('importer')],ligne:[v.name,()=>go(`o-${o.id}-${g.L.i}`)]};
+ if(e)return ecJoue({...X,rep:e[2],idee:e[4]});
+ const t=T;shell(X.t,X.s,X.back);B.flip=o.side=='b';B.init();B.show(c,null,null);$('#panel').innerHTML=`<p class="say" role="status">Je cherche la meilleure réponse à <b>${fr(g.L.y)}</b>…</p>`;ctl([['Retour',()=>go('importer')]]);
+ try{const a=await rlAsk(c.fen(),900);if(t!=T)return;T++;ecJoue({...X,rep:a.san,idee:expl(c.fen(),new Chess(c.fen()).move(a.san),true)})}catch(z){if(t==T)$('#panel').innerHTML='<p class="say">Je n\'ai pas trouvé cette fois. Réessaie.</p>'}}
+function ecJoue(X){const c0=new Chess();let l0=null;for(const s of X.av)l0=c0.move(s);const f0=c0.fen(),c1=new Chess(f0),l1=c1.move(X.dev),f=c1.fen(),b=new Chess(f).move(X.rep),j=X.av.length;let g=new Chess(f0),l=l0,ok=null,ind=0,txt='',busy=1;
+ shell(X.t,X.s,X.back);B.flip=X.me=='b';B.cr=false;B.init();journal('ecart_vu');
+ function draw(){B.show(g,l,ok||busy?null:joue);strip('w',ok?[...X.av,X.dev,ok.san]:busy?X.av:[...X.av,X.dev],0,()=>{});
+  if(ok)B.arrow([ok.from,ok.to,'var(--zw)']);else if(!busy&&ind)B.arrow(ind>1?[b.from,b.to]:[b.from]);
+  $('#panel').innerHTML=ok?`<h2 class="good">${ok.san==X.rep?'C\'est la bonne réponse.':'Ton coup marche aussi.'}</h2><p class="say">${ok.san==X.rep?`<b>${fr(X.rep)}</b> ${X.idee}`:`Je te conseille surtout <b>${fr(X.rep)}</b>. ${X.idee}`}</p>`:busy==1?'<p class="say o">Ton adversaire sort de la ligne…</p>':`${txt||`<p class="say">Il joue <b>${ecN(j)}${fr(X.dev)}</b>. Ce n'est pas le coup de ta ligne.</p>`}<p class="ask">${ind>1?`Joue ${fr(X.rep)}, de ${b.from} vers ${b.to}.`:'Que réponds-tu ?'}</p>`;
+  ctl(ok?[[X.ligne[0].length>18?'La variante':X.ligne[0],X.ligne[1]],['Refaire',()=>{T++;ecJoue(X)}],[...X.suite,'pri']]:[[ind?'Montrer le coup':'Indice',()=>{ind++;draw()},'',ind>1||!!busy]]);if(ok)$('#ctl .pri').focus({preventScroll:true})}
+ async function joue(m){const t=T,c=new Chess(f),v=c.move(m);let bon=v.san==X.rep;if(!bon){busy=2;B.show(c,v,null);$('#panel').innerHTML='<p class="say">Je regarde ton idée…</p>';ctl([]);const a=await ask({fen:f,t:350}),r=await ask({fen:c.fen(),t:350});if(t!=T)return;busy=0;bon=a&&r&&a.s+r.s<40;if(!bon){const q=r&&r.m&&a&&a.s+r.s>=90?new Chess(c.fen()).move({...r.m,promotion:r.m.promotion||'q'}):null;txt=`<p class="say"><b>${fr(v.san)}</b> ${q?`laisse ${fr(q.san)}. ${expl(c.fen(),q,false)}`:'est jouable, mais il y a mieux ici.'}</p>`}}
+  if(bon){g=c;l=v;ok=v;txt='';snd('ok',.1);seFait(!ind)}else B.shake();draw()}
+ draw();wait(()=>{busy=0;g=c1;l=l1;draw()},calm()?300:1000)}
