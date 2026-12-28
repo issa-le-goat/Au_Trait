@@ -54,5 +54,16 @@ def p3():
     g=ouvre();g.evaluate(HAS);partie(g,'roque',['e4','e5','Bc4','Nc6','Qh5']);g.close()
     g=ouvre();g.evaluate(HAS);g.evaluate("X.P.game={b:'roque',me:'b',m:['e4','e5','Bc4','Nc6','Qh5']};X.save()");va(g,'partie',1500);joue(g,'g8','f6');t=attend(g,'puis décide');ok('vraie menace : le mat du berger','Que menace son dernier coup' in t,t[:80]);g.locator('#ctl button',has_text='Changer').click();g.wait_for_timeout(300);ok('changer rend la main',g.evaluate('X.P.game.m.length')==5 and g.evaluate('X.P.qn.k')==1);g.close()
 
+@point(4)
+def p4():
+    g=ouvre(qm=0);partie(g,'roque',['e4','e5','Nf3','Nc6']);joue(g,'f3','g5');t=attend(g,'Pourquoi');ok('le résumé','tu perds ton cavalier' in t,t[:90]);dit=t.split('Mieux')[0]
+    g.wait_for_timeout(2500);g.locator('#panel .nsq').click();g.wait_for_timeout(900);S=[]
+    for _ in range(6):
+        g.wait_for_timeout(700);x=g.locator('#panel .pqs').inner_text();S.append(re.sub(r'\s+',' ',x));b=g.locator('#ctl button',has_text='Suivant')
+        if not b.count() or b.is_disabled():break
+        b.click()
+    print('    ',*S,sep='\n     ');ok('deux ou trois coups montrés, puis la règle',3<=len(S)<=4 and S[0].startswith('Sa réponse') and S[-1].startswith('À retenir'),len(S));ok('le résumé n\'est pas répété',not any('perds ton cavalier' in x or 'perds' in x for x in S));ok('la règle parle du cavalier','Avant de poser ton cavalier' in S[-1],S[-1])
+    g.locator('#ctl .pri').click();g.wait_for_timeout(600);ok('retour à la partie, le bot a joué',g.evaluate('X.P.game.m.length')==6 and g.locator('#ctl button',has_text='Reprendre').count()==1);ok('sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

@@ -110,6 +110,7 @@ python3 studio/facile.py
 python3 studio/raison.py
 python3 studio/exercices.py
 python3 studio/question.py
+python3 studio/pourquoi-bot.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
