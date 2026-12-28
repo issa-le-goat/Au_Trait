@@ -113,6 +113,7 @@ python3 studio/question.py
 python3 studio/pourquoi-bot.py
 python3 studio/habitude.py
 python3 studio/solution.py
+python3 studio/semaine-habitude.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py

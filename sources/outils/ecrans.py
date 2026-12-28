@@ -85,5 +85,33 @@ def p6():
     ok('refait seul ensuite : compté, 2 XP, niveau inchangé',g.evaluate("k=>!!X.P.p[k]",k) and g.evaluate('X.P.xp')==x0+2 and g.evaluate("X.ev('EL')()")==e0,g.evaluate('X.P.xp')-x0);ok('sans erreur',not g.er,g.er[:1]);g.close()
     g=ouvre();g.wait_for_function("X.ev('ready')");va(g,'nonstop',1500);k=g.evaluate('X.P.ns.k');p=g.evaluate(PB,k);x0=g.evaluate('X.P.xp');faux(g,p);g.wait_for_timeout(600);g.locator('[data-rf="1"]').first.click();t=attend(g,'était la solution|Pourquoi');ok('Non-stop : phrase','solution' in t,t[:100]);verifie(g,k,x0,'Non-stop');ok('sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(8)
+def p8():
+    import time as t0
+    now=int(t0.time()*1000);D=86400000
+    def parties(c,avant,apres,par):return [{'me':'w','r':'p','o':'Bob','d':'2026-12-20','t':now-(20+i)*D,'id':f'c{i}aaaa','L':{'k':0,'i':0},'bl':[{'c':c,'l':300,'k':10,'ph':0}]*2} for i in range(avant)]+[{'me':'w','r':'g','o':'Eve','d':'2026-12-27','t':now-D-i*60000,'id':f'c{i}bbbb','L':{'k':0,'i':0},'bl':[{'c':c,'l':300,'k':10,'ph':0}]*par} for i in range(apres)]
+    txt=lambda g:re.sub(r'\s+',' ',g.locator('.hbc').inner_text())
+    g=ouvre();va(g,'jour');ok('sans partie : invitation courte','Ajoute-les' in txt(g),txt(g));g.close()
+    g=ouvre(imp={'u':'moi','t':1,'g':parties('Pièce laissée en prise',10,0,0)});va(g,'jour');x=txt(g);ok('choisie, avec sa raison','20 fois dans tes 10' in x and '2 par partie' in x and 'pas encore de partie' in x,x)
+    g.locator('#hbx').click();g.wait_for_timeout(800);ok('exercice : « En prise ? », trois positions',g.evaluate('location.hash')=='#enprise' and '1 sur 3' in g.evaluate('document.body.innerText'));
+    for i in range(3):
+        d=g.evaluate("()=>{const C=X.P.epz.c,e=X.ev('EPR')[C.l[C.m.length]],c=new X.Chess(e[0]+' - 0 1'),q=X.ev('epCib')(c,e[1]==2?'wb':c.turn()).filter(x=>x.ok).map(x=>x.s);return{q,m:e[2].split(' ')[0]}}")
+        for s in d['q']:
+            joue(g,s,s);g.wait_for_timeout(50)
+        if g.locator('#ctl .pri').is_disabled():
+            for s in d['q']:
+                b=g.locator('#board').bounding_box();q=b['width']/8;f=g.evaluate('X.B.flip');c,l=ord(s[0])-97,int(s[1])-1;g.mouse.click(b['x']+((7-c if f else c)+.5)*q,b['y']+((l if f else 7-l)+.5)*q);g.wait_for_timeout(80)
+        g.locator('#ctl .pri').click();g.wait_for_timeout(250);g.locator('#ctl .pri').click();g.wait_for_timeout(250);joue(g,d['m'][:2],d['m'][2:4]);g.wait_for_timeout(400);g.locator('#ctl .pri').click();g.wait_for_timeout(600)
+    ok('fait pour aujourd\'hui',g.evaluate('location.hash')=='#jour' and 'Exercice du jour : fait' in txt(g),txt(g)[-60:]);va(g,'enprise');ok('« En prise ? » reste une série de dix','1 sur 10' in g.evaluate('document.body.innerText'));ok('sans erreur',not g.er,g.er[:1]);g.close()
+    H=lambda c:{'c':c,'t':now-3*D,'n':20,'g':10,'b':{'n':20,'g':10},'j':[]}
+    for n,par,att in((5,0,'Encore 3 parties avant de comparer'),(9,0,'Tu fais nettement moins'),(9,2,'Pas de différence nette')):
+        g=ouvre(imp={'u':'moi','t':1,'g':parties('Fourchette subie',10,n,par)},hb=H('Fourchette subie'));va(g,'jour');ok(f'{n} parties après, {par} erreurs chacune',att in txt(g),txt(g)[-150:]);
+        if n==5:
+            g.locator('#hbx').click();g.wait_for_timeout(700);a=g.evaluate('location.hash');ok('exercice : fourchettes adverses',a.startswith('#menace-') and g.evaluate("X.ev('mnDe')(location.hash.slice(8))[7]")=='f')
+            for i in range(3):
+                g.locator('#ctl button',has_text='Montrer la menace').click();g.wait_for_timeout(200);g.locator('#ctl button',has_text='Montrer une parade').click();g.wait_for_timeout(300);g.locator('#ctl .pri').click();g.wait_for_timeout(700)
+            ok('trois positions, puis retour',g.evaluate('location.hash')=='#jour' and 'fait' in txt(g))
+        ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
