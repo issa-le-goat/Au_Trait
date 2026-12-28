@@ -41,6 +41,7 @@ async function gainNulle(max){const apres=(f,m)=>{const g=new Chess(f);return g.
  /* les lecons retouchees gardent leur position et leur coup */
  const pos=(n,i,f,q)=>{const x=LESS[n].s[i-1];ok(`leçon ${n}, étape ${i} : position et coup`,x.f==f&&(!q||x.q.join()==q),x.f+' '+(x.q||''))};
  pos(19,3,'1r6/8/8/1P2k3/1K6/8/7R/8 w - - 0 1','Rd2');pos(19,6,'1r6/8/8/1P2k3/1K6/8/3R4/8 b - - 0 1');
+ pos(22,2,'6r1/8/8/3k2P1/6K1/8/R7/8 w - - 0 1','Re2');ok('leçon 22 : les échecs de face',/peu avancé.*nulle par des échecs de face/.test(LESS[22].s.map(s=>s.x).join(' ')));
  for(const[n,l]of LESS.slice(0,max).entries())for(const[i,s]of l.s.entries()){const t=`leçon ${n}, ${l.t}, étape ${i+1}`,g=new Chess();if(s.m)s.m.split(' ').forEach(m=>g.move(m));else g.load(s.f);const f=g.fen(),me=g.turn();
   if(!s.q){if(/partie nulle|c'est nulle|rien à gagner/.test(s.x))dire(t,'nulle',await loin(f,me),f,s.x);if(/noirs ont de grandes chances de gagner/.test(s.x))dire(t,'gain',await loin(f,'b'),f,s.x);continue}
   const autres=g.moves({verbose:true}).filter(m=>!s.q.includes(m.san));

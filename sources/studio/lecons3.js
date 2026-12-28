@@ -18,9 +18,9 @@ LESS.push(
 jeu:{f:'8/r4pkp/P5p1/8/4K3/6P1/5P1P/R7 w - - 0 1',b:'dame',col:'a',c:'Amène ton pion a à dame. Pense à ton roi.'}},
 {fi:2,t:'Couper le roi',d:'Une tour sur la bonne colonne, et le roi adverse ne passe plus.',s:[
 {f:'1r6/8/8/1P3k2/1K6/8/4R3/8 w - - 0 1',x:'Ta tour tient toute la colonne e. Le roi noir ne peut pas la traverser : il reste loin de ton pion b. On dit qu\'il est coupé.',a:[['e2','e8']],h:['e1','e3','e4','e5','e6','e7','e8']},
-{f:'7r/8/8/3k4/6P1/5K2/R7/8 w - - 0 1',x:'Ton pion est maintenant en g4, et le roi noir arrive. Coupe-lui la route.',q:['Re2'],ok:'La colonne e est fermée. Ton roi et ton pion peuvent avancer ensemble.',no:'Le roi noir s\'approche. Mets ta tour sur la colonne qui le sépare de ton pion.'},
+{f:'6r1/8/8/3k2P1/6K1/8/R7/8 w - - 0 1',x:'Ton pion est maintenant en g5, et le roi noir arrive. Coupe-lui la route.',q:['Re2'],ok:'La colonne e est fermée. Ton roi et ton pion peuvent avancer ensemble.',no:'D\'autres coups peuvent gagner. Ici, on s\'entraîne à couper le roi : tour sur la colonne e.'},
 {f:'4k3/1R6/8/4PK2/8/8/7r/8 w - - 0 1',x:'On peut aussi couper sur une rangée. Ici, ta tour b7 empêche le roi noir de quitter la dernière rangée.',a:[['b7','h7']],h:['d7','e7','f7']},
-{f:'1r6/8/8/1P3k2/1K6/8/4R3/8 w - - 0 1',x:'Le plan : laisse ta tour couper le roi, et fais avancer ton roi et ton pion ensemble. Si la tour noire donne échec, ton roi se rapproche d\'elle ou s\'abrite près du pion.',a:[['b5','b8']]}],
+{f:'1r6/8/8/1P3k2/1K6/8/4R3/8 w - - 0 1',x:'Le plan : laisse ta tour couper le roi, et fais avancer ton roi et ton pion ensemble. Si la tour noire donne échec, ton roi se rapproche d\'elle ou s\'abrite près du pion. Couper le roi ne suffit pas toujours : si ton pion est peu avancé, sa tour peut tenir la nulle par des échecs de face.',a:[['b5','b8']]}],
 jeu:{f:'1r6/8/8/1P3k2/1K6/8/4R3/8 w - - 0 1',b:'dame',c:'Le roi noir est coupé. Amène ton pion à dame.'}},
 {fi:2,t:'Tour active, tour passive',d:'Avec un pion de moins, une tour active sauve souvent la partie.',s:[
 {f:'8/R4pk1/6p1/7p/7P/p5P1/r4PK1/8 w - - 0 1',x:'Il a un pion de plus. Mais ta tour est derrière son pion, et la sienne lui bouche la route. Ta tour est active, la sienne est passive.',a:[['a7','a3']],h:['a2']},
