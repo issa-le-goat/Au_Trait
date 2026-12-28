@@ -170,5 +170,31 @@ def p105():
     joue(g,'d2','d3');t=attend(g,'est bon aussi|pas le coup');ok('de mémoire : dit bon, puis on redemande','d3 est bon aussi. Cherche maintenant le coup de ta variante' in t and 'Cg5' not in t,t[:140]);joue(g,'f3','g5');g.wait_for_timeout(1500);t=attend(g,'.');ok('la variante continue','n\'est pas' not in t,t[:90])
     joue(g,'h2','h4');t=attend(g,'est bon aussi|pas le coup');ok('un mauvais coup reste une erreur','n\'est pas le coup de cette variante' in t,t[:100]);ok('sans erreur',not g.er,g.er[:1]);g.close()
 
+def bons(g,k):return g.evaluate("k=>{const p=X.ev('PUZZLES').find(p=>p.k==k)||X.ev('nsDe')(k),c=new X.Chess(p.start),o=[];p.mv.forEach((m,i)=>{const v=X.ev('mk')(c,m[0]);if(i%2==0)o.push([v.from,v.to])});return o}",k)
+@point(106)
+def p106():
+    ok('la règle',(lambda g:(g.evaluate("[X.ev('xpPb')(20,true),X.ev('xpPb')(20,false),X.ev('xpPb')(20,true,true)]"),g.close()))(ouvre())[0]==[20,10,0])
+    g=ouvre();g.wait_for_function("X.ev('ready')");L=g.evaluate("X.ev('PUZZLES').filter(p=>p.r&&p.c=='fourchettes'&&p.mv.length==3&&!p.alt&&X.ev('LV')(p)==0).slice(0,8).map(p=>[p.k,p.i])");g.close()
+    for ecran in('p','nonstop'):
+        R={}
+        for cas,(k,i) in zip(('direct','erreur','indice','montré'),L):
+            g=ouvre();g.wait_for_function("X.ev('ready')")
+            if ecran=='p':va(g,f'p-{i}')
+            else:g.evaluate("k=>{X.P.ns={d:X.ev('jJour')(),l:[],x:0,e:X.ev('EL')(),m:0,k}}",k);va(g,'nonstop',1500)
+            x0=g.evaluate('X.P.xp')
+            if cas=='erreur':
+                faux(g,g.evaluate(PB,k));g.wait_for_timeout(700)
+                b=g.locator('[data-rf="0"]') if ecran!='p' else g.locator('#ctl button',has_text='Reprendre mon coup');b.first.click();g.wait_for_timeout(300)
+            if cas in('indice','montré'):g.locator('#ctl button',has_text='Indice').click();g.wait_for_timeout(200)
+            if cas=='montré':g.locator('#ctl button').filter(has_text=re.compile('Indice|Montrer')).first.click();g.wait_for_timeout(200)
+            for m in bons(g,k):joue(g,*m);g.wait_for_timeout(1300)
+            R[cas]=g.evaluate('X.P.xp')-x0;ok('  '+ecran+' '+cas+' sans erreur',not g.er,g.er[:1]);g.close()
+        ok(ecran+' : tout, moitié, moitié, zéro',R=={'direct':10,'erreur':5,'indice':5,'montré':0},R)
+    f='rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2'
+    for h,n in((0,15),(1,8),(2,0)):
+        g=ouvre(err=[{'i':'abc1','f':f,'y':'Ke7','b':'Nc6','x':'Nxe5','o':'Contre Bob','c':'Menace non vue'}]);va(g,'e-abc1');x0=g.evaluate('X.P.xp')
+        for _ in range(h):g.locator('#ctl button').first.click();g.wait_for_timeout(150)
+        joue(g,'b8','c6');g.wait_for_timeout(500);ok(f'gaffe à rejouer, {h} indice(s) : {n} XP',g.evaluate('X.P.xp')-x0==n,g.evaluate('X.P.xp')-x0);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
