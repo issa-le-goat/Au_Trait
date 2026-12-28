@@ -41,5 +41,18 @@ def p2():
         ok('  plan du jour',t==['ep'] if page=='enprise' else t==['mn']*5 and set(gen)<=set(page[8:]),str(t)+gen);ok('  sans erreur',not g.er,g.er[:1])
         va(g,'jour');g.locator('#sea').click();g.wait_for_timeout(1500);ok('  le plan démarre',(g.evaluate('location.hash')=='#enprise') if page=='enprise' else g.evaluate('location.hash').startswith('#menace-'),g.evaluate('location.hash'));g.close()
 
+@point(3)
+def p3():
+    import random
+    HAS="Math.random=()=>window.AL??.01;"
+    def pose(coup,**k):
+        g=ouvre(**k);g.evaluate(HAS);partie(g,'roque',['e4','e5','Nf3','Nc6','Nc3','Nf6']);joue(g,*coup);return g,attend(g,'puis décide|Tu perds|perds ton|Matériel égal.*Explications')
+    g,t=pose(('f3','h4'));t=attend(g,'puis décide');ok('coup qui met en danger',"peut-il prendre" in t or 'dernier coup' in t,t[:80]);ok('la même consigne',t.split('Tu allais jouer')[-1].split('.',1)[-1].startswith(' Vérifie, puis décide'),t[:120]);g.close()
+    g,t=pose(('d2','d4'));t=attend(g,'puis décide');ok('avant un bon coup',"Après ce coup, que peut-il prendre" in t and not re.search('bon|mauvais|gaffe|erreur',t.split('Ne plus')[0],re.I),t[:120])
+    B=g.locator('#ctl button').all_inner_texts();ok('deux choix égaux',B==['Changer de coup','Garder mon coup'] and g.locator('#ctl .pri').count()==0,B)
+    g.locator('#ctl button',has_text='Garder').click();t=attend(g,'tient');ok('retour après la décision','Bien vérifié' in t,t[:80]);q=g.evaluate('X.P.qn');ok('compté comme bien répondu',q=={'b':0,'g':1,'k':1},q);ok('sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();g.evaluate(HAS);partie(g,'roque',['e4','e5','Bc4','Nc6','Qh5']);g.close()
+    g=ouvre();g.evaluate(HAS);g.evaluate("X.P.game={b:'roque',me:'b',m:['e4','e5','Bc4','Nc6','Qh5']};X.save()");va(g,'partie',1500);joue(g,'g8','f6');t=attend(g,'puis décide');ok('vraie menace : le mat du berger','Que menace son dernier coup' in t,t[:80]);g.locator('#ctl button',has_text='Changer').click();g.wait_for_timeout(300);ok('changer rend la main',g.evaluate('X.P.game.m.length')==5 and g.evaluate('X.P.qn.k')==1);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
