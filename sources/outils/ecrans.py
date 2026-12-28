@@ -22,6 +22,8 @@ def joue(g,a,b):
     x=g.locator('#board').bounding_box();q=x['width']/8;f=g.evaluate('X.B.flip')
     for k in(a,b):
         c,l=ord(k[0])-97,int(k[1])-1;g.mouse.click(x['x']+((7-c if f else c)+.5)*q,x['y']+((l if f else 7-l)+.5)*q);g.wait_for_timeout(120)
+def tape(g,k):
+    x=g.locator('#board').bounding_box();q=x['width']/8;f=g.evaluate('X.B.flip');c,l=ord(k[0])-97,int(k[1])-1;g.mouse.click(x['x']+((7-c if f else c)+.5)*q,x['y']+((l if f else 7-l)+.5)*q);g.wait_for_timeout(120)
 def partie(g,b,m,**k):
     g.evaluate("([b,m,k])=>{X.P.game={b,me:'w',m,...k};X.save();location.hash='jouer'}",[b,m,k]);g.wait_for_timeout(300);va(g,'partie',1500)
 def attend(g,re_,t=15000):
@@ -208,6 +210,52 @@ def p107():
                 if not x[2] or not re.search(r'[Vv]ers \d{3,4}',x[1]):M.append(x)
         ok(f'{w} x {h} : nom et Elo entiers pour les {len(bots)} bots',not M,M[:4])
         va(g,'jouer');t=g.evaluate("[...document.querySelectorAll('.bl')].map(l=>[...l.querySelectorAll('[data-bot]')].map(b=>+/(\\d{3,4})/.exec(b.querySelector('em').innerText)[1]))");ok('  liste triée par Elo',all(l==sorted(l) for l in t),t);k=g.locator('[data-bot=kavi]').inner_text();ok('  fiche de Kavi','Il te signale tes erreurs, avec le meilleur coup.' in k and 'chaque coup' not in k);ok('  identifiants et niveaux inchangés',g.evaluate("X.ev('BOTS').map(b=>b.id+b.l).join()")=='pepin0,roque1,dia2,zorg4,kavi3,muraille5,ivoire6,onyx7,volta8,quartz9,obsi10,odette11,stockfish12');ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(108)
+def p108():
+    for w,h in((390,844),(320,568)):
+        for i,j,bon,mal,vu,pasvu in((19,2,('h2','d2'),('h2','h6'),"D'autres coups peuvent gagner. Ici, on s'entraîne à couper le roi : tour sur la colonne d.",'nulle'),(22,1,('a2','e2'),('a2','a6'),"D'autres coups peuvent gagner. Ici, on s'entraîne à couper le roi : tour sur la colonne e.",'nulle'),(26,2,('g1','h2'),('h3','e3'),'La tour doit rester en h3','sous un mat'),(20,4,('d8','e7'),('d7','d5'),'mais d3 l\'attaque encore','pion qui défend')):
+            g=ouvre(w,h,ls={str(i-1):1});va(g,f'l-{i}',700)
+            for _ in range(j):
+                q=g.evaluate("([i,j])=>{const s=X.ev('LESS')[i].s[j],g=s.m?new X.Chess():new X.Chess(s.f);if(s.m)s.m.split(' ').forEach(m=>g.move(m));if(!s.q)return null;const m=g.move(s.q[0]);return[m.from,m.to]}",[i,_])
+                if q:joue(g,*q);g.wait_for_timeout(1500)
+                g.locator('#ctl .pri').click();g.wait_for_timeout(500)
+            t0=g.locator('#panel').inner_text();joue(g,*mal);g.wait_for_timeout(400);t1=g.locator('#panel').inner_text().replace('\u00a0',' ').replace('\u202f',' ');joue(g,*bon);g.wait_for_timeout(900);t2=g.locator('#panel').inner_text()
+            ok(f'{w} : leçon {i}, mauvais puis bon coup',vu in t1 and pasvu not in t0+t1 and g.locator('#ctl .pri').is_enabled(),t1[:150]);ok('  leçon déjà faite gardée',g.evaluate("i=>X.P.ls[i-1]",i)==1);ok('  rien ne déborde',g.evaluate('document.documentElement.scrollWidth<=innerWidth'));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+@point(109)
+def p109():
+    g=ouvre();xp=g.evaluate("X.ev('need')(9)-1");g.wait_for_function("X.ev('ready')");va(g,'critique');cri=g.evaluate("document.querySelector('[data-go^=\"critique-\"]').dataset.go");cal='calcul-'+g.evaluate("X.ev('PUZZLES').find(p=>p.r&&p.c=='fourchettes'&&p.mv.length==3&&!p.alt&&!p.mv.some(m=>/=/.test(m[0]))).k");men='menace-'+g.evaluate("X.ev('MEN')[0][0]");g.close()
+    for h in(cri,cal,men):
+        g=ouvre(xp=xp,cv=8,lvl=2);g.wait_for_function("X.ev('ready')");va(g,h,1500)
+        if h==men:
+            d=g.evaluate("()=>{const x=X.ev('MEN')[0];return[x[3][0].slice(2,4),x[5][0]]}");tape(g,d[0]);g.wait_for_timeout(600)
+            joue(g,d[1][:2],d[1][2:4]);g.wait_for_timeout(800)
+        elif h==cal:
+            m=g.evaluate("h=>{const p=X.ev('PUZZLES').find(p=>p.k==h.slice(7)),c=new X.Chess(p.start);return p.mv.map(x=>{const v=X.ev('mk')(c,x[0]);return[v.from,v.to]})}",cal)
+            for a in m:joue(g,*a);g.wait_for_timeout(500)
+            g.locator('#ctl button',has_text='Valider').click();g.wait_for_timeout(1500)
+        else:
+            u=g.evaluate("id=>X.ev('crDe')(id)[3][0][1][0]",cri[9:]);joue(g,u[:2],u[2:4]);g.wait_for_timeout(400);g.locator('.crc [data-u]').first.click();g.wait_for_timeout(1000)
+        up=g.evaluate("X.ev('lvOf')(X.P.xp)");g.wait_for_timeout(3500);t=g.locator('#panel').inner_text();ok(h.split('-')[0]+' : niveau passé, analyse lisible',up==9 and g.locator('.unl').count()==0 and len(t)>60,[up,re.sub(r'\s+',' ',t)[:110]]);g.evaluate("location.hash='problemes'");g.wait_for_timeout(4000);ok('  le coffret arrive ensuite',g.locator('.unl').count()==1);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(110)
+def p110():
+    g=ouvre();g.wait_for_function("X.ev('ready')");va(g,'nonstop',1500);x0=g.evaluate('X.P.xp');G=[]
+    for i in range(12):
+        if len(G)>5:break
+        k=g.evaluate('X.P.ns.k');p=g.evaluate("k=>{const p=X.ev('nsDe')(k);return !p||p.co||p.ouv||p.err||p.soft?null:1}",k)
+        if not p:g.locator('#ctl button',has_text='Passer').click();g.wait_for_timeout(700);continue
+        a=g.evaluate('X.P.xp');rate=len(G) in(1,3)
+        if rate:faux(g,g.evaluate(PB,k));g.wait_for_timeout(700);g.locator('[data-rf="0"]').first.click();g.wait_for_timeout(300)
+        for m in bons(g,k):
+            joue(g,*m);g.wait_for_timeout(300)
+            z=g.locator('.pro button');z.count() and z.first.click();g.wait_for_timeout(1000)
+        base=g.evaluate("k=>{const p=X.ev('PUZZLES').find(p=>p.k==k);return 10+10*X.ev('LV')(p)+(p.c=='marathon'?20:0)}",k);G.append((rate,g.evaluate('X.P.xp')-a,base));b=g.locator('#ctl button',has_text='Suivant');b.count() and b.click();g.wait_for_timeout(700)
+    ok('Non-stop : six problèmes, deux ratés',len(G)==6 and all(x==(b//2 if r else b) for r,x,b in G),G);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();va(g,'importer');g.locator('#dm').click()
+    try:g.wait_for_function("X.P.imp&&X.P.imp.demo&&document.querySelector('.cxl')",timeout=120000)
+    except Exception:pass
+    g.wait_for_timeout(1500);t=g.locator('#list').inner_text();ok('compte de démo : analysé','Compte de démonstration' in t and 'Ce qui coûte le plus' in t);g.wait_for_timeout(15000);t=g.locator('#list').inner_text();ok('  sorties de ligne jugées',g.evaluate("X.P.imp.g.filter(g=>g.L.mine&&g.L.k>1&&g.L.x&&g.L.y).every(g=>g.L.bon!==undefined)"),re.findall(r'[^\n]*(?:est bon aussi|Tu en sors)[^\n]*',t)[:4]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

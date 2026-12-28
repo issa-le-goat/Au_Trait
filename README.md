@@ -43,7 +43,9 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Mon répertoire** : une ouverture avec les Blancs, une contre 1.e4, une contre 1.d4. Tes révisions commencent par elles
 - **S'il ne suit pas la ligne** : pour presque chaque variante, les coups adverses les plus joués et ta réponse. Compté sur 30 248 parties Lichess sous 1450 Elo de moyenne, réponses vérifiées avec Stockfish 19. `cd sources && node outils/ecarts.js` les contrôle
 - **Menaces adverses** : son dernier coup se joue, tu désignes ce qu'il menace, puis tu trouves une parade. 60 positions de parties entre 800 et 1500, toutes les bonnes parades acceptées. `cd sources && node outils/menaces.js` les contrôle
-- **Une question avant une gaffe** : contre les bots, Kavi t'arrête une fois et demande « Que menace son dernier coup ? », sans donner le coup. Se coupe dans les paramètres
+- **Une question avant de jouer** : contre les bots, Kavi t'arrête parfois, avant un bon ou un mauvais coup. Quatre questions selon la vraie cause : sa menace, une pièce en prise, ton roi, sa réponse. Plus tu réponds bien, moins il demande. `cd sources && node outils/question.js`
+- **Mon habitude de la semaine** : une seule, tirée de tes vraies parties, avec un exercice de trois positions par jour. Un progrès n'est annoncé qu'avec assez de parties. `cd sources && node outils/semaine.js`
+- **Sans filet** : une partie avec pendule, sans indice, sans reprise et sans commentaire. Le bilan s'ouvre à la fin
 - **Finales à jouer** : opposition, carré du pion, Lucena, Philidor, tour derrière le pion, roi coupé, tour active, Vancura, fous de couleurs opposées, forteresses. Chacune finit par une position contre Stockfish, et une position ratée revient dans les révisions. `cd sources && node outils/finales.js`
 - **Pour les 1800 et plus** : Calcul (toute la variante, défenses comprises, avant la réponse), Position critique (60 positions calmes, un plan ou trois coups candidats, puis l'analyse), bilan des parties importées par moment et par type d'erreur, affichage sobre. `cd sources && node outils/critiques.js`
 - **Niveau en problèmes** : il sert à choisir tes exercices. Ce n'est pas un classement Chess.com, Lichess ou FIDE
@@ -54,7 +56,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, un Elo estimé pour chacun (mesures dans `sources/outils/elo-bots.txt`), une pendule facultative (5, 10 ou 15 + 10) et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
-- **Leçons** : 27 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie la légalité, les coups avec Stockfish, le matériel annoncé et les pièces nommées
+- **Leçons** : 27 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie la légalité, les coups avec Stockfish, le matériel annoncé, les pièces nommées, et les gains ou nulles annoncés (avec `SF19=chemin/stockfish-19.js`, plus fiable en finale). Les parcours à l'écran se rejouent avec `python3 outils/ecrans.py`
 - **Tes gaffes** : tes erreurs reviennent en exercices
 - **Duel entre potes** : un lien, les cinq mêmes problèmes, sans compte
 - **Mes progrès** : ta courbe, ce que tu retiens, et quoi travailler
