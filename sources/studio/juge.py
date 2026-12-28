@@ -23,7 +23,7 @@ q("if(c0){ck=await ask({fen:f,t:220,h:hs()});if(t!=T)return;","if(c0){if(!ck)ck=
 q("const loss=c0.s+ck.s,","const loss=coPerte(c0.s,-ck.s),")
 q("don=!me0&&!bn&&suSac(f0,ls)?","don=!sj&&!me0&&!bn&&suSac(f0,ls)?")
 q("QL(Math.abs(c0.s)>2500?(ck.s>-1500?400:0):pr)","QL(me0?0:pr)")
-q("bad=q[1]=='q3'||q[1]=='q4';","bad=q[1]=='q3'||q[1]=='q4';warn=bad||q[1]=='q2'&&!bn;")
+q("bad=q[1]=='q3'||q[1]=='q4';","bad=q[1]=='q3'||q[1]=='q4';warn=bad||q[1]=='q2';")
 q("const s2=await ask({fen:f0,t:220,sauf:c0.m});","const s2=sj?await sfNote(f0,350,ls.san).catch(()=>({s:c0.s})):await ask({fen:f0,t:220,sauf:c0.m});")
 q("x=` ${bad?'':'Encore mieux : '}<b>","x=` ${bad?'':warn?'Mieux : ':'Encore mieux : '}<b>")
 q("${bad?' était plus fort : ':' '}","${bad?' était plus fort : ':'.'}")
