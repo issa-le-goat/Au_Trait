@@ -86,6 +86,7 @@ python3 studio/repertoire.py
 python3 studio/pendule.py
 python3 studio/finales.py
 python3 studio/memoire.py
+python3 studio/juge.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
