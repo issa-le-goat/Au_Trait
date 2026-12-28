@@ -1,6 +1,6 @@
-"""Ajoute des problemes faciles (400 a 900) a problemes.json, depuis la base ouverte de Lichess (CC0).
+"""Ajoute des problemes (400 a 900 par defaut) a problemes.json, depuis la base ouverte de Lichess (CC0).
 
-    python3 outils/ajouter_faciles.py <lichess_db_puzzle.csv[.zst]> [nombre]
+    python3 outils/ajouter_faciles.py <lichess_db_puzzle.csv[.zst]> [nombre] [niveau min] [niveau max]
 
 Aucune position n'est inventee. Chaque solution est rejouee, et le premier coup doit etre le seul bon :
 un seul mat possible pour les mats, et la garantie de Lichess (un seul coup gagnant) pour les autres.
@@ -10,18 +10,19 @@ import chess
 sys.path.insert(0,'outils')
 import explications as X
 src,want=sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 240
-J='../problemes.json';D=json.load(open(J));have={p.get('id') for p in D}
+BA,HA=[int(x) for x in (sys.argv[3:5] or (400,900))]
+J='../problemes.json';D=json.load(open(J));have={p.get('id') for p in D+json.load(open('../problemes-2.json'))};place={p['fen'].split()[0] for p in D+json.load(open('../problemes-2.json')) if p.get('fen')}
 if src.endswith('.zst'):
     import zstandard
     f=io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(open(src,'rb')),encoding='utf-8')
 else:f=open(src)
-R=[r for r in csv.DictReader(f) if 400<=int(r['Rating'])<900 and r['PuzzleId'] not in have and int(r.get('Popularity') or 90)>=85 and int(r.get('RatingDeviation') or 80)<=95 and int(r.get('NbPlays') or 1000)>=300 and len(r['Moves'].split())<=6]
+R=[r for r in csv.DictReader(f) if BA<=int(r['Rating'])<HA and r['PuzzleId'] not in have and int(r.get('Popularity') or 90)>=(85 if 'mate' in r['Themes'].split() else 60) and int(r.get('RatingDeviation') or 80)<=(95 if 'mate' in r['Themes'].split() else 130) and int(r.get('NbPlays') or 1000)>=(300 if 'mate' in r['Themes'].split() else 60) and len(r['Moves'].split())<=6]
 random.seed(11);random.shuffle(R);print(len(R),'candidats')
 K={'mats':['mateIn1','mateIn2'],'fourchettes':['fork'],'avantage':['hangingPiece','trappedPiece'],'enfilades':['skewer'],'clouages':['pin'],'decouvertes':['discoveredAttack','doubleCheck'],'promotion':['promotion']}
 T={'fourchettes':'Fourchette','clouages':'Clouage','enfilades':'Enfilade','decouvertes':'Découverte','avantage':"Prise d'avantage",'promotion':'Promotion'}
 part={'mats':.5,'fourchettes':.25,'avantage':.25,'promotion':.12,'enfilades':.12,'decouvertes':.1,'clouages':.1}
 # le reste en premier, les mats completent : la base en contient surtout
-bande=want//5;cnt=collections.Counter();out=[]
+bande=max(1,want//max(1,(HA-BA)//100));cnt=collections.Counter();out=[]
 def mats1(b):
     n=0
     for m in b.legal_moves:
@@ -38,6 +39,7 @@ def essaie(r,c):
             if i==0 and n==2 and mats1(z):return
             z.push_uci(m)
         if not z.is_checkmate():return
+    if d0.fen().split()[0] in place:return
     e,me,ps,s,mot,tk,gv,m0,first,pr=X.build(r)
     if c in('fourchettes','enfilades','clouages','decouvertes') and c not in mot:return
     X.PROMO[0]=pr

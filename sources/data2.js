@@ -1,5 +1,5 @@
 OPENINGS.push(
-{id:'alien',name:'Gambit Alien',side:'w',level:'Piège',idea:"Contre la Caro-Kann, tu sacrifies un cavalier en f7 dès le sixième coup. Objectivement les noirs s'en sortent, mais une seule imprécision et leur roi ne survit pas. Idéal en partie rapide.",
+{id:'alien',name:'Gambit Alien',side:'w',level:'Piège',idea:"Contre la Caro-Kann, tu sacrifies un cavalier en f7 dès le sixième coup. C'est un mauvais coup si les noirs répondent bien, et un piège redoutable s'ils se trompent.",
 trunk:`e4 On prend le centre.
 c6 La Caro-Kann.
 d4 Centre complet.

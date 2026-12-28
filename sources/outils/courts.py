@@ -39,7 +39,7 @@ def court(p):
     return None  # positions celebres : la premiere phrase entiere suffit
 n = 0
 for p in D:
-    if 'why' not in p: continue
+    if 'why' not in p or p.get('court'): continue  # deja fait
     c = court(p)
     if c: assert nb(c) <= 15, (nb(c), c); p['court'] = c; n += 1
     else: p.pop('court', None)
