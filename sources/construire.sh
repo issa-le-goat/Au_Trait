@@ -108,6 +108,7 @@ python3 studio/accueil4.py
 python3 studio/revanche.py
 python3 studio/facile.py
 python3 studio/raison.py
+python3 studio/exercices.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
