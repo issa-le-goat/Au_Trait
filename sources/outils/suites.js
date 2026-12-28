@@ -1,0 +1,8 @@
+/* Calcule, avec Stockfish, ce que menace le premier coup de chaque probleme et la suite de trois coups apres la solution.
+   node outils/suites.js <stockfish.js en ligne de commande> <problemes.json>   ecrit le champ q : "menace|suite". Une menace n'est gardee qu'au-dessus de 250 */
+const{spawn}=require('child_process'),fs=require('fs'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('chess.js')),[,,SF,F]=process.argv,D=JSON.parse(fs.readFileSync(F));
+const p=spawn('node',[SF],{stdio:['pipe','pipe','ignore']});let buf='',on=()=>{};p.stdout.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\n'))>=0){on(buf.slice(0,i));buf=buf.slice(i+1)}});const say=t=>p.stdin.write(t+'\n');say('uci');
+const go=(f,d)=>new Promise(r=>{let b=null;on=l=>{const m=/ score (cp|mate) (-?\d+).* pv (.+)/.exec(l);if(m)b={s:m[1]=='cp'?+m[2]:+m[2]>0?3e4:-3e4,pv:m[3].trim().split(' ')};if(l.startsWith('bestmove'))r(b)};say('position fen '+f);say('go depth '+d)});
+const san=(f,L)=>{const g=new Chess(f),o=[];for(const u of L){const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!m)break;o.push(m.san)}return o};
+(async()=>{for(const x of D){if(!x.fen||!x.s)continue;const g=new Chess(x.fen);let n='',s=[];g.move(x.s[0][0]);if(!g.in_check()&&!g.game_over()&&x.c!='pat'){const q=g.fen().split(' ');q[1]=q[1]=='w'?'b':'w';q[3]='-';const f=q.join(' ');if(new Chess(f).moves().length){const b=await go(f,12);if(b&&b.s>=250)n=san(f,b.pv.slice(0,1))[0]}}
+ for(const m of x.s.slice(1))g.move(m[0]);if(!g.game_over()){const b=await go(g.fen(),14);if(b)s=san(g.fen(),b.pv.slice(0,3))}if(n||s.length)x.q=n+'|'+s.join(' ')}fs.writeFileSync(F,JSON.stringify(D));p.kill()})();
