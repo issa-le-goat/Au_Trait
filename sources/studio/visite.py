@@ -10,8 +10,8 @@ r("if(b){P.lvl=+b.dataset.lvl;save()}else if(e.target.closest","if(b){P.lvl=+b.d
 # sans niveau choisi et sans rien de commence, on part des pieces
 r("||!L&&P.lvl===0&&!ppFini()&&!Object.keys(P.o||{}).length)return ppCarte();","||!L&&(P.lvl===0||P.lvl==null&&neuf())&&!ppFini()&&!Object.keys(P.o||{}).length)return ppCarte();")
 r("return{go:'pas-'+k,t:p.N,s:n?","return{go:'pas-'+k,t:n?p.N:'Premiers pas',s:n?")
-# l'animation complete se joue une seule fois. Ensuite la piece se pose en moins de 400 ms. « Revoir l'animation » la rejoue en entier
-r("function intro(){if(calm()||$('#intro'))return;","""function introV(){let vu=P.ob||P.xp;try{vu=vu||localStorage.getItem('introVu');localStorage.setItem('introVu','1')}catch(e){}if(!vu)return intro();if(calm())return;const c=$('#ob .obk .cav')||$('.home .cav');if(c)an(c,[{transform:'translateY(-26px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.3,.1,.3,1)'})}
+# l'animation complete se joue a chaque ouverture, sauf si on revient en pleine partie ou en plein exercice. « Revoir l'animation » la rejoue en entier
+r("function intro(){if(calm()||$('#intro'))return;","""function introV(){let vu=P.ob||P.xp;try{vu=vu||localStorage.getItem('introVu');localStorage.setItem('introVu','1')}catch(e){}if(!vu||$('#play').hidden)return intro();if(calm())return;const c=$('#ob .obk .cav')||$('.home .cav');if(c)an(c,[{transform:'translateY(-26px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.3,.1,.3,1)'})}
 function intro(){if(calm()||$('#intro'))return;""")
 r("test(location.hash))intro();","test(location.hash))introV();")
 i=h.rindex('</style>\n<svg width')
