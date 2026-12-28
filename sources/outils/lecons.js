@@ -8,7 +8,9 @@
 const fs=require('fs'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('chess.js')),k=require('../../stockfish.asm.js')();let on=()=>{};k.onmessage=m=>on(String(m&&m.data!=null?m.data:m));
 const base=require('../lessons.js'),LESS=base.slice(),lire=n=>fs.readFileSync('studio/'+n,'utf8'),f=lire('finales.js');const FIN0=LESS.length;eval(f.slice(f.indexOf('LESS.push('),f.indexOf('/* la position a jouer')));for(const n of['lecons2.js','lecons3.js','lecons4.js'])eval(lire(n));
 /* forteresse : Stockfish 10 la croit perdue, Stockfish 19 (14 secondes) donne 0,00 */
-const VU19=['Kf1','Kh1','Kh2'].map(k=>k+' 6k1/8/8/8/3q4/7R/6P1/6K1');
+const VU19=[...['Kf1','Kh1','Kh2'].map(k=>k+' 6k1/8/8/8/3q4/7R/6P1/6K1'),
+/* plusieurs coups gagnent, et la note de Stockfish 10 varie d'une fois a l'autre. Stockfish 19, 25 millions de positions : +6,4 et +6,0. Le gain est controle a part (gainNulle) */
+'Rd2 1r6/8/8/1P2k3/1K6/8/7R/8','Re2 6r1/8/8/3k2P1/6K1/8/R7/8'];
 const go=(f,c)=>new Promise(r=>{let s=0,pv='';on=l=>{const m=/ score (cp|mate) (-?\d+)\b(?! (?:upper|lower)bound).* pv (.+)/.exec(l);if(m){s=m[1]=='cp'?+m[2]:3e4*Math.sign(+m[2]||-1);pv=m[3]}if(l.startsWith('bestmove'))r({s,pv})};k.postMessage('position fen '+f);k.postMessage('go '+c)});
 const B=x=>Math.max(-1e3,Math.min(1e3,x));let ko=0,n=0;const ok=(t,c,x='')=>{n++;if(!c){ko++;console.log('RATE',t,x)}};
 const F='abcdefgh',CASES=[...F].flatMap(c=>[1,2,3,4,5,6,7,8].map(r=>c+r)),V={p:1,n:3,b:3,r:5,q:9,k:0},NOM={roi:'k',dame:'q',tour:'r',fou:'b',cavalier:'n',pion:'p'},pcs=(g,q)=>CASES.map(s=>({s,...g.get(s)})).filter(p=>p.type&&q(p));
