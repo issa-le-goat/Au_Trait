@@ -95,6 +95,8 @@ python3 studio/accueil3.py
 python3 studio/lecons2.py
 python3 studio/elo.py
 python3 studio/reprise-lecon.py
+python3 studio/menaces.py
+#D
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
