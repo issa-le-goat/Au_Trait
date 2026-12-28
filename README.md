@@ -19,10 +19,12 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Duel express** : trois minutes au plus contre un bot, à partir de 60 positions équilibrées, avec ou sans pendule
 - **Un adversaire à ta taille** : le bot le plus proche de ton niveau de jeu, et trois sorties claires après deux défaites
 - **Le film de ta partie** : jusqu'à trois moments vérifiés par le moteur, et un lien qui rejoue la partie
+- **En fin de partie** : ton coup fort sur l'échiquier, vérifié par le moteur, et une seule suggestion, jamais deux fois de suite la même
 - **Le bilan de partie** : une phrase vraie, la courbe et trois moments à toucher au plus. `node sources/outils/bilan.js` contrôle les phrases sur 20 parties
 - **Tes vraies parties** : relie ton compte Chess.com ou Lichess, et l'appli lit tes nouvelles parties seulement quand tu appuies. `node sources/outils/importe.js` teste les règles
 - **La course aux problèmes** : trois minutes ou sans chrono, de plus en plus dur, trois erreurs au plus, puis on revoit ses erreurs. Le niveau ne bouge pas
-- **Ta première partie** : Pépin te laisse une tour et un fou, avec trois aides qu'on enlève une par une. `node sources/outils/premiere.js` mesure les chances de gagner
+- **Le gros bouton de l'accueil** suit ta dernière action : partie en cours, Non-stop en cours, revanche, puis la suite logique
+- **Ta première partie** : dès l'arrivée pour qui débute. Pépin te laisse une tour et un fou, avec trois aides qu'on enlève une par une. `node sources/outils/premiere.js` mesure les chances de gagner
 - **Mamie Odette** : une gentille mamie qui joue terriblement bien. Le but est de tenir, et un lien (`#odette`) ouvre directement une partie contre elle
 - **La pièce de l'accueil** : pion, puis fou au niveau 10, cavalier à 20, tour à 30, dame à 40 et roi à 50. Chaque nouvelle pièce écrase la précédente
 - **Plein soleil** : six plateaux avec de vraies pièces en 3D et leurs ombres, ouverts à tous. Les images sont fabriquées avec Blender par `sources/outils/soleil`
@@ -39,7 +41,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
 - **Problèmes** : 2 067 positions, choisies selon ton niveau
 - **Bilan de tes vraies parties** : chaque coup noté et expliqué sur l'appareil, et tes erreurs gardées en problèmes
-- **Non-stop** : les problèmes s'enchaînent au doigt. La difficulté monte et descend avec toi, et on y croise tes ouvertures, des pièges, des révisions et des types rares
+- **Non-stop** : les problèmes s'enchaînent au doigt, sans fenêtre au milieu : coffrets et succès attendent « Terminer ». Toutes les six positions, une carte différente : une de tes gaffes, une ouverture ou la Course. Les dix premiers problèmes, une erreur coûte 10 points au plus. La difficulté monte et descend avec toi, et on y croise tes ouvertures, des pièges, des révisions et des types rares
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
