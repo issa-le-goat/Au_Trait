@@ -73,6 +73,7 @@ python3 studio/moments.py
 python3 studio/decouvre.py
 python3 studio/retour.py
 python3 studio/affichage.py
+python3 studio/pertes.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
