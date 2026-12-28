@@ -1,0 +1,57 @@
+Mesure du 28 decembre 2026.
+
+1. Bots entre eux (outils/tournoi.js), niveau 5 fixe a 1700
+niveaux 5-7 : gagnées 0 nulles 1 perdues 51
+niveaux 7-5 : gagnées 52 nulles 0 perdues 0
+niveaux 0-1 : gagnées 2 nulles 1 perdues 47
+niveaux 1-0 : gagnées 43 nulles 2 perdues 5
+niveaux 1-2 : gagnées 2 nulles 0 perdues 48
+niveaux 2-1 : gagnées 49 nulles 0 perdues 1
+niveaux 2-3 : gagnées 6 nulles 2 perdues 42
+niveaux 3-2 : gagnées 41 nulles 2 perdues 7
+niveaux 3-4 : gagnées 1 nulles 1 perdues 48
+niveaux 4-3 : gagnées 48 nulles 1 perdues 1
+niveaux 4-5 : gagnées 10 nulles 7 perdues 33
+niveaux 5-4 : gagnées 34 nulles 8 perdues 8
+niveaux 0-2 : gagnées 0 nulles 0 perdues 50
+niveaux 2-0 : gagnées 50 nulles 0 perdues 0
+niveaux 1-3 : gagnées 0 nulles 0 perdues 50
+niveaux 3-1 : gagnées 50 nulles 0 perdues 0
+niveaux 2-4 : gagnées 0 nulles 0 perdues 50
+niveaux 4-2 : gagnées 50 nulles 0 perdues 0
+niveaux 3-5 : gagnées 1 nulles 2 perdues 47
+niveaux 5-3 : gagnées 49 nulles 0 perdues 1
+niveaux 4-6 : gagnées 1 nulles 1 perdues 48
+niveaux 6-4 : gagnées 46 nulles 2 perdues 2
+niveaux 5-6 : gagnées 0 nulles 3 perdues 47
+niveaux 6-5 : gagnées 45 nulles 3 perdues 2
+niveaux 4-7 : gagnées 0 nulles 1 perdues 49
+niveaux 7-4 : gagnées 50 nulles 0 perdues 0
+1304 parties
+niveau 0 Elo -358 ± 358
+niveau 1 Elo 56 ± 334
+niveau 2 Elo 684 ± 186
+niveau 3 Elo 996 ± 145
+niveau 4 Elo 1545 ± 54
+niveau 5 Elo 1700 (repère)
+niveau 6 Elo 2158 ± 102
+niveau 7 Elo 2548 ± 244
+
+2. Memes positions que de vrais joueurs Lichess (outils/calibre.js). Les niveaux 5, 6 et 7, annonces 1700, 1900 et 2000, sortent 400 trop haut : on retire 400
+1560 positions
+joueurs 1000-1200 : 98 coups, perte moyenne 80 , gaffes 13.3 %
+joueurs 1200-1400 : 225 coups, perte moyenne 92 , gaffes 16.0 %
+joueurs 1400-1600 : 457 coups, perte moyenne 75 , gaffes 11.6 %
+joueurs 1600-1800 : 373 coups, perte moyenne 73 , gaffes 12.1 %
+joueurs 1800-2000 : 288 coups, perte moyenne 54 , gaffes 7.6 %
+joueurs 2000-2200 : 110 coups, perte moyenne 37 , gaffes 4.5 %
+niveau 0 : perte 171 , gaffes 32.4 % -> Elo -274 ± 886 (perte) -320 ± 1310 (gaffes)
+niveau 1 : perte 129 , gaffes 23.4 % -> Elo 510 ± 554 (perte) 500 ± 790 (gaffes)
+niveau 2 : perte 98 , gaffes 16.7 % -> Elo 1094 ± 280 (perte) 1110 ± 397 (gaffes)
+niveau 3 : perte 73 , gaffes 11.0 % -> Elo 1574 ± 128 (perte) 1631 ± 184 (gaffes)
+niveau 4 : perte 56 , gaffes 7.1 % -> Elo 1892 ± 171 (perte) 1989 ± 269 (gaffes)
+niveau 5 : perte 46 , gaffes 5.3 % -> Elo 2073 ± 218 (perte) 2159 ± 361 (gaffes)
+niveau 6 : perte 35 , gaffes 4.0 % -> Elo 2278 ± 301 (perte) 2276 ± 419 (gaffes)
+niveau 7 : perte 31 , gaffes 2.5 % -> Elo 2371 ± 339 (perte) 2411 ± 497 (gaffes)
+
+Retenu (moyenne des deux, arrondie a 50) : Pepin moins de 100, Tonton Roque 100, Dia 650, Kavi 1100, Zorg 1500.

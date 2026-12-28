@@ -48,7 +48,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Bilan de tes vraies parties** : touche une partie, chaque coup est noté et expliqué sur l'appareil, les gaffes sont marquées, et tu peux rejouer le moment
 - **Non-stop** : les problèmes s'enchaînent au doigt, sans fenêtre au milieu : coffrets et succès attendent « Terminer ». Toutes les six positions, une carte différente : une de tes gaffes, une ouverture ou la Course. Les dix premiers problèmes, une erreur coûte 10 points au plus. La difficulté monte et descend avec toi, et on y croise tes ouvertures, des pièges, des révisions et des types rares
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
-- **Jouer** : 13 adversaires, de Pépin à Stockfish, un Elo estimé pour chacun, une pendule facultative (5, 10 ou 15 + 10) et un coach qui explique les coups
+- **Jouer** : 13 adversaires, de Pépin à Stockfish, un Elo estimé pour chacun (mesures dans `sources/outils/elo-bots.txt`), une pendule facultative (5, 10 ou 15 + 10) et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
 - **Leçons** : 20 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie chaque coup accepté avec Stockfish
 - **Tes gaffes** : tes erreurs reviennent en exercices

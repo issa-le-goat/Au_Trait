@@ -1,7 +1,7 @@
 /* ==== niveau de jeu et adversaire proche : regles pures, testees par outils/adversaire.js ====
-   BR : force de chaque niveau de bot, sur l'echelle annoncee (1700, 1900, 2000 et plus). En dessous, ecarts mesures en faisant jouer les bots entre eux, puis resserres. null = inconnue
+   BR : force de chaque niveau de bot, sur l'echelle annoncee (1700, 1900, 2000 et plus). En dessous, moyenne de deux mesures arrondie a 50 : 1 304 parties entre bots (outils/tournoi.js) et 1 400 positions de vrais joueurs Lichess (outils/calibre.js, moins 400 pour revenir a l'echelle annoncee). Sous 650, hors de portee des mesures : ordre de grandeur. null = inconnue
    log : [[bot, 1 | 0.5 | 0, 1 si aide, minute]…] */
-const BR=[700,900,1200,1370,1630,1700,1900,2000,2300,2500,2800,null,3100],attendu=(moi,lui)=>1/(1+10**((lui-moi)/400));
+const BR=[50,100,650,1100,1500,1700,1900,2000,2300,2500,2800,null,3100],attendu=(moi,lui)=>1/(1+10**((lui-moi)/400));
 /* le niveau le plus vraisemblable, avec un point de depart prudent ; une partie d'il y a 25 parties compte moitie moins */
 function jeuNiveau(log,force,m0=1000){const L=log.filter(x=>!x[2]&&force(x[0])).slice(-60);let b=m0,bs=-1e9;for(let R=300;R<=3300;R+=20){let s=-((R-m0)**2)/(2*400**2);L.forEach((x,i)=>{const p=Math.min(.999,Math.max(.001,attendu(R,force(x[0]))));s+=.5**((L.length-1-i)/25)*(x[1]*Math.log(p)+(1-x[1])*Math.log(1-p))});if(s>bs){bs=s;b=R}}return{n:L.length,R:b}}
 /* bots : [[id, force]…]. Rend le bot, la part de victoires attendue et la raison */
