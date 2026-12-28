@@ -37,13 +37,17 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Moins de texte** : une phrase, et le reste derrière « Pourquoi ? » ; réglage « Explications » dans les paramètres
 - **Mes rappels** : deux semaines de rendez-vous dans l'agenda du joueur, un message différent à chaque fois ; rien n'est envoyé
 - **Le déclic** : une position, l'idée, une autre position. En trois minutes, on voit ce qu'on vient d'apprendre
-- **Ma séance** : chaque jour, quelques révisions, trois problèmes et une ouverture, avec une vraie fin
+- **Le plan du jour** : dix minutes sur l'accueil, avec trois de tes erreurs, cinq problèmes sur ta faiblesse principale et une ouverture. Chaque ligne dit pourquoi
+- **En prise ?** : trouve les pièces attaquées ou sans défenseur, puis un coup sûr. Séries de 10, 116 positions, de plus en plus dur. `cd sources && node outils/enprise.js` les contrôle
+- **Mon répertoire** : une ouverture avec les Blancs, une contre 1.e4, une contre 1.d4. Tes révisions commencent par elles
+- **S'il ne suit pas la ligne** : pour presque chaque variante, les coups adverses les plus joués et ta réponse. Compté sur 6 236 parties Lichess sous 1450 Elo de moyenne, réponses vérifiées avec Stockfish 19. `cd sources && node outils/ecarts.js` les contrôle
+- **Finales à connaître** : l'opposition, le carré du pion, Lucena et Philidor, chacune finie par une position à jouer contre le moteur. `cd sources && node outils/finales.js`
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
 - **Problèmes** : 2 067 positions, choisies selon ton niveau
-- **Bilan de tes vraies parties** : chaque coup noté et expliqué sur l'appareil, et tes erreurs gardées en problèmes
+- **Bilan de tes vraies parties** : touche une partie, chaque coup est noté et expliqué sur l'appareil, les gaffes sont marquées, et tu peux rejouer le moment
 - **Non-stop** : les problèmes s'enchaînent au doigt, sans fenêtre au milieu : coffrets et succès attendent « Terminer ». Toutes les six positions, une carte différente : une de tes gaffes, une ouverture ou la Course. Les dix premiers problèmes, une erreur coûte 10 points au plus. La difficulté monte et descend avec toi, et on y croise tes ouvertures, des pièges, des révisions et des types rares
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
-- **Jouer** : 13 adversaires, de Pépin à Stockfish, et un coach qui explique les coups
+- **Jouer** : 13 adversaires, de Pépin à Stockfish, un Elo estimé pour chacun, une pendule facultative (5, 10 ou 15 + 10) et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
 - **Leçons** : quoi faire après l'ouverture, et comment mater
 - **Tes gaffes** : tes erreurs reviennent en exercices
@@ -102,11 +106,11 @@ bash construire.sh
 
 Il faut Python 3 et Node. Le dossier `sources/site/` contient ce qui rend l'appli installable. `sources/studio/logo.py`, qui refait les images du logo, demande en plus `fonttools` et la police Gabarito.
 
-Pour ajouter des problèmes faciles depuis la base ouverte de Lichess : `python3 outils/ajouter_faciles.py lichess_db_puzzle.csv 200`, puis `node outils/verifier.js` (il faut `pip install chess`). La deuxième liste, `problemes-2.json`, vient de `outils/types_problemes.py`, `pats.py`, `pats_roi.py`, `celebres2.py`, réunis par `assembler.py` : chaque coup y est contrôlé par Stockfish. Les défis tirent dans `studio/duels.json`, qui ne doit pas changer : sinon les anciens codes donneraient d'autres problèmes.
+Pour ajouter des problèmes faciles depuis la base ouverte de Lichess : `python3 outils/ajouter_faciles.py lichess_db_puzzle.csv 200`, puis `cd sources && node outils/verifier.js` (il faut `pip install chess`). La deuxième liste, `problemes-2.json`, vient de `outils/types_problemes.py`, `pats.py`, `pats_roi.py`, `celebres2.py`, réunis par `assembler.py` : chaque coup y est contrôlé par Stockfish. Les défis tirent dans `studio/duels.json`, qui ne doit pas changer : sinon les anciens codes donneraient d'autres problèmes.
 
-`node outils/express.js verif` contrôle les positions du duel express, `node outils/adversaire.js` simule 1 000 parties par profil.
+`cd sources && node outils/express.js verif` contrôle les positions du duel express, `cd sources && node outils/adversaire.js` simule 1 000 parties par profil.
 
-`node outils/gouts.js` simule des joueurs pour vérifier le choix des problèmes. Les positions du vendredi sont dans `studio/vendredis.js` ; `node outils/vendredis.js` contrôle leurs coups, et une fiche sans `ok:1` ne s'affiche pas.
+`cd sources && node outils/gouts.js` simule des joueurs pour vérifier le choix des problèmes. Les positions du vendredi sont dans `studio/vendredis.js` ; `cd sources && node outils/vendredis.js` contrôle leurs coups, et une fiche sans `ok:1` ne s'affiche pas.
 
 ## Merci à
 
