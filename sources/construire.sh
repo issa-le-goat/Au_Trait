@@ -79,6 +79,7 @@ python3 studio/refute.py
 python3 studio/couleur.py
 python3 studio/prise.py
 python3 studio/ecarts.py
+python3 studio/parties.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
