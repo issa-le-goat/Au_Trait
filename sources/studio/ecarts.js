@@ -1,10 +1,10 @@
 /* ==== il ne suit pas la ligne ==== #ecart-<ouverture>-<variante>-<n> et #repondre-<partie>
-   ECA : pour chaque variante, [demi-coup, coup adverse, ma reponse, part des parties en %, idee]. Compte sur 6 236 parties Lichess sous 1450 Elo de moyenne, reponses verifiees avec Stockfish */
+   ECA : pour chaque variante, [demi-coup, coup adverse, ma reponse, part des parties en %, idee]. Compte sur 30 248 parties Lichess sous 1450 Elo de moyenne, reponses verifiees avec Stockfish */
 const ecK=(o,vi,e)=>o.vars[vi].mv.slice(0,e[0]).map(x=>x[0]).join(' ')+' '+e[1],
 ecDe=o=>{const vu=new Set(),L=[];o.vars.forEach((v,i)=>(ECA[o.id+'-'+i]||[]).forEach((e,n)=>{const k=ecK(o,i,e);if(!vu.has(k)){vu.add(k);L.push({i,n,e})}}));return L.sort((a,b)=>a.e[0]-b.e[0]||parseInt(b.e[3])-parseInt(a.e[3]))},
 ecN=j=>`${(j>>1)+1}.${j%2?'..':''} `,
 ecRow=(o,x)=>{const m=o.vars[x.i].mv.slice(0,x.e[0]).map(y=>fr(y[0])),av=m[m.length-1];return`<button data-go="ecart-${o.id}-${x.i}-${x.n}"><span><b>${ecN(x.e[0])}${fr(x.e[1])}</b><small>${av?`Après ${av}. `:''}${typeof x.e[3]=='string'?'Vu '+x.e[3]:`${x.e[3]} partie${x.e[3]>1?'s':''} sur 100`}.</small></span><i aria-hidden="true">›</i></button>`},
-ecBloc=o=>{const L=ecDe(o);return L.length?`<h2 class="sec">S'il ne suit pas la ligne</h2><p class="foot">Les coups adverses les plus joués entre débutants, et ta réponse.</p><div class="mn ecl">${L.map(x=>ecRow(o,x)).join('')}</div><p class="foot">Compté sur 6 236 parties publiques de Lichess, sous 1450 Elo.</p>`:''};
+ecBloc=o=>{const L=ecDe(o);return L.length?`<h2 class="sec">S'il ne suit pas la ligne</h2><p class="foot">Les coups adverses les plus joués entre débutants, et ta réponse.</p><div class="mn ecl">${L.map(x=>ecRow(o,x)).join('')}</div><p class="foot">Compté sur 30 248 parties publiques de Lichess, sous 1450 Elo.</p>`:''};
 function pageEc(h){const m=/^(.+)-(\d+)-(\d+)$/.exec(h),o=m&&OPENINGS.find(x=>x.id==m[1]),v=o&&o.vars[m[2]],e=v&&(ECA[o.id+'-'+m[2]]||[])[m[3]];if(!e)return go('repertoire');const L=ecDe(o),k=L.findIndex(x=>ecK(o,x.i,x.e)==ecK(o,+m[2],e)),s=L[k+1];
  ecJoue({t:o.name,s:v.name,back:'o-'+o.id,me:o.side,av:v.mv.slice(0,e[0]).map(x=>x[0]),dev:e[1],rep:e[2],idee:e[4],suite:s?['Écart suivant',()=>go(`ecart-${o.id}-${s.i}-${s.n}`)]:['Terminer',()=>go('o-'+o.id)],ligne:[v.name,()=>go(`o-${o.id}-${m[2]}`)]})}
 /* depuis Mes parties : le coup que mon adversaire a vraiment joue */
