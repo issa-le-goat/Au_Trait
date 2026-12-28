@@ -2,6 +2,8 @@
    1. legalite : positions, coups attendus, reponse montree, cases et fleches
    2. evaluation : chaque coup accepte perd moins d'un pion sur le meilleur, selon Stockfish
    3. materiel annonce : « un cavalier de plus » se compte, « echange » rend autant qu'il prend
+   5. gain ou nulle annonces : l'evaluation profonde doit le confirmer apres le coup attendu, ou dans la position montree. « La partie serait nulle » se verifie sur tous les autres coups.
+      SF19=/chemin/vers/stockfish-19.js utilise Stockfish 19 ; sinon, le Stockfish 10 de l'appli, plus longtemps. GN=1 ne lance que cette partie
    4. ce que le texte nomme : « le cavalier b1 » doit y etre ; pion passe, colonne ouverte, avant-poste, pion isole se verifient */
 const fs=require('fs'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('chess.js')),k=require('../../stockfish.asm.js')();let on=()=>{};k.onmessage=m=>on(String(m&&m.data!=null?m.data:m));
 const base=require('../lessons.js'),LESS=base.slice(),lire=n=>fs.readFileSync('studio/'+n,'utf8'),f=lire('finales.js');const FIN0=LESS.length;eval(f.slice(f.indexOf('LESS.push('),f.indexOf('/* la position a jouer')));for(const n of['lecons2.js','lecons3.js','lecons4.js'])eval(lire(n));
@@ -25,11 +27,35 @@ function dit(t,x,G,moi){for(const m of x.matchAll(/\b(roi|dame|tour|fou|cavalier
  if(/aucun pion noir ne peut le chasser|plus de pion pour le chasser|aucun pion ne peut le chasser/.test(x)){const z=G[G.length-1],s=(x.match(/en ([a-h][1-8])/)||[])[1]||G.d;ok(t+' : avant-poste',s&&z.get(s)&&!chasse(z,s,'b'))}}
 /* un message precis, verifie a part */
 const DIT=[[/juste devant : le pion d5/,(g,m)=>m.to=='d4'&&g.get('d5')],[/deux pions d'un coup : b7 et f7/,(g,m)=>{const p=g.fen().split(' ');p[1]='w';p[3]='-';const h=new Chess(p.join(' '));return['b7','f7'].every(c=>h.moves({verbose:true}).some(x=>x.from==m.to&&x.to==c))}],[/ne peut plus passer la colonne e/,g=>!g.moves({verbose:true}).some(m=>m.piece=='k'&&m.to[0]<='e')&&pcs(g,p=>p.type=='k'&&p.color==g.turn())[0].s[0]>'e'],[/regarde maintenant jusqu'en d8/,(g,m)=>['d2','d3','d4','d5','d6','d7'].every(s=>!g.get(s))&&m.to=='d1'],[/tour en jeu/,(g,m)=>/[kq]/.test(m.flags)]];
-(async()=>{k.postMessage('uci');k.postMessage('setoption name Contempt value 0');const max=+process.argv[2]||99;for(const l of LESS.slice(0,max))for(const[i,s]of l.s.entries()){const t=l.t+', étape '+(i+1),g=new Chess();if(s.m)for(const m of s.m.split(' '))ok(t+' coup '+m,!!g.move(m));else ok(t+' position',g.load(s.f)!==false&&new Chess(s.f).fen().split(' ')[0]==s.f.split(' ')[0]);const moi=g.turn(),av=()=>new Chess(g.fen());
+/* ---- 5. gain et nulle ---- */
+let gx=null;if(process.env.SF19){const c=require('child_process').spawn('node',[process.env.SF19],{stdio:['pipe','pipe','ignore']});let b='';gx={f:()=>{},p:c,say:t=>c.stdin.write(t+'\n')};c.stdout.on('data',d=>{b+=d;let i;while((i=b.indexOf('\n'))>=0){gx.f(b.slice(0,i).trim());b=b.slice(i+1)}});gx.say('uci')}
+/* note profonde, vue du camp c */
+const loin=(f,c)=>new Promise(r=>{const z=new Chess(f);if(z.in_checkmate())return r(z.turn()==c?-3e4:3e4);if(z.game_over())return r(0);let s=0;const l=l=>{const m=/ score (cp|mate) (-?\d+)\b(?! (?:upper|lower)bound)/.exec(l);if(m)s=m[1]=='cp'?+m[2]:3e4*Math.sign(+m[2]||-1);if(l.startsWith('bestmove'))r(f.split(' ')[1]==c?s:-s)};if(gx){gx.f=l;gx.say('position fen '+f);gx.say('go nodes '+(process.env.NOEUDS||6e6))}else{on=l;k.postMessage('position fen '+f);k.postMessage('go movetime 9000')}});
+const nbP=f=>f.split(' ')[0].replace(/[^a-z]/gi,'').length,GAGNE=(s,f)=>s>=(nbP(f)<8?300:150),/* peu de pieces : le moteur garde un petit avantage affiche dans des positions nulles. Les finales gagnees sont au-dessus de 300 */
+NULLE=(s,f)=>Math.abs(s)<=(nbP(f)<8?150:80);
+/* des forteresses que Stockfish 10 croit perdues. Stockfish 19, 25 millions de positions : 0,00 */
+const NUL19=['8/8/8/3k4/3q4/5R2/5PK1/8'];
+async function gainNulle(max){const apres=(f,m)=>{const g=new Chess(f);return g.move(m)?g.fen():null},dire=(t,c,s,f,x)=>ok(`${t} : ${c}`,c=='gain'?GAGNE(s,f):c=='pion'?s>=80:NULLE(s,f)||NUL19.includes(f.split(' ')[0])&&!gx,`« ${x.slice(0,90)} » note ${s} ${f}`);
+ /* temoins : deux anciennes positions, nulles, ou la lecon annoncait un gain. Le controle doit les refuser */
+ for(const[f,m]of[['r7/8/8/4k3/1P6/2K5/7R/8 w - - 0 1','Rd2'],['7r/8/8/3k4/6P1/5K2/R7/8 w - - 0 1','Re2']]){const a=apres(f,m),s=await loin(a,'w');ok('témoin '+m+' : reconnu nul',!GAGNE(s,a),s)}
+ /* les lecons retouchees gardent leur position et leur coup */
+ const pos=(n,i,f,q)=>{const x=LESS[n].s[i-1];ok(`leçon ${n}, étape ${i} : position et coup`,x.f==f&&(!q||x.q.join()==q),x.f+' '+(x.q||''))};
+ pos(19,3,'1r6/8/8/1P2k3/1K6/8/7R/8 w - - 0 1','Rd2');pos(19,6,'1r6/8/8/1P2k3/1K6/8/3R4/8 b - - 0 1');
+ for(const[n,l]of LESS.slice(0,max).entries())for(const[i,s]of l.s.entries()){const t=`leçon ${n}, ${l.t}, étape ${i+1}`,g=new Chess();if(s.m)s.m.split(' ').forEach(m=>g.move(m));else g.load(s.f);const f=g.fen(),me=g.turn();
+  if(!s.q){if(/partie nulle|c'est nulle|rien à gagner/.test(s.x))dire(t,'nulle',await loin(f,me),f,s.x);if(/noirs ont de grandes chances de gagner/.test(s.x))dire(t,'gain',await loin(f,'b'),f,s.x);continue}
+  const autres=g.moves({verbose:true}).filter(m=>!s.q.includes(m.san));
+  for(const q of s.q){const a=apres(f,q);if(/coup gagne|coup qui gagne/.test(s.x)||/est gagnée|Elle est perdue/.test(s.ok)||/coups (peuvent gagner|gagnent)|gagne encore|plus simple à gagner/.test(s.no))dire(t+' '+q,'gain',await loin(a,me),a,s.x+' / '+s.ok);if(/gagne le pion/.test(s.x))dire(t+' '+q,'pion',await loin(a,me),a,s.x);if(/La partie est nulle|mais nulle/.test(s.ok))dire(t+' '+q,'nulle',await loin(a,me),a,s.ok)}
+  /* ce que la lecon dit des autres coups */
+  const c=/(serait|est) nulle/.test(s.no)?'nulle':/est perdue/.test(s.no)?'perdue':'';if(c||/seul coup gagne/.test(s.x)){const faux=[];for(const m of autres){const a=apres(f,m.san),e=await loin(a,me);if(c=='perdue'?!GAGNE(-e,a):GAGNE(e,a))faux.push(m.san+' '+e)}ok(`${t} : les autres coups, « ${(c?s.no:s.x).slice(0,60)} »`,!faux.length,faux.join(', ')+' '+f)}
+  if(/D'autres coups (peuvent gagner|gagnent)/.test(s.no)){let b=0;for(const m of autres){const a=apres(f,m.san);if(GAGNE(await loin(a,me),a)){b=1;break}}ok(t+' : un autre coup gagne vraiment',b,f)}
+  const p=/Pousser le pion tout de suite aurait donné la nulle/.test(s.ok);if(p)for(const m of autres.filter(m=>m.piece=='p')){const a=apres(f,m.san);dire(t+' '+m.san,'nulle',await loin(a,me),a,s.ok)}}
+ if(gx)gx.p.kill()}
+(async()=>{k.postMessage('uci');k.postMessage('setoption name Contempt value 0');const max=+process.argv[2]||99;if(!process.env.GN)for(const l of LESS.slice(0,max))for(const[i,s]of l.s.entries()){const t=l.t+', étape '+(i+1),g=new Chess();if(s.m)for(const m of s.m.split(' '))ok(t+' coup '+m,!!g.move(m));else ok(t+' position',g.load(s.f)!==false&&new Chess(s.f).fen().split(' ')[0]==s.f.split(' ')[0]);const moi=g.turn(),av=()=>new Chess(g.fen());
  {const p=g.fen().split(' ');p[1]=autre(moi);p[3]='-';ok(t+' : l\'autre roi n\'est pas déjà en échec',!new Chess(p.join(' ')).in_check())}
  for(const c of[...(s.h||[]),...(s.a||[]).flatMap(a=>a.slice(0,2)).filter(Boolean)])ok(t+' case '+c,/^[a-h][1-8]$/.test(c));dit(t+' (texte)',s.x,[av()],moi);if(!s.q)continue;ok(t+' : messages',s.ok&&s.no);dit(t+' (erreur)',s.no,[av()],moi);const a=await go(g.fen(),'movetime 700');
  for(const q of s.q){const h=av(),m=h.move(q);ok(t+' '+q+' jouable',!!m);if(!m)continue;const G=[new Chess(h.fen())];G.d=m.to;
   if(s.r){const w=h.move(s.r);ok(t+' réponse '+s.r+' jouable',!!w);if(w)G.push(new Chess(h.fen()))}
   if(m.captured&&/échang/i.test(l.t+s.x+s.ok)&&G[1]){const d=mat(G[1],moi)-mat(G[1],autre(moi))-mat(g,moi)+mat(g,autre(moi));ok(t+' '+q+' : vrai échange, rien de gagné ni perdu',d==0,'écart '+d)}
   dit(t+' '+q+' (réussi)',s.ok,G,moi);const mu=m.from+m.to+(m.promotion||''),b=await go(g.fen(),'movetime 500 searchmoves '+mu);let p=mu==a.pv.split(' ')[0]?0:Math.max(0,B(a.s)-B(b.s));if(p>=80){const a2=await go(g.fen(),'depth 19 movetime 9000'),b2=await go(g.fen(),'depth 19 movetime 9000 searchmoves '+mu);p=a2.pv.split(' ')[0]==mu?0:Math.max(0,B(a2.s)-B(b2.s))}if(VU19.includes(q+' '+g.fen().split(' ')[0]))p=0;ok(t+' '+q+' sans perte',p<100,p+' meilleur '+a.pv.split(' ')[0]);for(const[re,fn]of DIT)if(re.test(s.ok))ok(t+' '+q+' : « '+s.ok.slice(0,50)+' »',fn(new Chess(G[0].fen()),m))}}
+await gainNulle(max);
 console.log(Math.min(max,LESS.length),'leçons,',n,'contrôles,',ko,'ratés');process.exit(ko?1:0)})().catch(e=>{console.log(String(e).slice(0,300));process.exit(1)});
