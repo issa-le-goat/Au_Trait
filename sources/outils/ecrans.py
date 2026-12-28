@@ -157,5 +157,18 @@ def p103():
         R=g.evaluate("""()=>{const p=document.querySelector('#panel').getBoundingClientRect(),v=q=>{const b=document.querySelector(q).getBoundingClientRect();return b.top>=p.top-1&&b.bottom<=Math.min(p.bottom,innerHeight)+1&&b.height>0},B=[...document.querySelectorAll('#ctl button')].map(b=>b.getBoundingClientRect());return{q:v('#panel .s10t'),c:v('#panel .say'),h:Math.min(...B.map(b=>b.height)),cote:B[0].top==B[1].top,large:document.documentElement.scrollWidth<=innerWidth,b:document.querySelector('#board').offsetWidth}}""")
         ok(f'{w} x {h} : question et coup lisibles sans défiler',R['q'] and R['c'] and R['h']>=44 and R['cote'] and R['large'],R);g.screenshot(path=os.environ.get('CAP','/tmp')+f'/q{w}.png');b0=R['b'];g.locator('#ctl button',has_text='Changer').click();g.wait_for_timeout(300);ok('  l\'échiquier reprend sa taille',g.evaluate("!document.querySelector('#play').classList.contains('qz')"));ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(105)
+def p105():
+    def P(m,k,x,y,i='c1x'):return {'me':'w','r':'g','o':'Bob','d':'2026-12-20','id':i,'m':m,'L':{'k':k,'o':'italienne','i':2,'n':'Partie italienne','x':x,'y':y,'mine':True},'bl':[]}
+    g=ouvre(imp={'u':'moi','t':1,'g':[P('e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5',6,'Ng5','d3'),P('e4 e5 Nf3 Nc6 Bc4 Nf6 g4 d5',6,'Ng5','g4','c2x')]});va(g,'importer')
+    try:g.wait_for_function("X.P.imp.g.every(g=>g.L.bon!==undefined)",timeout=60000)
+    except Exception:pass
+    g.wait_for_timeout(500);t=re.sub(r'\s+',' ',g.locator('#list').inner_text());ok('4.d3 est bon aussi','d3 est bon aussi. Ici, tu apprends Cg5.' in t);ok('4.g4 garde le message actuel','Tu en sors au coup 4 avec g4, la ligne était Cg5.' in t);ok('« Ton ouverture » ne compte que g4',g.evaluate("X.ev('cxSorties')(X.P.imp.g)[0].n")==1);ok('sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();R=g.evaluate("async()=>{const R=await X.ev('analyse')([{m:'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 O-O O-O',me:'w',r:'g',o:'Bob',d:'2026-12-20',id:'c3x'}],()=>{});return R[0].L}");ok('nouvelle partie : jugée à la lecture',R.get('bon')==1,R);g.close()
+    g=ouvre(o={'italienne-2':1});g.evaluate("X.A.next='test'");va(g,'o-italienne-2',1500)
+    for a,b in(('e2','e4'),('g1','f3'),('f1','c4')):joue(g,a,b);g.wait_for_timeout(1500)
+    joue(g,'d2','d3');t=attend(g,'est bon aussi|pas le coup');ok('de mémoire : dit bon, puis on redemande','d3 est bon aussi. Cherche maintenant le coup de ta variante' in t and 'Cg5' not in t,t[:140]);joue(g,'f3','g5');g.wait_for_timeout(1500);t=attend(g,'.');ok('la variante continue','n\'est pas' not in t,t[:90])
+    joue(g,'h2','h4');t=attend(g,'est bon aussi|pas le coup');ok('un mauvais coup reste une erreur','n\'est pas le coup de cette variante' in t,t[:100]);ok('sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
