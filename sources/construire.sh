@@ -103,6 +103,7 @@ python3 studio/bulles.py
 python3 studio/discret.py
 python3 studio/longues.py
 python3 studio/rangees.py
+python3 studio/journee.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
