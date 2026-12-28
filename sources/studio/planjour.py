@@ -20,6 +20,7 @@ r("'Séance terminée.'","'Plan du jour terminé.'")
 r("#list :is(.cont,.bul,.seg,.pl,.it,.bl button,.mn,","#list :is(.cont,.bul,.seg,.pl,.pj,.it,.bl button,.mn,",2)
 r("#list :is(.cont,.pl,.it,.mn,.vd,.gm,.rapc,","#list :is(.cont,.pl,.pj,.it,.mn,.vd,.gm,.rapc,")
 r("`Ta séance, étape ${i+1}","`Ton plan, étape ${i+1}")
+r("if(s&&!$('#jb')&&!H.querySelector('.rpr')){","if(s&&!H.querySelector('.pj')&&!$('#jb')&&!H.querySelector('.rpr')){")
 i=h.rindex('</style>\n<svg width');h=h[:i]+"""#list .pj{margin-top:18px;padding:18px;border-radius:calc(20px*var(--sq,1));max-width:760px}.pj h2{margin:0;font-size:20px}.pj>p{margin:2px 0 0;font-size:15px;color:var(--soft)}.pj ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:j}.pj li{counter-increment:j;position:relative;padding:9px 0 9px 38px;min-height:44px}.pj li::before{content:counter(j);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--zk);color:var(--zq)}.pj li.ok::before{content:"✓"}.pj li b{display:block;font-size:17px;line-height:1.3}.pj li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}#list .pj .act{margin:12px 0 0;width:100%}.pj li button{min-height:44px;text-decoration:underline;font-weight:600}.pj.fini{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}#list .pj.fini .act{margin:0;width:auto}
 """+h[i:]
 open('studio/app.html','w').write(h)

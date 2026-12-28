@@ -82,6 +82,7 @@ python3 studio/ecarts.py
 python3 studio/parties.py
 python3 studio/enprise.py
 python3 studio/planjour.py
+python3 studio/repertoire.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
