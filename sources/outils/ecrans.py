@@ -136,5 +136,19 @@ def p101():
     g=ouvre(qm=0,lvl=1);partie(g,'kavi',P1);joue(g,'a1','b1');t=attend(g,'Gaffe|Erreur|Imprécision');ok('coach : 23.Db1 est une gaffe','Gaffe' in t and 'ta dame' in t,t[:120]);ok('dans les révisions',g.evaluate("X.P.err.some(e=>e.y=='Qb1')"));ok('sans erreur',not g.er,g.er[:1]);g.close()
     g=ouvre(lvl=1);R=g.evaluate("async m=>{const R=await X.ev('analyse')([{m,me:'w',r:'p',o:'Bob',d:'2026-12-20',id:'c1x'}],()=>{});return R[0].bl.map(b=>[b.k,b.c])}",' '.join(P1+['Qb1','Bxb1','Kxb1']));ok('Mes parties : la dame laissée est comptée',[44,'Pièce laissée en prise'] in R,R);g.close()
 
+@point(102)
+def p102():
+    def seuil(g):return g.evaluate("X.ev('need')(9)-1")
+    g0=ouvre();xp=seuil(g0);menace=g0.evaluate("X.ev('MEN')[0][0]");g0.wait_for_function("X.ev('ready')");calc=g0.evaluate("(()=>{X.ev('go')('calcul');return 1})()");g0.wait_for_timeout(700);calc=g0.evaluate("[...document.querySelectorAll('[data-go^=\"calcul-\"]')][0].dataset.go");va(g0,'critique');cri=g0.evaluate("[...document.querySelectorAll('[data-go^=\"critique-\"]')][0].dataset.go");g0.close()
+    for h in(cri,calc,'menace-'+menace,'enprise','finale-0','l-3','serie10','nonstop','p-5'):
+        g=ouvre(xp=xp,cv=8,ob=1);g.wait_for_function("X.ev('ready')");va(g,h,1200);g.evaluate("X.ev('gain')(12,'p')");g.wait_for_timeout(3200);ok(h+' : rien par-dessus',g.locator('.unl').count()==0 and g.locator('#play').is_visible());g.reload();g.wait_for_timeout(500)
+        ok('  gardé, même si on ferme',g.evaluate("(JSON.parse(localStorage.atelier)).cof")==8);va(g,'problemes',4000);ok('  ouvert au retour',g.locator('.unl').count()==1);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre(xp=xp,cv=8);g.wait_for_function("X.ev('ready')");va(g,'jour',1200)
+    if g.locator('#jb').count():
+        g.evaluate("(()=>{const p=X.ev('jbPos')();window.M=[];const c=new X.Chess(p.start);p.mv.forEach((m,i)=>{const v=X.ev('mk')(c,m[0]);if(i%2==0)M.push([v.from,v.to])})})()")
+        for m in g.evaluate('M'):joue(g,*m);g.wait_for_timeout(1000)
+        g.wait_for_timeout(3000);ok('position du jour : l\'explication reste lisible',g.evaluate('X.P.xp')>xp and g.locator('.unl').count()==0,g.locator('#jbt').inner_text());va(g,'problemes',4000);ok('  ouvert ensuite',g.locator('.unl').count()==1)
+    g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
