@@ -50,7 +50,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, un Elo estimé pour chacun (mesures dans `sources/outils/elo-bots.txt`), une pendule facultative (5, 10 ou 15 + 10) et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
-- **Leçons** : 20 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie chaque coup accepté avec Stockfish
+- **Leçons** : 20 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie la légalité, les coups avec Stockfish, le matériel annoncé et les pièces nommées
 - **Tes gaffes** : tes erreurs reviennent en exercices
 - **Duel entre potes** : un lien, les cinq mêmes problèmes, sans compte
 - **Mes progrès** : ta courbe, ce que tu retiens, et quoi travailler
