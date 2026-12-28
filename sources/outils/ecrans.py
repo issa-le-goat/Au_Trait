@@ -196,5 +196,18 @@ def p106():
         for _ in range(h):g.locator('#ctl button').first.click();g.wait_for_timeout(150)
         joue(g,'b8','c6');g.wait_for_timeout(500);ok(f'gaffe à rejouer, {h} indice(s) : {n} XP',g.evaluate('X.P.xp')-x0==n,g.evaluate('X.P.xp')-x0);g.close()
 
+@point(107)
+def p107():
+    for w,h in((320,568),(390,844),(1366,768)):
+        g=ouvre(w,h,lvl=1);bots=g.evaluate("X.ev('BOTS').map(b=>b.id)");M=[]
+        for b in bots:
+            for sf in(0,1):
+                if sf and b=='odette':continue
+                g.evaluate("([b,s])=>{X.P.game={b,me:'w',m:['e4','e5'],...(s?{sf:1,pd:{b:6e5,i:0,t:{w:6e5,b:6e5}}}:{})};X.save();location.hash='jouer'}",[b,sf]);g.wait_for_timeout(60);va(g,'partie',260)
+                x=g.evaluate("()=>{const a=document.querySelector('.bar p'),t=document.querySelector('.bar h1');return[t.innerText,a.innerText,a.scrollWidth<=a.clientWidth+1&&t.scrollWidth<=t.clientWidth+1]}")
+                if not x[2] or not re.search(r'[Vv]ers \d{3,4}',x[1]):M.append(x)
+        ok(f'{w} x {h} : nom et Elo entiers pour les {len(bots)} bots',not M,M[:4])
+        va(g,'jouer');t=g.evaluate("[...document.querySelectorAll('.bl')].map(l=>[...l.querySelectorAll('[data-bot]')].map(b=>+/(\\d{3,4})/.exec(b.querySelector('em').innerText)[1]))");ok('  liste triée par Elo',all(l==sorted(l) for l in t),t);k=g.locator('[data-bot=kavi]').inner_text();ok('  fiche de Kavi','Il te signale tes erreurs, avec le meilleur coup.' in k and 'chaque coup' not in k);ok('  identifiants et niveaux inchangés',g.evaluate("X.ev('BOTS').map(b=>b.id+b.l).join()")=='pepin0,roque1,dia2,zorg4,kavi3,muraille5,ivoire6,onyx7,volta8,quartz9,obsi10,odette11,stockfish12');ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
