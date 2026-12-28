@@ -91,6 +91,7 @@ python3 studio/consequence.py
 python3 studio/indices.py
 python3 studio/reponses.py
 python3 studio/coffretfin.py
+python3 studio/accueil3.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
