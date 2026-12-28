@@ -1,5 +1,5 @@
 /* 200 parties entre un vrai debutant simule et Pepin avec son handicap. node outils/premiere.js [handicap] [parties] */
-const fs=require('fs'),h=fs.readFileSync('../index.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('../node_modules/chess.js'));
+const fs=require('fs'),h=fs.readFileSync('studio/app.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('../node_modules/chess.js'));
 const i=h.indexOf('function ENG(){'),E=eval('('+h.slice(i,h.indexOf('return{think,load,perft}}',i)+25)+')')(),LVL=eval(h.match(/const LVL=(\[.*?\]),LNM/)[1]);
 const H={rien:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',tf:'1n1qkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQk - 0 1',d:'rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',dtf:'1n2kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQk - 0 1'};
 /* le joueur faible : regarde un coup, laisse souvent des pieces, rate des mats. b : part de coups au hasard, a : l'alerte de danger est suivie une fois sur deux */

@@ -1,5 +1,5 @@
 /* 20 parties contre les bots : chaque phrase du bilan est-elle vraie ? node outils/bilan.js [graine] */
-const fs=require('fs'),h=fs.readFileSync('../index.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('../node_modules/chess.js'));
+const fs=require('fs'),h=fs.readFileSync('studio/app.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('../node_modules/chess.js'));
 const M=(a,b)=>{const i=h.indexOf(a);return h.slice(i,h.indexOf(b,i)+b.length)};
 const E=eval('('+M('function ENG(){','return{think,load,perft}}')+')')(),LVL=eval(h.match(/const LVL=(\[.*?\]),LNM/)[1]);
 let s=+process.argv[2]||7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;

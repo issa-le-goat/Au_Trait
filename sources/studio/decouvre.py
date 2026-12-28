@@ -30,6 +30,11 @@ r(" J=pbJeu(p,{de:E?E.n:0,miss:E?E.m:0,ind:E?E.h:0,pas:(n,m,h)=>{S.p={k:S.k,n,m,
  else J=pbJeu(p,{de:E?E.n:0,miss:E?E.m:0,ind:E?E.h:0,pas:(n,m,h)=>{S.p={k:S.k,n,m,h};rawSave()}""")
 r("nom:'Problème suivant'})}}});bt();if(E&&E.n)","nom:'Problème suivant'})}}});if(!p.co)bt();if(E&&E.n)")
 r(".filter(p=>p&&!p.ouv).slice(-3);S.z=1;",".filter(p=>p&&!p.ouv&&!p.err&&!p.co).slice(-3);S.z=1;")
+# une ouverture preparee n'est pas recalculee a l'affichage
+r("function nsOuv(cle){let o,v,i;if(cle){","let nsOM=null;function nsOuv(cle){let o,v,i;if(cle&&nsOM&&nsOM.k==cle)return nsOM;if(cle){")
+r("return{k:cle,c:'ouv',ouv:1,","return nsOM={k:cle,c:'ouv',ouv:1,")
+# le changement d'ecran d'abord, le reste apres
+r("A.s10k={PageDown:av};if(sens){const h=$('.bar h1');h.tabIndex=-1;h.focus({preventScroll:true})}","A.s10k={PageDown:av};if(sens)wait(()=>{const h=$('.bar h1'),a=document.activeElement;if(h&&(!a||a==document.body)){h.tabIndex=-1;h.focus({preventScroll:true})}},calm()?0:300);")
 i=h.rindex('</style>\n<svg width');h=h[:i]+""".sgf{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;margin-top:16px;padding:10px 16px;border-radius:calc(16px*var(--sq,1));background:var(--z1);color:var(--zx);text-align:left}.sgf small{display:block;font-size:14px;line-height:1.35;opacity:.85}.sgf b{display:block;font-size:17px;line-height:1.25;margin-top:2px}.sgf>span:not(.sgi){flex:1;min-width:0}.sgf>i{font-style:normal;opacity:.6}.sgi{width:52px;flex:none}
 """+h[i:]
 open('studio/app.html','w').write(h)
