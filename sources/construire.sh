@@ -98,6 +98,7 @@ python3 studio/reprise-lecon.py
 python3 studio/menaces.py
 python3 studio/dosage.py
 python3 studio/forts.py
+python3 studio/debutant.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
