@@ -1,0 +1,20 @@
+/* ==== finales avancees, fi 3 ==== resultats controles par Stockfish 19 (outils/lecons.js, outils/finales.js) */
+LESS.push(
+{fi:3,t:'La défense de Vancura',d:'Tour contre tour et pion a : tenir la nulle par le côté.',s:[
+{f:'R7/6k1/P4r2/8/8/8/6K1/8 b - - 0 1',x:'Les blancs ont un pion a en sixième, et leur tour est coincée devant lui. Ta tour l\'attaque par le côté, depuis f6. Tant qu\'elle reste sur la sixième rangée, la tour blanche doit garder le pion.',a:[['f6','a6']],h:['a6']},
+{f:'R7/6k1/P7/8/3K4/8/8/5r2 b - - 0 1',x:'Tu as les noirs. Le roi blanc part aider son pion. Où va ta tour ?',q:['Rf6'],ok:'Elle attaque le pion a6. Ton roi reste en g7 ou h7, à l\'abri des échecs qui feraient avancer le pion.',no:'Ta tour doit attaquer le pion tout de suite, par le côté. Regarde la sixième rangée.'},
+{f:'R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1',x:'Le roi blanc défend maintenant son pion. La tour blanche est libre de partir. Réagis tout de suite.',q:['Rf5+'],ok:'Échec par le côté. Le roi blanc n\'a pas d\'abri, et dès qu\'il lâche le pion, ta tour revient en f6.',no:'Il menace de libérer sa tour. Il faut un échec, par le côté.'},
+{f:'R7/6k1/P7/5r2/8/8/6K1/8 b - - 0 1',x:'La règle : tour sur le côté, roi en g7 ou h7. Si le pion arrive en a7, ta tour passe derrière lui, sur la colonne a.',h:['g7','h7']}],
+jeu:{f:'R7/6k1/P4r2/8/8/8/6K1/8 b - - 0 1',b:'tient',n:15,c:'Tiens quinze coups avec les noirs.'}},
+{fi:3,t:'Fous de couleurs opposées',d:'Deux pions de moins, et pourtant la nulle est là.',s:[
+{f:'8/8/3k4/2p5/1pKb4/8/8/3B4 w - - 0 1',x:'Les noirs ont deux pions de plus. Mais ton roi et ton fou sont sur des cases claires, et le fou noir ne marche que sur les cases foncées : il ne pourra jamais les chasser. C\'est un blocus.',h:['c4','d1']},
+{f:'8/8/3k4/2p5/1p1b4/8/2K5/3B4 w - - 0 1',x:'À toi, avec les blancs. Installe ton blocus avant que les pions avancent.',q:['Kd3','Kb3','Be2'],ok:'Ton roi et ton fou vont tenir la case c4. Les pions ne passeront pas.',no:'Les pions avancent et la partie est perdue. Pense aux cases claires devant eux, surtout c4.'},
+{f:'8/8/8/2k1b3/1p1p4/1K6/4B3/8 w - - 0 1',x:'Celui qui attaque veut des pions éloignés l\'un de l\'autre : le roi et le fou qui défendent ne peuvent pas être partout. Celui qui défend veut l\'inverse.',h:['b4','d4']},
+{f:'8/8/3k4/2p5/1pKb4/8/8/3B4 w - - 0 1',x:'La méthode : ne quitte pas les cases du blocus sans raison, et promène ton fou sur la diagonale qui les garde.',a:[['d1','a4'],['a4','e8']]}],
+jeu:{f:'8/8/3k4/2p5/1pKb4/8/8/3B4 w - - 0 1',b:'tient',n:15,c:'Deux pions de moins. Tiens quinze coups.'}},
+{fi:3,t:'Les forteresses',d:'Beaucoup de matériel en moins, mais personne ne peut entrer.',s:[
+{f:'8/8/8/3k4/3q4/5R2/5PK1/8 w - - 0 1',x:'Une dame contre une tour, et pourtant c\'est nulle. Ta tour va et vient entre f3, e3 et g3, toujours défendue par ton roi ou ton pion f2. Le roi noir ne peut pas traverser la troisième rangée.',h:['e3','f3','g3'],a:[['f3','e3'],['f3','g3']]},
+{f:'8/8/3k4/P7/1K6/4B3/8/8 b - - 0 1',x:'Autre forteresse : le mauvais fou. Le pion a doit finir en a8, une case claire, et le fou blanc est sur les cases foncées. Tu as les noirs : où court ton roi ?',q:['Kc7'],ok:'Ton roi arrive en a8 ou b8, et personne ne peut l\'en déloger. Un fou et un pion de moins, mais nulle.',no:'Un pas de travers, et le pion passe. Rejoins le coin a8 au plus vite.',h:['a8']},
+{f:'6k1/8/8/8/3q4/7R/6P1/6K1 w - - 0 1',x:'La dame vient de donner échec. Ton roi bouge, mais ta tour, elle, garde son poste : en e3, elle tomberait sous un mat.',q:['Kh2','Kh1','Kf1'],ok:'La tour h3 reste défendue par le pion g2.',no:'La tour doit rester en h3, défendue par le pion. Bouge ton roi.'},
+{f:'8/8/8/3k4/3q4/5R2/5PK1/8 w - - 0 1',x:'La méthode : garde la tour défendue, garde ton roi près de ton pion, et attends. Un moteur peut afficher un gros avantage pour les noirs : il n\'y a rien à gagner.'}],
+jeu:{f:'8/8/8/3k4/3q4/5R2/5PK1/8 w - - 0 1',b:'tient',n:15,g:'r',c:'Tour et pion contre dame. Tiens quinze coups.'}});

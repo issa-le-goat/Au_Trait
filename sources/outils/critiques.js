@@ -1,0 +1,9 @@
+/* Verifie studio/critiques.json : positions calmes, analyse jouable et rangee, idees calculees sans trou. node outils/critiques.js (depuis sources/). Avec « sf », Stockfish 10 rejuge chaque position */
+const fs=require('fs'),h=fs.readFileSync('studio/app.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('chess.js'));
+const M=(a,b)=>{const i=h.indexOf(a);if(i<0)throw a;return h.slice(i,h.indexOf(b,i)+b.length)};
+const X=eval('(()=>{'+"const F='abcdefgh',fr=x=>x;"+M('const xy=','\n')+M('const PN={','k:100};')+M('function hits(','return o}')+M('const ALL=','\n')+M('const by=','\n')+M('const PUNE=','L[L.length-1],').slice(0,-1)+';const '+M("EPL={",'},').slice(0,-1)+';'+M('const CRI=','\n')+'const '+M('crIdee=(f,u,pv)','/*FIN*/')+M('clCompare=','/*FIN*/').replace(/^/,'const ')+';return{CRI,crIdee,clCompare}})()');
+let ko=0,n=0;const ok=(t,c,x='')=>{n++;if(!c){ko++;console.log('RATE',t,x)}},vus=new Set(),P={};
+for(const[id,f,l,A]of X.CRI){const g=new Chess();ok(id+' position',g.load(f)!==false&&!g.in_check()&&!vus.has(id));vus.add(id);ok(id+' dernier coup',!!g.get(l.slice(2,4))&&!g.get(l.slice(0,2)));ok(id+' calme',Math.abs(A[0][0])<=120);ok(id+' huit coups ranges',A.length==8&&A.every((a,i)=>!i||a[0]<=A[i-1][0]),A.map(a=>a[0]).join());
+ for(const[s,pv]of A){const k=new Chess(f);ok(id+' suite '+pv[0],pv.every(u=>k.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]})));const[t,x]=X.crIdee(f,pv[0],pv);ok(id+' idee',!/undefined|null|NaN/.test(t+x),x);P[t]=(P[t]||0)+1}}
+const S=['a','b','c','d','e'];for(const[L,t,i]of[[S,'ok',5],[S.slice(0,3),'court',3],[['x'],'moi',0],[['a','x'],'def',1],[[...S,'f'],'ok',5]]){const r=X.clCompare(L,S);ok('comparaison '+t,r.t==t&&r.i==i,JSON.stringify(r))}
+console.log(X.CRI.length,'positions,',n,'contrôles,',ko,'ratés',JSON.stringify(P));process.exit(ko?1:0);

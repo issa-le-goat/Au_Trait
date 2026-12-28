@@ -42,15 +42,19 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **En prise ?** : trouve les pièces attaquées ou sans défenseur, puis un coup sûr. Séries de 10, 116 positions, de plus en plus dur. `cd sources && node outils/enprise.js` les contrôle
 - **Mon répertoire** : une ouverture avec les Blancs, une contre 1.e4, une contre 1.d4. Tes révisions commencent par elles
 - **S'il ne suit pas la ligne** : pour presque chaque variante, les coups adverses les plus joués et ta réponse. Compté sur 6 236 parties Lichess sous 1450 Elo de moyenne, réponses vérifiées avec Stockfish 19. `cd sources && node outils/ecarts.js` les contrôle
-- **Finales à connaître** : l'opposition, le carré du pion, Lucena et Philidor, chacune finie par une position à jouer contre le moteur. `cd sources && node outils/finales.js`
+- **Menaces adverses** : son dernier coup se joue, tu désignes ce qu'il menace, puis tu trouves une parade. 60 positions de parties entre 800 et 1500, toutes les bonnes parades acceptées. `cd sources && node outils/menaces.js` les contrôle
+- **Une question avant une gaffe** : contre les bots, Kavi t'arrête une fois et demande « Que menace son dernier coup ? », sans donner le coup. Se coupe dans les paramètres
+- **Finales à jouer** : opposition, carré du pion, Lucena, Philidor, tour derrière le pion, roi coupé, tour active, Vancura, fous de couleurs opposées, forteresses. Chacune finit par une position contre Stockfish, et une position ratée revient dans les révisions. `cd sources && node outils/finales.js`
+- **Pour les 1800 et plus** : Calcul (toute la variante, défenses comprises, avant la réponse), Position critique (60 positions calmes, un plan ou trois coups candidats, puis l'analyse), bilan des parties importées par moment et par type d'erreur, affichage sobre. `cd sources && node outils/critiques.js`
+- **Niveau en problèmes** : il sert à choisir tes exercices. Ce n'est pas un classement Chess.com, Lichess ou FIDE
 - **Ouvertures** : 75 variantes, avec l'idée derrière chaque coup
-- **Problèmes** : 2 067 positions, choisies selon ton niveau
+- **Problèmes** : 2 667 positions, choisies selon ton niveau
 - **Bilan de tes vraies parties** : touche une partie, chaque coup est noté et expliqué sur l'appareil, les gaffes sont marquées, et tu peux rejouer le moment
 - **Non-stop** : les problèmes s'enchaînent au doigt, sans fenêtre au milieu : coffrets et succès attendent « Terminer ». Toutes les six positions, une carte différente : une de tes gaffes, une ouverture ou la Course. Les dix premiers problèmes, une erreur coûte 10 points au plus. La difficulté monte et descend avec toi, et on y croise tes ouvertures, des pièges, des révisions et des types rares
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, un Elo estimé pour chacun (mesures dans `sources/outils/elo-bots.txt`), une pendule facultative (5, 10 ou 15 + 10) et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
-- **Leçons** : 20 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie la légalité, les coups avec Stockfish, le matériel annoncé et les pièces nommées
+- **Leçons** : 27 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie la légalité, les coups avec Stockfish, le matériel annoncé et les pièces nommées
 - **Tes gaffes** : tes erreurs reviennent en exercices
 - **Duel entre potes** : un lien, les cinq mêmes problèmes, sans compte
 - **Mes progrès** : ta courbe, ce que tu retiens, et quoi travailler
@@ -107,7 +111,7 @@ bash construire.sh
 
 Il faut Python 3 et Node. Le dossier `sources/site/` contient ce qui rend l'appli installable. `sources/studio/logo.py`, qui refait les images du logo, demande en plus `fonttools` et la police Gabarito.
 
-Pour ajouter des problèmes faciles depuis la base ouverte de Lichess : `python3 outils/ajouter_faciles.py lichess_db_puzzle.csv 200`, puis `cd sources && node outils/verifier.js` (il faut `pip install chess`). La deuxième liste, `problemes-2.json`, vient de `outils/types_problemes.py`, `pats.py`, `pats_roi.py`, `celebres2.py`, réunis par `assembler.py` : chaque coup y est contrôlé par Stockfish. Les défis tirent dans `studio/duels.json`, qui ne doit pas changer : sinon les anciens codes donneraient d'autres problèmes.
+Pour ajouter des problèmes faciles depuis la base ouverte de Lichess : `python3 outils/ajouter_faciles.py lichess_db_puzzle.csv 200 400 800` (nombre, niveau min, niveau max), puis `python3 outils/courts.py`, `textes_humains.py` et `raisons.py`, enfin `cd sources && node outils/verifier.js` (il faut `pip install chess`). La deuxième liste, `problemes-2.json`, vient de `outils/types_problemes.py`, `pats.py`, `pats_roi.py`, `celebres2.py`, réunis par `assembler.py` : chaque coup y est contrôlé par Stockfish. Les défis tirent dans `studio/duels.json`, qui ne doit pas changer : sinon les anciens codes donneraient d'autres problèmes.
 
 `cd sources && node outils/express.js verif` contrôle les positions du duel express, `cd sources && node outils/adversaire.js` simule 1 000 parties par profil.
 
