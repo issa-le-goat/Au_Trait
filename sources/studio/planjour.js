@@ -1,0 +1,21 @@
+/* ==== le plan du jour ==== dix minutes : 3 de mes erreurs, 5 problemes sur ma faiblesse principale, 1 revision d'ouverture. Chaque ligne dit pourquoi */
+const pjNom=c=>(CATS.find(x=>x[0]==c)||['','Problèmes'])[1],
+/* la faiblesse : d'abord mes vraies parties, puis les themes que je rate, puis « En prise ? » */
+pjFaible=()=>{const n={},I=P.imp&&!P.imp.demo?P.imp.g.flatMap(g=>g.bl.map(b=>b.c)):[],L=I.length>1?I:ERR().filter(e=>!e.dm).map(e=>e.c),fois=k=>`${k} fois`;for(const c of L)if(TH[c])n[c]=(n[c]||0)+1;const k=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];
+ if(k&&n[k]>1)return{c:TH[k][0],p:`${k} : ${fois(n[k])} dans tes parties.`};
+ const G=GL(),O=gouScores(G,gMin(),GOI),w=GOI.filter(c=>O[c]&&O[c].n>=4&&O[c].r<=.65).sort((a,b)=>O[a].r-O[b].r)[0];if(w){const T=G.filter(x=>x[1]==w&&'rie'.includes(x[2])),s=T.filter(x=>x[2]=='r').length;return{c:w,p:`Le thème que tu rates le plus : ${s} réussi${s>1?'s':''} sur ${T.length}.`}}
+ if(k)return{c:TH[k][0],p:`${k}, dans une de tes parties.`};
+ return EL()>1200?{c:'avantage',p:'Je ne connais pas encore ton point faible. On commence par gagner des pièces.'}:{c:'prise',p:'Je ne connais pas encore ton point faible. On commence par les pièces sans défense.'}},
+pjErr=()=>{const S=SR(),d=e=>(S['e:'+e.i]||{d:9e15}).d;return ERR().slice().sort((a,b)=>(a.dm?1:0)-(b.dm?1:0)||d(a)-d(b)).slice(0,3)},
+pjOuv=()=>{const S=SR(),n=Date.now(),toutes=OPENINGS.flatMap(o=>o.vars.map((_,i)=>o.id+'-'+i)),du=toutes.filter(k=>S['o:'+k]&&S['o:'+k].d<=n).sort((a,b)=>S['o:'+a].d-S['o:'+b].d)[0];if(du)return{k:du,p:'C\'est le jour de la revoir.'};
+ const co=toutes.find(k=>P.o[k]==1);if(co)return{k:co,p:'Commencée, pas encore sue par cœur.'};
+ const nv=[...ORD[P.lvl||0]].flatMap(id=>OPENINGS.find(o=>o.id==id).vars.map((_,i)=>id+'-'+i)).find(k=>!P.o[k]);if(nv)return{k:nv,p:'La prochaine à découvrir.'};const k=toutes.slice().sort((a,b)=>(S['o:'+a]||{d:0}).d-(S['o:'+b]||{d:0}).d)[0];return{k,p:'Tu la sais. Un rappel pour la garder.'}},
+pjFais=()=>{const l=pjErr().map(e=>({t:'e',k:e.i})),f=pjFaible(),v=EL()-80,Q=inC(f.c).filter(p=>p.mv&&p.start&&!p.soft),L=Q.filter(p=>!P.p[p.k]),R=(L.length>4?L:Q).sort((a,b)=>Math.abs(prt(a)-v)-Math.abs(prt(b)-v)).slice(0,14);for(let i=R.length;i>1;){const j=Math.random()*i--|0;[R[i],R[j]]=[R[j],R[i]]}
+ l.push(...R.slice(0,5).sort((a,b)=>prt(a)-prt(b)).map(p=>({t:'pb',k:p.k})));const o=pjOuv();l.push({t:'ouv',k:o.k,m:P.o[o.k]?'test':'learn'});return l},
+/* la carte : ce qui m'attend, et pourquoi. En cours : ce qui reste */
+pjCarte=()=>{const S=seOk()?P.sea:null,fait=S&&S.f,cours=S&&!S.f,nb=(...t)=>S.l.filter(s=>t.includes(s.t)).length,ok=(...t)=>S.l.filter((s,i)=>t.includes(s.t)&&S.r[i]!==undefined).length;
+ if(fait)return`<section class="pj fini" aria-label="Plan du jour"><h2>Plan du jour : fait.</h2><button class="act sec2" id="sea" data-go="seance">Voir mon bilan</button></section>`;
+ const E=pjErr(),f=pjFaible(),o=cours?(s=>s?{k:s.k,p:''}:null)(S.l.find(s=>s.t=='ouv')):pjOuv(),O=o&&seOp(o.k),nomO=O?O.vars[+o.k.slice(o.k.lastIndexOf('-')+1)].name:'',s=n=>n>1?'s':'',L=[];
+ if(cours){const e=nb('e'),p=nb('pb'),a=nb('dec','o','p');if(a)L.push(['Révisions',`${ok('dec','o','p')} sur ${a}`,ok('dec','o','p')==a]);if(e)L.push(['Mes erreurs',`${ok('e')} sur ${e}`,ok('e')==e]);if(p)L.push([S.c?pjNom(S.c):'Problèmes',`${ok('pb')} sur ${p}`,ok('pb')==p]);if(O)L.push([nomO,O.name,ok('ouv')==1])}
+ else{L.push(E.length?[`${E.length} de tes erreurs`,E.some(e=>e.dm)?'Prises dans les parties de démonstration.':'Les plus anciennes à revoir.']:['Tes erreurs','Aucune pour l\'instant. Ajoute tes parties pour en trouver.','importer']);L.push([`5 problèmes : ${pjNom(f.c).toLowerCase()}`,f.p]);if(O)L.push([`1 ouverture : ${nomO}`,`${O.name}. ${o.p}`])}
+ return`<section class="pj" aria-label="Plan du jour"><h2>Ton plan du jour</h2><p>${cours?`Étape ${Math.min(S.l.length,S.i+1+(S.r[S.i]!==undefined?1:0))} sur ${S.l.length}.`:'Environ 10 minutes.'}</p><ol>${L.map(([t,p,x])=>`<li${x===true?' class="ok"':''}><b>${esc(t)}</b><small>${esc(p)}${x===true?' Fait.':''}</small>${x=='importer'?'<button data-go="importer">Mes parties</button>':''}</li>`).join('')}</ol><button class="act sec2" id="sea" data-go="seance">${cours?'Reprendre':'Commencer'}</button></section>`};
