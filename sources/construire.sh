@@ -105,6 +105,7 @@ python3 studio/longues.py
 python3 studio/rangees.py
 python3 studio/journee.py
 python3 studio/accueil4.py
+python3 studio/revanche.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
