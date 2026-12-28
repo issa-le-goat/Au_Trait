@@ -34,7 +34,8 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Trois couleurs suffisent** : `--c60` (fond), `--c30` (cartes), `--c10` (action) : chaque palette a sa version sombre et sa version claire, dans `sources/couleurs.css`. Tout le reste en est un mélange
 - **Des couleurs qui ont un sens** : l'accent montre où appuyer, une autre couleur est réservée aux réussites
 - **Ma série** : une tour qui monte d'un étage par jour joué, avec des jours de repos qui ne cassent rien
-- **Moins de texte** : une phrase, et le reste derrière « Pourquoi ? » ; réglage « Explications » dans les paramètres
+- **Moins de texte** : une phrase, et le reste derrière « Pourquoi ? » ; réglage « Explications » dans les paramètres et pendant la partie
+- **Un seul juge** : Stockfish note tes coups pendant la partie, et le bilan lit les mêmes notes. Une perte d'environ un pion ou plus est toujours signalée. `node outils/juge.js` et `node outils/consequence.js`, depuis `sources/`
 - **Mes rappels** : deux semaines de rendez-vous dans l'agenda du joueur, un message différent à chaque fois ; rien n'est envoyé
 - **Le déclic** : une position, l'idée, une autre position. En trois minutes, on voit ce qu'on vient d'apprendre
 - **Le plan du jour** : dix minutes sur l'accueil, avec trois de tes erreurs, cinq problèmes sur ta faiblesse principale et une ouverture. Chaque ligne dit pourquoi
@@ -49,7 +50,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Pour les avancés** : schémas de pensée, coups brillants, zugzwang, sous-promotions, huit coups et plus, sauvetages par le pat
 - **Jouer** : 13 adversaires, de Pépin à Stockfish, un Elo estimé pour chacun, une pendule facultative (5, 10 ou 15 + 10) et un coach qui explique les coups
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
-- **Leçons** : quoi faire après l'ouverture, et comment mater
+- **Leçons** : 20 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie chaque coup accepté avec Stockfish
 - **Tes gaffes** : tes erreurs reviennent en exercices
 - **Duel entre potes** : un lien, les cinq mêmes problèmes, sans compte
 - **Mes progrès** : ta courbe, ce que tu retiens, et quoi travailler
