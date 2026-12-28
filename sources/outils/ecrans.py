@@ -113,5 +113,22 @@ def p8():
             ok('trois positions, puis retour',g.evaluate('location.hash')=='#jour' and 'fait' in txt(g))
         ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(9)
+def p9():
+    g=ouvre(bc='w',txt='l');va(g,'jouer');g.locator('#sfc button',has_text='Oui').click();ok('sans pendule choisie : 10 minutes','10 minutes' in g.locator('#sfd').inner_text());g.locator('[data-bot=roque]').click();g.wait_for_timeout(1500);G=g.evaluate('X.P.game');ok('partie sans filet, avec pendule',G.get('sf')==1 and G['pd']['b']==600000,G.get('pd'))
+    ok('seulement Abandonner',g.locator('#ctl button').all_inner_texts()==['Abandonner']);ok('la pendule est là',g.locator('.pdb').count()==1)
+    vu=[]
+    for a,b in(('e2','e4'),('d1','h5'),('h5','f7')):
+        if not g.evaluate("([a,b])=>{const c=new X.Chess();X.P.game.m.forEach(m=>c.move(m));return c.moves({verbose:true}).some(m=>m.from==a&&m.to==b)}",[a,b]):break
+        n=g.evaluate('X.P.game.m.length');joue(g,a,b)
+        try:g.wait_for_function('n=>!X.P.game||X.P.game.m.length>n+1',arg=n,timeout=20000)
+        except Exception:pass
+        g.wait_for_timeout(1200);vu.append(re.sub(r'\s+',' ',g.locator('#panel').inner_text()))
+    ok('Kavi se tait, même sur une gaffe',len(vu)>1 and not any(re.search('Gaffe|Erreur|Imprécision|Mieux|Excellent|Bon coup|Théorie|Pourquoi|Explications|Tu perds|puis décide',x) for x in vu),vu)
+    ok('l\'erreur est gardée pour le bilan',g.evaluate('(X.P.err||[]).length')>=(1 if len(vu)>2 else 0));ok('sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();M='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5 Bb6 Qa3 Nc2+ Ke2 Nxa3 Nxa3 e4 Nd4 Bg4+'.split();partie(g,'roque',M,sf=1,pd={'b':600000,'i':0,'t':{'w':500000,'b':500000}});g.locator('#ctl button').click();g.wait_for_timeout(200);g.locator('#ctl button').click();t=attend(g,'apprend|disponible',40000);ok('le bilan s\'ouvre à la fin','Ce que cette partie apprend' in t and g.locator('.bic').count()==1,t[:160]);
+    g.locator('#ctl button',has_text='Revanche').click();g.wait_for_timeout(800);ok('la revanche reste sans filet',g.evaluate('X.P.game.sf')==1);g.close()
+    g=ouvre();partie(g,'roque',['e4','e5']);ok('une partie normale garde ses aides',g.locator('#ctl button').all_inner_texts()==['Reprendre','Indice','Abandonner']);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
