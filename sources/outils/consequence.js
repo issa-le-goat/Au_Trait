@@ -12,7 +12,7 @@ ok('fourchette royale','4k3/8/8/8/1n6/8/6P1/R3K3 w - - 0 30|g3','Nc2+',/Fourchet
 ok('mat','f3 e5 g4','Qh4#',/te mate tout de suite avec Qh4#/,29999);
 ok('fou enfermé','e4 e5 Bb5 c6 Bf1 Nf6 g3 d5 d3','Bg4',/L'autre répond|enferme|attaqué/,90);
 ok('pion donné devant le roi','r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7|g4','Bxg4',/sans défense|attaqué|défenseurs/);
-ok('roi exposé 2','r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N1P/PPP2PP1/R1BQ1RK1 w - - 0 7|g3','Bh5',/protégeait ton roi/);
+ok('roi exposé 2','r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7|g3','Bh3',/protégeait ton roi/);
 ok('retard','e4 e5 Qh5 Nc6 Bc4 Nf6 Qh4','d5',/cavaliers et fous n'ont pas encore bougé/);
 ok('coup raté','rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3|a3','dxe4',/pion|prendre/,150,'Nxe5');
 process.exit(ko?1:0);
