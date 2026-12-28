@@ -46,13 +46,13 @@ def p3():
     import random
     HAS="Math.random=()=>window.AL??.01;"
     def pose(coup,**k):
-        g=ouvre(**k);g.evaluate(HAS);partie(g,'roque',['e4','e5','Nf3','Nc6','Nc3','Nf6']);joue(g,*coup);return g,attend(g,'puis décide|Tu perds|perds ton|Matériel égal.*Explications')
-    g,t=pose(('f3','h4'));t=attend(g,'puis décide');ok('coup qui met en danger',"peut-il prendre" in t or 'dernier coup' in t,t[:80]);ok('la même consigne',t.split('Tu allais jouer')[-1].split('.',1)[-1].startswith(' Vérifie, puis décide'),t[:120]);g.close()
-    g,t=pose(('d2','d4'));t=attend(g,'puis décide');ok('avant un bon coup',"Après ce coup, que peut-il prendre" in t and not re.search('bon|mauvais|gaffe|erreur',t.split('Ne plus')[0],re.I),t[:120])
-    B=g.locator('#ctl button').all_inner_texts();ok('deux choix égaux',B==['Changer de coup','Garder mon coup'] and g.locator('#ctl .pri').count()==0,B)
+        g=ouvre(**k);g.evaluate(HAS);partie(g,'roque',['e4','e5','Nf3','Nc6','Nc3','Nf6']);joue(g,*coup);return g,attend(g,'Ton coup :|Tu perds|perds ton|Matériel égal.*Explications')
+    g,t=pose(('f3','h4'));t=attend(g,'Ton coup :');ok('coup qui met en danger','peut prendre après ce coup' in t,t[:80]);g.close()
+    g,t=pose(('d2','d4'));t=attend(g,'Ton coup :');ok('avant un bon coup','peut prendre après ce coup' in t and not re.search('bon|mauvais|gaffe|erreur',t.split('Ne plus')[0],re.I),t[:120])
+    B=g.locator('#ctl button').all_inner_texts();ok('deux choix égaux',B==['Changer','Garder'] and g.locator('#ctl .pri').count()==0,B)
     g.locator('#ctl button',has_text='Garder').click();t=attend(g,'tient');ok('retour après la décision','Bien vérifié' in t,t[:80]);q=g.evaluate('X.P.qn');ok('compté comme bien répondu',q=={'b':0,'g':1,'k':1},q);ok('sans erreur',not g.er,g.er[:1]);g.close()
     g=ouvre();g.evaluate(HAS);partie(g,'roque',['e4','e5','Bc4','Nc6','Qh5']);g.close()
-    g=ouvre();g.evaluate(HAS);g.evaluate("X.P.game={b:'roque',me:'b',m:['e4','e5','Bc4','Nc6','Qh5']};X.save()");va(g,'partie',1500);joue(g,'g8','f6');t=attend(g,'puis décide');ok('vraie menace : le mat du berger','Que menace son dernier coup' in t,t[:80]);g.locator('#ctl button',has_text='Changer').click();g.wait_for_timeout(300);ok('changer rend la main',g.evaluate('X.P.game.m.length')==5 and g.evaluate('X.P.qn.k')==1);g.close()
+    g=ouvre();g.evaluate(HAS);g.evaluate("X.P.game={b:'roque',me:'b',m:['e4','e5','Bc4','Nc6','Qh5']};X.save()");va(g,'partie',1500);joue(g,'g8','f6');t=attend(g,'Ton coup :');ok('vraie menace : le mat du berger','Que menace son dernier coup' in t,t[:80]);g.locator('#ctl button',has_text='Changer').click();g.wait_for_timeout(300);ok('changer rend la main',g.evaluate('X.P.game.m.length')==5 and g.evaluate('X.P.qn.k')==1);g.close()
 
 @point(4)
 def p4():
@@ -149,6 +149,13 @@ def p102():
         for m in g.evaluate('M'):joue(g,*m);g.wait_for_timeout(1000)
         g.wait_for_timeout(3000);ok('position du jour : l\'explication reste lisible',g.evaluate('X.P.xp')>xp and g.locator('.unl').count()==0,g.locator('#jbt').inner_text());va(g,'problemes',4000);ok('  ouvert ensuite',g.locator('.unl').count()==1)
     g.close()
+
+@point(103)
+def p103():
+    for w,h in((320,568),(360,640),(390,844),(1366,768)):
+        g=ouvre(w,h,lvl=0);g.evaluate("Math.random=()=>.01");partie(g,'kavi',['e4','e5']);joue(g,'e1','e2');t=attend(g,'Ton coup :')
+        R=g.evaluate("""()=>{const p=document.querySelector('#panel').getBoundingClientRect(),v=q=>{const b=document.querySelector(q).getBoundingClientRect();return b.top>=p.top-1&&b.bottom<=Math.min(p.bottom,innerHeight)+1&&b.height>0},B=[...document.querySelectorAll('#ctl button')].map(b=>b.getBoundingClientRect());return{q:v('#panel .s10t'),c:v('#panel .say'),h:Math.min(...B.map(b=>b.height)),cote:B[0].top==B[1].top,large:document.documentElement.scrollWidth<=innerWidth,b:document.querySelector('#board').offsetWidth}}""")
+        ok(f'{w} x {h} : question et coup lisibles sans défiler',R['q'] and R['c'] and R['h']>=44 and R['cote'] and R['large'],R);g.screenshot(path=os.environ.get('CAP','/tmp')+f'/q{w}.png');b0=R['b'];g.locator('#ctl button',has_text='Changer').click();g.wait_for_timeout(300);ok('  l\'échiquier reprend sa taille',g.evaluate("!document.querySelector('#play').classList.contains('qz')"));ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
