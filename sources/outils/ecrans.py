@@ -71,5 +71,19 @@ def p5():
     partie(g,'roque',M);g.wait_for_timeout(800);g.locator('#ctl button',has_text='Abandonner').click();g.wait_for_timeout(200);g.locator('#ctl button',has_text='Sûr').click();t=attend(g,'apprend|disponible|basculé',40000)
     ok('le bilan donne l\'habitude','Ce que cette partie apprend : Avant de bouger ta dame, vérifie quelles pièces peuvent l\'attaquer.' in t,t[:330]);ok('sans erreur',not g.er,g.er[:1]);g.close()
 
+def faux(g,p):
+    m=g.evaluate("p=>{const c=new X.Chess(p.f),s=c.moves({verbose:true}).find(m=>!(m.from==p.a&&m.to==p.b)&&!/[#=]/.test(m.san));return[s.from,s.to]}",p);joue(g,*m)
+PB="k=>{const p=X.ev('PUZZLES').find(p=>p.k==k)||X.ev('nsDe')(k),c=new X.Chess(p.start),m=X.ev('mk')(c,p.mv[0][0]);return{k:p.k,i:p.i,f:p.start,a:m.from,b:m.to}}"
+@point(6)
+def p6():
+    def verifie(g,k,x0,nom):
+        q=g.evaluate("k=>({xp:X.P.xp,fait:!!X.P.p[k],rev:!!(X.P.sr||{})['p:'+k],jour:(X.P.day||{}).p||0})",k);ok(nom+' : pas d\'XP',q['xp']==x0,q['xp']-x0);ok(nom+' : pas compté réussi',not q['fait'] and not q['jour']);ok(nom+' : dans les révisions',q['rev'])
+    g=ouvre();g.wait_for_function("X.ev('ready')");k=g.evaluate("X.ev('PUZZLES').find(p=>p.r&&p.c=='fourchettes'&&p.mv.length==3&&!p.alt).k");p=g.evaluate(PB,k);va(g,'p-%d'%p['i']);x0=g.evaluate('X.P.xp');faux(g,p);g.wait_for_timeout(500);g.locator('#ctl button',has_text='Voir la solution').click();t=attend(g,'La solution|Résolu');ok('page problème : titre','La solution' in t and 'Résolu' not in t,t[:80]);verifie(g,k,x0,'page problème')
+    g.locator('#ctl button',has_text='Recommencer').click();g.wait_for_timeout(500);e0=g.evaluate("X.ev('EL')()")
+    g.evaluate("k=>{const p=X.ev('PUZZLES').find(p=>p.k==k);window.M=[];const c=new X.Chess(p.start);p.mv.forEach((m,i)=>{const v=X.ev('mk')(c,m[0]);if(i%2==0)M.push([v.from,v.to])})}",k)
+    for m in g.evaluate('M'):joue(g,*m);g.wait_for_timeout(1300)
+    ok('refait seul ensuite : compté, 2 XP, niveau inchangé',g.evaluate("k=>!!X.P.p[k]",k) and g.evaluate('X.P.xp')==x0+2 and g.evaluate("X.ev('EL')()")==e0,g.evaluate('X.P.xp')-x0);ok('sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();g.wait_for_function("X.ev('ready')");va(g,'nonstop',1500);k=g.evaluate('X.P.ns.k');p=g.evaluate(PB,k);x0=g.evaluate('X.P.xp');faux(g,p);g.wait_for_timeout(600);g.locator('[data-rf="1"]').first.click();t=attend(g,'était la solution|Pourquoi');ok('Non-stop : phrase','solution' in t,t[:100]);verifie(g,k,x0,'Non-stop');ok('sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
