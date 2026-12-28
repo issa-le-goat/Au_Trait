@@ -65,5 +65,11 @@ def p4():
     print('    ',*S,sep='\n     ');ok('deux ou trois coups montrés, puis la règle',3<=len(S)<=4 and S[0].startswith('Sa réponse') and S[-1].startswith('À retenir'),len(S));ok('le résumé n\'est pas répété',not any('perds ton cavalier' in x or 'perds' in x for x in S));ok('la règle parle du cavalier','Avant de poser ton cavalier' in S[-1],S[-1])
     g.locator('#ctl .pri').click();g.wait_for_timeout(600);ok('retour à la partie, le bot a joué',g.evaluate('X.P.game.m.length')==6 and g.locator('#ctl button',has_text='Reprendre').count()==1);ok('sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(5)
+def p5():
+    g=ouvre();M='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5 Bb6 Qa3 Nc2+ Ke2 Nxa3 Nxa3 e4 Nd4 Bg4+'.split()
+    partie(g,'roque',M);g.wait_for_timeout(800);g.locator('#ctl button',has_text='Abandonner').click();g.wait_for_timeout(200);g.locator('#ctl button',has_text='Sûr').click();t=attend(g,'apprend|disponible|basculé',40000)
+    ok('le bilan donne l\'habitude','Ce que cette partie apprend : Avant de bouger ta dame, vérifie quelles pièces peuvent l\'attaquer.' in t,t[:330]);ok('sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

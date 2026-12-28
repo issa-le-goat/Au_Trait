@@ -9,5 +9,7 @@ T('cavalier donné','e4 e5 Nf3 Nc6 Ng5','Qxg5',/Avant de poser ton cavalier/);
 T('prise qui perd','e4 e5 Qh5 Nc6 Qxf7+','Kxf7',/Avant de prendre avec ta dame/);
 T('mat du fou','f3 e5 g4','Qh4#',/sa dame peut donner échec/,29999);
 T('mat du berger','e4 e5 Bc4 Nc6 Qh5 Nf6','Qxf7#',/sa dame peut donner échec/,29999);
-/*BILAN*/
+/* le bilan d'une partie perdue : l'habitude, puis le coup */
+{const E=[...Array(20)].map((_,i)=>({i,c:i%2?'b':'w',s:i<11?30:-500,b:'x',m:i==10?'y':'x'})),h='Avant de bouger ta dame, vérifie quelles pièces peuvent l\'attaquer.',t=X.biPhrase(E,'w','l','mat',null,{i:10,b:'Nf3'},null,'Kavi',x=>x,x=>x,h);ok('bilan',t.includes('Ce que cette partie apprend : '+h)&&/coup 6/.test(t),t);
+ const u=X.biPhrase(E.map(e=>({...e,s:e.i<4?30:e.s})),'w','l','mat',null,{i:2,b:'Nf3'},null,'Kavi',x=>x,x=>x,h);ok('bilan, erreur au début',u.includes('Ce que cette partie apprend : '+h),u)}
 process.exit(ko?1:0);
