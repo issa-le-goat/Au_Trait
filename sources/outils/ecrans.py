@@ -130,5 +130,11 @@ def p9():
     g.locator('#ctl button',has_text='Revanche').click();g.wait_for_timeout(800);ok('la revanche reste sans filet',g.evaluate('X.P.game.sf')==1);g.close()
     g=ouvre();partie(g,'roque',['e4','e5']);ok('une partie normale garde ses aides',g.locator('#ctl button').all_inner_texts()==['Reprendre','Indice','Abandonner']);g.close()
 
+P1='e4 c6 Ke2 Nf6 e5 Nd5 c3 d6 d4 dxe5 c4 Nf4+ Kf3 c5 d5 Nc6 Bxf4 Nd4+ Ke4 Bf5+ Ke3 Nc2+ Kd2 exf4 Nc3 Nxa1 Ne4 Bxe4 Qxa1 e6 f3 Qa5+ Kd1 Bg6 d6 Qb6 d7+ Kxd7 Ne2 Bd6 Nc3 Be5 Kc1 Rhf8'.split()
+@point(101)
+def p101():
+    g=ouvre(qm=0,lvl=1);partie(g,'kavi',P1);joue(g,'a1','b1');t=attend(g,'Gaffe|Erreur|Imprécision');ok('coach : 23.Db1 est une gaffe','Gaffe' in t and 'ta dame' in t,t[:120]);ok('dans les révisions',g.evaluate("X.P.err.some(e=>e.y=='Qb1')"));ok('sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre(lvl=1);R=g.evaluate("async m=>{const R=await X.ev('analyse')([{m,me:'w',r:'p',o:'Bob',d:'2026-12-20',id:'c1x'}],()=>{});return R[0].bl.map(b=>[b.k,b.c])}",' '.join(P1+['Qb1','Bxb1','Kxb1']));ok('Mes parties : la dame laissée est comptée',[44,'Pièce laissée en prise'] in R,R);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
