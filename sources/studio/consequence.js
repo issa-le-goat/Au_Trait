@@ -1,34 +1,65 @@
 /* ==== ce qu'un mauvais coup coute, en une phrase ==== regles pures, testees par outils/consequence.js
    f : position avant, san : mon coup, rep : la reponse du moteur ({from, to, san}), ap : note apres, vue de l'autre, mieux : le coup conseille.
-   Chaque phrase se lit sur l'echiquier ou vient du moteur. Sinon, on montre la reponse adverse */
+   o.grave : erreur ou gaffe. On dit alors d'abord la perte concrete, et jamais le developpement. o.pv : la suite du moteur apres mon coup, o.pv0 : sa suite sans mon coup, en coups ecrits.
+   Chaque phrase se lit sur l'echiquier ou vient du moteur. Sinon, on montre la reponse adverse. cause() rend {k : le genre, t : la phrase, s : la case de la piece perdue} */
 const csQui=t=>/[rq]/.test(t),csCap=t=>t[0].toUpperCase()+t.slice(1),
 /* la meme position, au tour de c */
 csTour=(g,c)=>{const p=g.fen().split(' ');if(p[1]!=c){p[1]=c;p[3]='-'}const h=new Chess();return h.load(p.join(' '))?h:null},
 /* combien de coups a la piece posee en s */
 csMob=(g,s,c)=>{const h=csTour(g,c);return h?h.moves({verbose:true}).filter(m=>m.from==s).length:0},
-csListe=L=>enSuite(L);
-function consequence(f,san,rep,ap,mieux){const g0=new Chess(f),g=new Chess(f),m=g.move(san);if(!m||g.game_over())return'';const c=m.color,e=c=='w'?'b':'w',r=rep?new Chess(g.fen()).move({from:rep.from,to:rep.to,promotion:rep.promotion||'q'}):null,R=r?` après <b>${fr(r.san)}</b>`:'',tot=ALL.filter(s=>g.get(s)).length,ply=(+f.split(' ')[5]-1)*2+(c=='b'?1:0),at=s=>PM[g.get(s).type]+' en '+s;
+csListe=L=>enSuite(L),
+/* une liste de pieces, comptee : « un fou et deux pions » */
+csDes=L=>{const n={};L.forEach(k=>n[k]=(n[k]||0)+1);return enSuite(Object.keys(n).map(k=>n[k]>1?`${['','','deux','trois','quatre'][n[k]]||n[k]} ${PUNE[k].slice(PUNE[k].indexOf(' ')+1)}s`.replace('chevals','chevaux'):PUNE[k]))},
+csPer=x=>{const n=x.p.filter(k=>k=='p').length,d=x.p.filter(k=>k!='p').map(k=>PM[k]);if(n)d.push(n>1?csDes(Array(n).fill('p')):x.p.length>1?PUNE.p:'un pion');return`Tu perds ${enSuite(d)}${x.c.length?` contre ${csDes(x.c)}`:''}.`},
+/* si c'etait a e de jouer, combien gagnerait-il au mieux par des prises sur une case ? les pieces visees d'abord */
+csPrend=(g,e)=>{const h=csTour(g,e);if(!h||h.in_check()&&g.turn()!=e)return[0,''];let b=[0,''];for(const s of new Set(h.moves({verbose:true}).filter(m=>m.captured).map(m=>m.to))){const v=echange(h,s)[0];if(v>b[0])b=[v,s]}return b},
+/* h : c'est a moi, et certaines de mes pieces sont attaquees. On essaie tous mes coups, et l'echec qui attaque encore la piece.
+   {p : case} si une piece n'a plus de sortie, {d : [case, case]} si je ne peux pas en sauver deux, sinon null */
+csPiege=(h,c)=>{const e=c=='w'?'b':'w',V=x=>PVV[x];if(h.in_check())return null;const z=csTour(h,e);if(!z)return null;const S=ALL.filter(s=>{const p=h.get(s);return p&&p.color==c&&/[nbrq]/.test(p.type)&&echange(z,s)[0]>=2}).sort((a,b)=>V(h.get(b).type)-V(h.get(a).type));if(!S.length)return null;
+ const M=h.moves({verbose:true}).map(m=>{const g=new Chess(h.fen());g.move(m);const don=m.captured?V(m.captured):0;return{m,g,don,mat:g.in_checkmate(),w:csTour(g,e)}});if(M.some(x=>x.mat))return null;
+ /* un echec ne sauve rien, sauf s'il prend une piece ou s'il est donne par la piece visee */
+ const N=M.filter(x=>x.don>=2||S.includes(x.m.from)||!x.g.in_check());
+ const tient=(x,s)=>{const q=x.m.from==s?x.m.to:s,w=x.w;if(!w)return true;if(w.get(q)&&w.get(q).color==c&&echange(w,q)[0]-x.don>=2)return false;return!w.moves({verbose:true}).some(y=>{const d=new Chess(w.fen());d.move(y);if(!d.in_check()||!hits(d,y.to).includes(q)||d.moves({verbose:true}).some(t=>t.to==y.to))return false;return V(d.get(q).type)-(by(d,q,c).length?V(d.get(y.to).type):0)-x.don>=2})};
+ for(const s of S)if(!M.some(x=>tient(x,s)))return{p:s};
+ return S.length>1&&!N.some(x=>S.every(s=>tient(x,s))&&csPrend(x.g,e)[0]-x.don<2)?{d:S.slice(0,2)}:null},
+/* une suite du moteur a partir de g0 : ce que c y perd pour de bon, une fois les echanges finis. min : 2 pour une piece, 1 pour un pion */
+csPerte=(g0,pv,c,min=2)=>{const g=new Chess(g0.fen()),P=[],C=[],o='qrbnp';let ok=null;const L=(pv||[]).slice(0,9),net=()=>{const p=P.slice(),k=[];for(const x of C){const j=p.indexOf(x);j<0?k.push(x):p.splice(j,1)}const t=(a,b)=>o.indexOf(a)-o.indexOf(b);return{p:p.sort(t),c:k.sort(t),b:k.reduce((a,x)=>a+PVV[x],0)-p.reduce((a,x)=>a+PVV[x],0)}};
+ for(let i=0;i<L.length;i++){const m=g.move(L[i]);if(!m||m.promotion)break;if(m.captured)(m.color==c?C:P).push(m.captured);if(i<L.length-1&&!/x/.test(L[i+1])){const n=net();ok=n.b<=-min||n.b<0&&n.p.length&&PVV[n.p[0]]>2&&n.c.every(x=>x=='p')?n:null}}return ok&&ok.p.length?ok:null},
+/* une menace claire apres son coup : mat, ou une prise qui gagne */
+csMenace=(h,e,r)=>{const c=e=='w'?'b':'w',z=csTour(h,e);if(!z||h.in_check())return null;const m=z.moves({verbose:true}).find(x=>{const d=new Chess(z.fen());d.move(x);return d.in_checkmate()});if(m)return{m};const pris=h.moves({verbose:true}).some(x=>x.to==r.to&&x.captured&&PVV[x.captured]-(()=>{const d=new Chess(h.fen());d.move(x);return echange(d,x.to)[0]})()>=0),S=ALL.filter(s=>{const p=h.get(s);return p&&p.color==c&&/[nbrq]/.test(p.type)&&echange(z,s)[0]>=2&&!(pris&&hits(h,r.to).includes(s)&&by(h,s,e).length<2)}).sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]);if(S.length)return{s:S};
+ const n=ALL.map(s=>[s,by(h,s,e).length,by(h,s,c).length]).find(([s,a,d])=>{const p=h.get(s);return!pris&&p&&p.color==c&&/[nbr]/.test(p.type)&&a>d&&d>0&&hits(h,r.to).includes(s)});return n?{n}:null};
+const consequence=(...a)=>cause(...a).t;
+function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess(f),g=new Chess(f),m=g.move(san);if(!m||g.game_over())return R0('','');const c=m.color,e=c=='w'?'b':'w',r=rep?new Chess(g.fen()).move({from:rep.from,to:rep.to,promotion:rep.promotion||'q'}):null,R=r?` après <b>${fr(r.san)}</b>`:'',tot=ALL.filter(s=>g.get(s)).length,ply=(+f.split(' ')[5]-1)*2+(c=='b'?1:0),at=s=>PM[g.get(s).type]+' en '+s;
  /* 1. le mat */
- if(ap>=29000){const n=Math.ceil((3e4-ap)/2);return n<=1&&r?`L'autre te mate tout de suite avec <b>${fr(r.san)}</b>.`:`L'autre peut te mater en ${Math.max(2,n)} coups.`}
+ if(ap>=29000){const n=Math.ceil((3e4-ap)/2);return R0('mat',n<=1&&r?`L'autre te mate tout de suite avec <b>${fr(r.san)}</b>.`:`L'autre peut te mater en ${Math.max(2,n)} coups${r?`, en commençant par <b>${fr(r.san)}</b>`:''}.`)}
  if(r){/* 2. la fourchette : deux pieces de plus grande valeur, ou sans defense, attaquees par une piece qu'on ne reprend pas. La capture compte aussi */
   const h=new Chess(g.fen());h.move(r.san);const sur=!h.moves({verbose:true}).some(x=>x.to==r.to&&x.captured),T=hits(h,r.to).filter(s=>{const p=h.get(s);return p&&p.color==c&&p.type!='p'&&(p.type=='k'||PVV[p.type]>PVV[r.promotion||r.piece]||!by(h,s,c).length)});
-  if(sur&&T.length>1&&ap>=80){const N=T.sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]).slice(0,2).map(s=>PM[h.get(s).type]);return`Fourchette${R} : ${PN[r.piece]} attaque ${N[0]} et ${N[1]}.`}
+  if(sur&&T.length>1&&ap>=80){const N=T.sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]).slice(0,2).map(s=>PM[h.get(s).type]);return R0('fourchette',`Fourchette${R} : ${PN[r.piece]} attaque ${N[0]} et ${N[1]}.`)}
   /* 3. une piece ou un pion en prise */
-  const pe=perdu(f,san,r);if(pe)return`<b>${fr(r.san)}</b>, et t${perduTxt(pe).slice(1)}`;
-  if(r.captured){const[v]=echange(new Chess(g.fen()),r.to),don=m.captured?PVV[m.captured]:0;if(v-don>=1){const d=by(g,r.to,c).length;return`${csCap(PM[r.captured])} en ${r.to} ${d?"n'a pas assez de défenseurs":'est sans défense'} : <b>${fr(r.san)}</b> ${r.captured=='p'?'le gagne':'gagne du matériel'}.`}}}
+  const pe=perdu(f,san,r);if(pe)return R0('prise',`<b>${fr(r.san)}</b>, et t${perduTxt(pe).slice(1)}`,r.to);
+  const gr=ap>=80?csPiege(h,c):null,ha=s=>PM[h.get(s).type]+' en '+s;if(gr&&gr.p)return R0('piege',`<b>${fr(r.san)}</b> piège ${PM[h.get(gr.p).type]}.`,gr.p);
+  if(gr)return R0('double',`Après <b>${fr(r.san)}</b>, ${ha(gr.d[0])} et ${ha(gr.d[1])} sont attaqués : tu ne peux pas sauver les deux.`,gr.d[0]);
+  if(o.grave){const x=csPerte(g,o.pv,c);if(x)return R0('perte',`Après <b>${fr(r.san)}</b>, t${csPer(x).slice(1)}`);
+   /* rien de perdu : une occasion manquee */
+   if(ap<=60&&mieux){const y=csPerte(g0,o.pv0,e);if(y)return R0('rate',`Tu pouvais gagner ${csDes(y.p)}${y.c.length?` contre ${csDes(y.c)}`:''} avec <b>${fr(mieux)}</b>.`)}
+   const M=csMenace(h,e,r);if(M)return R0('menace',M.m?`Après <b>${fr(r.san)}</b>, l'autre menace mat avec <b>${fr(M.m.san)}</b>.`:M.n?`Après <b>${fr(r.san)}</b>, ${ha(M.n[0])} est attaqué${csQui(h.get(M.n[0]).type)?'e':''} ${M.n[1]} fois et défendu${csQui(h.get(M.n[0]).type)?'e':''} ${M.n[2]} fois.`:M.s.length>1?`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} et ${ha(M.s[1])} sont attaqués en même temps.`:`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} est menacé${csQui(h.get(M.s[0]).type)?'e':''}.`,M.s?M.s[0]:M.n?M.n[0]:undefined)}
+  if(r.captured){const[v]=echange(new Chess(g.fen()),r.to),don=m.captured?PVV[m.captured]:0;if(v-don>=1){const d=by(g,r.to,c).length;return R0('prise',`${csCap(PM[r.captured])} en ${r.to} ${d?"n'a pas assez de défenseurs":'est sans défense'} : <b>${fr(r.san)}</b> ${r.captured=='p'?'le gagne':'gagne du matériel'}.`,r.to)}}}
  const K=ALL.find(s=>{const p=g.get(s);return p&&p.type=='k'&&p.color==c}),droits=x=>(x.split(' ')[2].match(c=='w'?/[KQ]/g:/[kq]/g)||[]).length,D0=droits(f),D1=droits(g.fen()),echec=g0.in_check(),L=[];
  /* 4. les pieces que ce coup enferme : elles avaient des coups, elles n'en ont plus */
  const enf=[],gen=[];if(!echec&&!g.in_check()&&tot>12)for(const s of ALL){const p=g.get(s);if(!p||p.color!=c||!/[brq]/.test(p.type)||s==m.to||m.flags.match(/[kq]/))continue;const a=csMob(g0,s,c),b=csMob(g,s,c);if(a&&!b)enf.push(s);else if(m.piece=='k'&&b<a&&PVV[p.type]>1&&hits(g0,s).includes(m.to))gen.push(s)}
- if(m.piece=='k'&&D0&&!/[kq]/.test(m.flags)&&tot>16){const q=enf.map(s=>PM[g.get(s).type]),z=gen.map(s=>PM[g.get(s).type]);if(q.length)L.push(`enferme ${csListe(q)}`);if(z.length)L.push(`gêne ${csListe(z)}`);const ro=`tu ne peux plus roquer`;return echec?`Ton roi a bougé : ${ro}.`:L.length?`Ton roi ${L.join(', ')}, et ${ro}.`:`Ton roi a bougé, et ${ro}.`}
- if(D0&&!D1&&m.piece=='r'&&tot>16)return'Ta tour a bougé : tu ne peux plus roquer.';
- if(enf.length&&ply<40)return`${csCap(PM[m.promotion||m.piece])} en ${m.to} enferme ${csListe(enf.map(s=>PM[g.get(s).type]))}.`;
- const nu=ALL.filter(s=>{const p=g.get(s);return p&&p.color==c&&p.type!='k'&&!by(g,s,c).length&&g.moves({verbose:true}).some(x=>x.to==s&&x.captured)}).sort((a,b)=>PVV[g.get(b).type]-PVV[g.get(a).type])[0];if(nu)return`${csCap(at(nu))} est attaqué${csQui(g.get(nu).type)?'e':''}, et rien ne ${csQui(g.get(nu).type)?'la':'le'} défend.`;
+ if(m.piece=='k'&&D0&&!/[kq]/.test(m.flags)&&tot>16){const q=enf.map(s=>PM[g.get(s).type]),z=gen.map(s=>PM[g.get(s).type]);if(q.length)L.push(`enferme ${csListe(q)}`);if(z.length)L.push(`gêne ${csListe(z)}`);const ro=`tu ne peux plus roquer`;return R0('roque',echec?`Ton roi a bougé : ${ro}.`:L.length?`Ton roi ${L.join(', ')}, et ${ro}.`:`Ton roi a bougé, et ${ro}.`)}
+ if(D0&&!D1&&m.piece=='r'&&tot>16)return R0('roque','Ta tour a bougé : tu ne peux plus roquer.');
+ if(enf.length&&ply<40)return R0('enferme',`${csCap(PM[m.promotion||m.piece])} en ${m.to} enferme ${csListe(enf.map(s=>PM[g.get(s).type]))}.`);
+ const nu=ALL.filter(s=>{const p=g.get(s);return p&&p.color==c&&p.type!='k'&&!by(g,s,c).length&&g.moves({verbose:true}).some(x=>x.to==s&&x.captured)}).sort((a,b)=>PVV[g.get(b).type]-PVV[g.get(a).type])[0];if(nu)return R0('prise',`${csCap(at(nu))} est attaqué${csQui(g.get(nu).type)?'e':''}, et rien ne ${csQui(g.get(nu).type)?'la':'le'} défend.`,nu);
+ /* 4 bis. son echange force ton roi a reprendre, ou la suite coute un pion */
+ if(o.grave&&r){const h=new Chess(g.fen());h.move(r.san);const w=h.moves({verbose:true}).filter(x=>x.to==r.to&&x.captured);if(D1&&tot>16&&w.length&&w.every(x=>x.piece=='k'))return R0('roque',`Après <b>${fr(r.san)}</b>, ton roi doit reprendre : tu ne peux plus roquer.`);
+  if(!(r.captured&&!w.length)&&csPerte(g,o.pv,c,1))return R0('perte',`Après <b>${fr(r.san)}</b>, tu perds un pion.`)}
  /* 5. le roi expose : un pion devant lui a bouge */
- const fil=s=>s.charCodeAt(0),dev=m.piece=='p'&&Math.abs(fil(m.from)-fil(K))<2&&(c=='w'?m.from[1]>K[1]:m.from[1]<K[1])&&Math.abs(m.from[1]-K[1])<=2,dq=ALL.some(s=>{const p=g.get(s);return p&&p.type=='q'&&p.color==e});if(dev&&dq&&tot>14&&(K[1]==(c=='w'?1:8)||K[1]==(c=='w'?2:7))&&(!/^[de]/.test(K)||/^f/.test(m.from)))return`Ce pion protégeait ton roi, qui est maintenant plus exposé.`;
+ const fil=s=>s.charCodeAt(0),dev=m.piece=='p'&&Math.abs(fil(m.from)-fil(K))<2&&(c=='w'?m.from[1]>K[1]:m.from[1]<K[1])&&Math.abs(m.from[1]-K[1])<=2,dq=ALL.some(s=>{const p=g.get(s);return p&&p.type=='q'&&p.color==e});if(dev&&dq&&tot>14&&(K[1]==(c=='w'?1:8)||K[1]==(c=='w'?2:7))&&(!/^[de]/.test(K)||/^f/.test(m.from)))return R0('roi',`Ce pion protégeait ton roi, qui est maintenant plus exposé.`);
  /* 6. le coup rate : il prenait quelque chose pour rien */
- if(mieux){const x=new Chess(f).move(mieux);if(x&&x.captured&&x.san!=san){const h=new Chess(f);h.move(x.san);const[v]=echange(h,x.to),w=PVV[x.captured]-v;if(w>=1)return`Tu pouvais prendre ${PN[x.captured]} en ${x.to}${w>=PVV[x.captured]?', sans rien perdre':''}.`}}
+ if(mieux){const x=new Chess(f).move(mieux);if(x&&x.captured&&x.san!=san){const h=new Chess(f);h.move(x.san);const[v]=echange(h,x.to),w=PVV[x.captured]-v;if(w>=1)return R0('rate',`Tu pouvais prendre ${PN[x.captured]} en ${x.to}${w>=PVV[x.captured]?', sans rien perdre':''}.`)}}
  /* 7. le developpement : la meme piece rejoue, ou la dame sort, alors que les autres attendent */
- if(ply<24){const dort=(g,k)=>(k=='w'?['b1','g1','c1','f1']:['b8','g8','c8','f8']).filter(s=>{const p=g.get(s);return p&&p.color==k&&/[nb]/.test(p.type)}).length,a=dort(g,c),b=dort(g,e),cha=m.from[1]!=(c=='w'?'1':'8');if(a>=2&&a>b&&(m.piece=='q'||cha&&/[nb]/.test(m.piece)||m.piece=='p'&&!/[c-f]/.test(m.to[0])))return`${m.piece=='p'?'Ce pion':csCap(PM[m.piece])} joue, mais ${a} de tes cavaliers et fous n'ont pas encore bougé.`}
+ if(ply<24&&!o.grave){const dort=(g,k)=>(k=='w'?['b1','g1','c1','f1']:['b8','g8','c8','f8']).filter(s=>{const p=g.get(s);return p&&p.color==k&&/[nb]/.test(p.type)}).length,a=dort(g,c),b=dort(g,e),cha=m.from[1]!=(c=='w'?'1':'8');if(a>=2&&a>b&&(m.piece=='q'||cha&&/[nb]/.test(m.piece)||m.piece=='p'&&!/[c-f]/.test(m.to[0])))return R0('dev',`${m.piece=='p'?'Ce pion':csCap(PM[m.piece])} joue, mais ${a} de tes cavaliers et fous n'ont pas encore bougé.`)}
  /* 8. sinon, la reponse adverse */
- if(r){const t=expl(g.fen(),r,false).split(/(?<=[.!])\s/).find(x=>/fourchette|attaque|échec|se transforme|Il prend/.test(x)&&!/valeur égale|Attention|était attaqué/.test(x));return`L'autre répond <b>${fr(r.san)}</b>.${t?' '+t:''}`}return''}
+ if(r){const t=expl(g.fen(),r,false).split(/(?<=[.!])\s/).find(x=>/fourchette|attaque|échec|se transforme|Il prend/.test(x)&&!/valeur égale|Attention|était attaqué/.test(x));if(o.grave&&!/Il prend/.test(t||'')){if((!t||/^C'est échec/.test(t))&&mieux){const w=new Chess(f).move(mieux),u=w&&expl(f,w,true).split(/(?<=[.!])\s/).find(x=>/fourchette|attaque|échec|prends/.test(x)&&!/valeur égale|Attention|était attaqué/.test(x));if(w)return R0('rate',`Tu passes à côté de <b>${fr(w.san)}</b>.${u?' '+u:''}`)}}return R0('rep',`L'autre répond <b>${fr(r.san)}</b>.${t?' '+t:''}`)}return R0('','')}
 /*FINC*/

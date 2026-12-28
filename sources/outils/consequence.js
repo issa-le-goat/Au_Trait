@@ -2,7 +2,7 @@
 const fs=require('fs'),h=fs.readFileSync('studio/app.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('chess.js'));
 const M=(a,b)=>{const i=h.indexOf(a);if(i<0)throw a;return h.slice(i,h.indexOf(b,i)+b.length)};
 const X=eval('(()=>{'+"const F='abcdefgh';const fr=x=>x;"+M('const xy=','\n')+M('const PN={','k:100};')+M('function hits(','return o}')+M('const ALL=','\n')+M('const by=','\n')+M('/* ==== ce qu\'un coup perd','/*FIN*/')+M('function expl(',"return o.slice(0,2).join(' ')}")+M('/* ==== ce qu\'un mauvais coup','/*FINC*/')+';return{consequence}})()');
-let ko=0;const ok=(n,s,rep,re,ap=150,mieux='')=>{const g=new Chess();if(/\//.test(s))g.load(s.split('|')[0]);const L=(/\//.test(s)?s.split('|')[1]:s).split(' ');L.slice(0,-1).forEach(x=>{if(!g.move(x))throw x});const f=g.fen(),m=g.move(L[L.length-1]);if(!m)throw s;const r=rep?new Chess(g.fen()).move(rep):null;if(rep&&!r)throw rep;const t=X.consequence(f,m.san,r,ap,mieux).replace(/<[^>]*>/g,'');const c=re.test(t);if(!c)ko++;console.log(c?'OK  ':'RATE',n,':',t)};
+let ko=0;const ok=(n,s,rep,re,ap=150,mieux='',o={})=>{const g=new Chess();if(/\//.test(s))g.load(s.split('|')[0]);const L=(/\//.test(s)?s.split('|')[1]:s).split(' ');L.slice(0,-1).forEach(x=>{if(!g.move(x))throw x});const f=g.fen(),m=g.move(L[L.length-1]);if(!m)throw s;const r=rep?new Chess(g.fen()).move(rep):null;if(rep&&!r)throw rep;const t=X.consequence(f,m.san,r,ap,mieux,o).replace(/<[^>]*>/g,'');const c=re.test(t);if(!c)ko++;console.log(c?'OK  ':'RATE',n,':',t)};
 ok('cas A','e4 c6 Nc3 Nf6 e5 Nd5 Nf3 d6 d4 Qa5 Bd2 Qc7 Ke2','dxe5',/ne peux plus roquer/);
 ok('cas B, 2.Re2','e4 e5 Ke2','Nf6',/^Ton roi enferme .*ton fou.*, et tu ne peux plus roquer/);
 ok('cas B, 3.g4','e4 e5 Ke2 Nf6 g4','Nxe4',/pion en e4 est sans défense/);
@@ -15,4 +15,14 @@ ok('pion donné devant le roi','r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2P
 ok('roi exposé 2','r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7|g3','Bh3',/protégeait ton roi/);
 ok('retard','e4 e5 Qh5 Nc6 Bc4 Nf6 Qh4','d5',/cavaliers et fous n'ont pas encore bougé/);
 ok('coup raté','rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3|a3','dxe4',/pion|prendre/,150,'Nxe5');
+const PG='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5';
+ok('dame piégée',PG,'Bb6',/^Bb6 piège ta dame\.$/,600,'',{grave:1});
+ok('jamais le développement pour une gaffe','e4 e5 Qh5 Nc6 Bc4 Nf6 Qh4','d5',/^(?!.*pas encore bougé)/,250,'',{grave:1});
+ok('fou piégé','r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5|d4','b5',/^(?!.*piège)/,20);
+ok('fou vraiment piégé','rnbqkbnr/2pppppp/1p6/p7/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 4|Ba6','Bxa6',/tu perds ton fou/,300,'',{grave:1});
+ok('arche de Noé','r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R w KQkq - 0 9|Qd5','c5',/^(?!.*pas encore)/,30);
+ok('perte dans la suite du moteur','4k3/8/8/8/8/8/4K3/8 w - - 0 1|Kd3','Kd7',/^(?!.*tu perds)/,0,'',{grave:1,pv:['Kd7','Kd4']});
+ok('deux pièces attaquées','rnbqkb1r/ppp2ppp/4p3/8/3Pn3/3BB3/PPP3PP/RN1QK1NR b KQkq - 1 6|Qh4+','g3',/ta dame en h4/,300,'',{grave:1});
+ok('perte à la fin des échanges','r2q1rk1/pb1p1ppp/1pn5/3Npn2/1PP5/P3P1P1/3P1PBP/R1BQK2R b KQ - 0 12|Nce7','Nxe7+',/^Après Nxe7\+, tu perds ta tour\.$/,300,'',{grave:1,pv:'Nxe7+ Nxe7 Bxb7 d5 Bxa8 Qxa8 c5 f5 O-O'.split(' ')});
+ok('occasion manquée','r2qkbnr/ppp1pppp/2n5/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 5|a3','e6',/côté de Bb5/,0,'Bb5',{grave:1});
 process.exit(ko?1:0);
