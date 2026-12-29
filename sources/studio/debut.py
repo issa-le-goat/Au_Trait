@@ -21,7 +21,7 @@ r("tu sais quoi jouer dès le premier coup.'}</p></div></div>`:''}","tu sais quo
 r("P.game=null;if(G.rp)gain(5,'b')","P.game=null;if(!G.rp)P.rv={b:b.id,c:op,r:over};if(G.rp)gain(5,'b')")
 r("gain(over=='w'?20:over=='l'?5:10,over=='w'?'m':'b');save();","P.rv={b:'pepin',p:1,r:over};gain(over=='w'?20:over=='l'?5:10,over=='w'?'m':'b');save();")
 r("abandon:f=='abandon',aide:0,mode:'express'});","abandon:f=='abandon',aide:0,mode:'express'});P.rv=0;")
-r("function serNote(n){","function serNote(n){if(P.rv&&n!='partie_finie'&&n!='moment_reussi'&&!(P.rv.s&&n=='lecon_finie')&&(SERX.test(n)||n=='nonstop_probleme')){P.rv=0;rawSave()}")
+r("function serNote(n){","function serNote(n){if(P.rv&&n!='partie_finie'&&n!='moment_reussi'&&!(P.rv.s&&n=='lecon_finie')&&(SERX.test(n)||n=='nonstop_probleme')&&!debutant()){/* un debutant garde sa revanche en haut de l'accueil jusqu'a ce qu'il la joue */P.rv=0;rawSave()}")
 # --- le gros bouton
 r("dp=!dpJeu(R)&&dpG();","dp=!dpJeu(R)&&dpG(),X=grosO(),Y=X?R&&R.go!=X.go?{go:R.go,t:R.t,r:1}:dp?{go:'derniere',t:'Rejouer les erreurs de ta dernière partie'}:c.go==X.go?null:c:dp||R?{...(R||c),r:R}:null;")
 r("${dp?dpBtn(dp):rcG(","${X?grosB(X):dp?dpBtn(dp):rcG(")

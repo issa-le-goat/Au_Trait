@@ -453,5 +453,17 @@ def p401():
     t,e=fin(15,'8/8/8/8/8/4K3/2k5/1q6 w - - 0 1','e3','f3',1);ok('fous : une dame noire sur l\'échiquier','Pas cette fois' in t and not e,t[:90])
     t,e=fin(13,'8/5pk1/6p1/7p/5K1P/p5P1/r4P2/8 w - - 0 1','f4','f3',1);ok('quinze coups, mais une tour de moins','Pas cette fois' in t and not e,t[:90])
 
+@point(402)
+def p402():
+    HI='e4 e5 Qh5 Nc6 Qxe5+ Nxe5 a3 Nf6 Nc3 d6'.split(' ')
+    for w,h in((390,844),(320,568)):
+        g=ouvre(w,h,lvl=0,o={},el=750,qm=0);partie(g,'dia',HI)
+        for x in('Abandonner','Sûr'):g.locator('#ctl button',has_text=x).click();g.wait_for_timeout(500)
+        g.wait_for_timeout(5000);R=g.evaluate("[...document.querySelectorAll('#panel>*')].map(e=>[e.className,e.scrollHeight-e.clientHeight,e.getBoundingClientRect().top,e.getBoundingClientRect().bottom])")
+        ok(f'fin de partie {w} : aucune carte coupée',len(R)>3 and all(r[1]<3 for r in R),R);ok('  rien ne se recouvre',all(a[3]<=b[2]+1 for a,b in zip(R,R[1:])));g.close()
+    g=ouvre(lvl=0,o={},el=750,rv={'b':'dia','c':'b','r':'l'});R=lambda:g.locator('#rvb').count();ok('débutant : la revanche en haut',R()==1)
+    g.evaluate("X.ev('serNote')('nonstop_probleme')");g.reload();g.wait_for_timeout(1500);ok('  toujours là après un problème',R()==1);g.close()
+    g=ouvre(lvl=1,el=1100,rv={'b':'dia','c':'b','r':'l'});g.evaluate("X.ev('serNote')('nonstop_probleme')");g.reload();g.wait_for_timeout(1500);ok('  joueur régulier : le plan du jour reprend la place',g.locator('#rvb').count()==0);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

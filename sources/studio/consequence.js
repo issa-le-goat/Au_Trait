@@ -50,7 +50,10 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
   if(pe&&juste)return R0('prise',`<b>${fr(r.san)}</b>, et t${perduTxt(pe).slice(1)}`,r.to);
   const gr=ap>=80?csPiege(h,c):null,ha=s=>PM[h.get(s).type]+' en '+s;if(gr&&gr.p)return R0('piege',`<b>${fr(r.san)}</b> piège ${PM[h.get(gr.p).type]}.`,gr.p);
   if(gr)return R0('double',`Après <b>${fr(r.san)}</b>, ${ha(gr.d[0])} et ${ha(gr.d[1])} sont attaqués : tu ne peux pas sauver les deux.`,gr.d[0]);
-  if(o.grave){const x=csPerte(g,o.pv,c);if(x)return R0('perte',`Après <b>${fr(r.san)}</b>, t${csPer(x).slice(1)}`);
+  if(o.grave){const x=csPerte(g,o.pv,c),kr=ALL.find(s=>{const p=g.get(s);return p&&p.type=='k'&&p.color==c}),y1=c=='w'?'1':'8',ab=['f1','g1','h1','a1','b1','c1'].includes(kr[0]+(kr[1]==y1?1:0)),cl=s=>s.charCodeAt(0);
+   /* un pion pousse devant le roi roque, et aucune piece perdue : c'est la vraie raison */
+   if(m.piece=='p'&&!m.captured&&!(r.captured&&r.captured!='p')&&ab&&kr[1]==y1&&m.from[1]==(c=='w'?'2':'7')&&Math.abs(cl(m.from)-cl(kr))<2&&(!x||x.p.every(k=>k=='p'))&&tot>14&&ALL.some(s=>{const p=g.get(s);return p&&p.type=='q'&&p.color==e}))return R0('roi',`Ce pion protégeait ton roi, qui est maintenant exposé.${x?` Après <b>${fr(r.san)}</b>, t${csPer(x).slice(1)}`:''}`);
+   if(x)return R0('perte',`Après <b>${fr(r.san)}</b>, t${csPer(x).slice(1)}`);
    /* rien de perdu : une occasion manquee */
    if(mieux){const y=csPerte(g0,o.pv0,e);if(y)return R0('rate',`Tu pouvais gagner ${csDes(y.p)}${y.c.length?` contre ${csDes(y.c)}`:''} avec <b>${fr(mieux)}</b>.`)}
    const M=csMenace(h,e,r);if(M)return R0('menace',M.m?`Après <b>${fr(r.san)}</b>, l'autre menace mat avec <b>${fr(M.m.san)}</b>.`:M.n?`Après <b>${fr(r.san)}</b>, ${ha(M.n[0])} est attaqué${csQui(h.get(M.n[0]).type)?'e':''} ${M.n[1]} fois et défendu${csQui(h.get(M.n[0]).type)?'e':''} ${M.n[2]} fois.`:M.s.length>1?`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} et ${ha(M.s[1])} sont attaqués en même temps.`:`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} est menacé${csQui(h.get(M.s[0]).type)?'e':''}.`,M.s?M.s[0]:M.n?M.n[0]:undefined)}
