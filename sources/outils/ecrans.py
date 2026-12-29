@@ -465,5 +465,14 @@ def p402():
     g.evaluate("X.ev('serNote')('nonstop_probleme')");g.reload();g.wait_for_timeout(1500);ok('  toujours là après un problème',R()==1);g.close()
     g=ouvre(lvl=1,el=1100,rv={'b':'dia','c':'b','r':'l'});g.evaluate("X.ev('serNote')('nonstop_probleme')");g.reload();g.wait_for_timeout(1500);ok('  joueur régulier : le plan du jour reprend la place',g.locator('#rvb').count()==0);g.close()
 
+@point(403)
+def p403():
+    g=ouvre();G=lambda f,n=2:g.evaluate("([f,n])=>{const x=X.ev('prGuide')(new X.Chess(f),n);return x&&[x.a+x.b,x.t]}",[f,n])
+    r=G('1n1qkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQk - 0 2');ok('aide : un pion donné se prend',r and r[0]=='e4f5',r)
+    r=G('1n1qkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQk - 0 2');ok('aide : sinon, un cavalier sort',r and r[0]=='g1f3',r)
+    D=lambda m:g.evaluate("m=>{const x=X.ev('cpErr')(m.split(' '),'w');return x&&x.d}",m)
+    r=D('e4 d5 exd5 e6 Qf3 e5 a3 e4 h3 exf3 Nxf3');ok('dame perdue contre un pion : dit',r and 'contre un pion seulement' in r,r)
+    r=D('e4 e5 Qg4 d6 a3 Bxg4 a4');ok('dame perdue pour rien : dit',r and 'rien eu en échange' in r,r);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
