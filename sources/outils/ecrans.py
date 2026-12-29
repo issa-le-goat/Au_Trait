@@ -474,5 +474,12 @@ def p403():
     r=D('e4 d5 exd5 e6 Qf3 e5 a3 e4 h3 exf3 Nxf3');ok('dame perdue contre un pion : dit',r and 'contre un pion seulement' in r,r)
     r=D('e4 e5 Qg4 d6 a3 Bxg4 a4');ok('dame perdue pour rien : dit',r and 'rien eu en échange' in r,r);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(404)
+def p404():
+    CO={'access-control-allow-origin':'*'}
+    for existe,txt in((True,'Lichess ne répond pas'),(False,'Aucun compte avec ce pseudo')):
+        g=ouvre();g.route(re.compile('lichess.org/api/games'),lambda r:r.fulfill(status=404,headers=CO,body='{}'));g.route(re.compile('lichess.org/api/user'),lambda r:r.fulfill(status=200 if existe else 404,headers=CO,body='{}'))
+        va(g,'importer');g.locator('#si').select_option('l');g.locator('#un').fill('essai');g.locator('#fi button').click();g.wait_for_timeout(1500);t=g.locator('#ip').inner_text();ok('Lichess 404, compte '+('réel' if existe else 'inconnu'),txt in t,t);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
