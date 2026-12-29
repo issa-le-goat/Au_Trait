@@ -432,5 +432,17 @@ def p305():
     if CAP:g.screenshot(path=CAP+'/r-fond.png')
     va(g,'ouvertures');ok('points à l\'accueil',g.evaluate(F)==['url',True],g.evaluate(F));g.reload();g.wait_for_selector('.top.home',timeout=15000);g.wait_for_timeout(500);ok('  gardé après avoir fermé',g.evaluate(F)==['url',True]);va(g,'personnalisation');g.locator('[data-pts="0"]').click();va(g,'ouvertures');ok('  et on revient à l\'échiquier',g.evaluate(F)==['non',False]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
 
+@point(306)
+def p306():
+    """Balayer entre onglets : l'apercu de la page voisine ne reste jamais par-dessus le menu."""
+    t=lambda g,k,*L:g.evaluate("([t,L])=>{const e=new Event(t,{bubbles:true});e.touches=L.map(([x,y])=>({clientX:x,clientY:y}));document.querySelector('#list header').dispatchEvent(e)}",[k,[list(x) for x in L]])
+    n=lambda g:g.locator('.nxt').count()
+    for nom,suite in(('deuxième doigt',lambda g:(t(g,'touchstart',(160,300),(250,400)),t(g,'touchend'),t(g,'touchend'))),('geste perdu',lambda g:None)):
+        g=ouvre();va(g,'mats',600);t(g,'touchstart',(100,300));t(g,'touchmove',(130,300));t(g,'touchmove',(160,302));ok(nom+' : aperçu visible pendant le geste',n(g)==1);suite(g);g.wait_for_timeout(500)
+        g.evaluate("document.querySelector('#hb button').click()");g.wait_for_timeout(600);ok('  menu ouvert, sans rien par-dessus',n(g)==0 and g.evaluate("document.body.classList.contains('dw')"));g.keyboard.press('Escape');g.wait_for_timeout(500);t(g,'touchstart',(100,300));t(g,'touchend');g.wait_for_timeout(500)
+        ok('  la page est bien en place',g.evaluate("()=>{const l=document.querySelector('#list');return !l.style.transform&&!document.body.classList.contains('hz')}"));ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    g=ouvre();va(g,'mats',600);t(g,'touchstart',(300,300));t(g,'touchmove',(250,300));t(g,'touchmove',(120,300));t(g,'touchend');g.wait_for_timeout(700);ok('un vrai balayage change toujours d\'onglet',g.evaluate('location.hash')=='#profil' and n(g)==0,g.evaluate('location.hash'));g.close()
+    g=ouvre();va(g,'ouvertures',600);t(g,'touchstart',(60,300));t(g,'touchmove',(110,300));t(g,'touchmove',(240,300));t(g,'touchend');g.wait_for_timeout(700);ok('balayer depuis l\'accueil ouvre toujours le menu',g.evaluate("document.body.classList.contains('dw')") and n(g)==0);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
