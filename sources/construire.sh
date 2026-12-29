@@ -124,6 +124,7 @@ python3 studio/details.py
 python3 studio/lecon-message.py
 python3 studio/autre-coup.py
 python3 studio/premiers-pas.py
+python3 studio/main-tenue.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py

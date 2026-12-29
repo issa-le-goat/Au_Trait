@@ -288,7 +288,7 @@ def p301():
     CAP=os.environ.get('CAP')
     MES="()=>{const p=document.querySelector('#panel'),c=[...document.querySelectorAll('#ctl button,#panel button')];return [document.documentElement.scrollWidth>innerWidth+1,p.scrollHeight-p.clientHeight,Math.min(...c.map(b=>b.getBoundingClientRect().height)),document.querySelector('#ctl').getBoundingClientRect().bottom>innerHeight+1]}"
     for w,ht in((390,844),(320,568),(1366,768)):
-        g=ouvre(w,ht,o={},xp=0,pp={'z':1});K=g.evaluate("X.ev('PAS.map(p=>[p.k,p.e.length])')");va(g,'pas-plateau');lar=[];defil=[];petit=[];bas=[];vus=[]
+        g=ouvre(w,ht,o={},xp=0,pp={'z':1});K=g.evaluate("X.ev('PAS.map(p=>[p.k,p.e.length])')");va(g,'pas-plateau');lar=[];defil=[];petit=[];bas=[];vus=[];aides=[]
         for k,n in K:
             if g.evaluate('location.hash')!='#pas-'+k:
                 if k=='pat':g.wait_for_timeout(300)
@@ -296,7 +296,7 @@ def p301():
             for j in range(n):
                 e=g.evaluate("([k,j])=>X.ev('PAS').find(p=>p.k==k).e[j]",[k,j]);g.wait_for_timeout(120)
                 if j==n-1 or CAP:g.wait_for_timeout(250)
-                if CAP and w==390:g.wait_for_timeout(500);g.screenshot(path=f'{CAP}/{k}-{j+1:02d}.png')
+                if CAP and w==390:g.wait_for_timeout(300);g.screenshot(path=f'{CAP}/{k}-{j+1:02d}.png')
                 m=g.evaluate(MES);lar+=[k]*m[0];bas+=[k]*m[3]
                 if m[2]<43.5:petit.append((k,j,m[2]))
                 if m[1]>4:defil.append((k,j+1,m[1]))
@@ -305,7 +305,8 @@ def p301():
                 elif e['t']=='quiz':g.locator('.ppq button').nth(e['i']).click()
                 elif e['t']=='joue':
                     if e.get('p'):g.wait_for_timeout(800)
-                    g.locator('#ctl button',has_text='Aide-moi').click()
+                    a=g.locator('#ctl button',has_text='Aide-moi');aides.append((k,j+1,g.evaluate('(X.B.arr||[]).length'),a.is_disabled()))
+                    if a.is_enabled():a.click()
                     s=g.evaluate("()=>{const e=X.B.arr[0];return [e[0],e[1]]}");joue(g,*s)
                     if g.locator('.pro').count():g.locator('.pro button').first.click()
                 g.wait_for_timeout(120)
@@ -316,9 +317,9 @@ def p301():
             if k=='mats':ok(f'{w} : après le mat, jouer ou continuer',g.locator('#ctl button').all_inner_texts()==['Refaire','Jouer','Continuer'] and g.evaluate("X.ev('ppFini')()"),g.locator('#ctl button').all_inner_texts())
             g.locator('#ctl .pri').click();g.wait_for_timeout(450)
         ok(f'{w} : tout le cours, {sum(n for _,n in K)} écrans',g.evaluate("X.ev('ppTout')()"),g.evaluate('X.P.pp'));ok('  la suite : première partie',g.evaluate('location.hash').startswith('#premiere'),g.evaluate('location.hash'))
-        ok('  rien ne dépasse',not lar and not bas,(lar,bas));ok('  boutons assez grands',not petit,petit[:4]);ok('  un mot quand on se trompe',all(vus),vus);print('     à faire défiler :',defil);ok('  sans erreur',not g.er,g.er[:2]);g.close()
+        ok('  rien ne dépasse',not lar and not bas,(lar,bas));ok('  boutons assez grands',not petit,petit[:4]);ok('  un mot quand on se trompe',all(vus),vus);print('     à faire défiler :',defil);ok('  la main tenue au début, lâchée ensuite',all(x[3] for x in aides if x[0]=='plateau') and not any(x[2] for x in aides if x[0] in('mats','pat','reg','cases','lire','signes')),[x for x in aides if x[2]]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
     # une erreur ne bloque pas, l'aide montre le coup
-    g=ouvre(o={},pp={'z':1});va(g,'pas-pion');g.locator('#ctl .pri').click();g.wait_for_timeout(200);joue(g,'d4','e5');t=g.locator('#panel').inner_text();ok('coup interdit : on dit pourquoi','prend en diagonale' in t,t[:90]);g.close()
+    g=ouvre(o={},pp={'z':1});va(g,'pas-pion');g.locator('#ctl .pri').click();g.wait_for_timeout(200);joue(g,'e3','f4');t=g.locator('#panel').inner_text();ok('coup interdit : on dit pourquoi','prend en diagonale' in t,t[:90]);g.close()
     # celui qui avait deja fini n'est pas renvoye au debut
     V={x:1 for x in('pion','tour','fou','dame','cavalier','roi')}
     g=ouvre(pp={**V,'mats':3,'mx':1,'v':1});ok('ancien parcours fini : rien ne change',g.evaluate("X.ev('ppFini')()") and g.evaluate("!X.ev('ppReste')()"));va(g,'pas');ok('  les nouvelles leçons sont là',g.locator('.ppl button').count()==len(K));g.close()
@@ -327,6 +328,34 @@ def p301():
     g=ouvre(o={},xp=0,lvl=None,ob=0);g.evaluate("()=>{localStorage.clear();localStorage.anim='0'}");g.goto(U);g.reload();g.wait_for_selector('#ob',timeout=15000);g.wait_for_timeout(500);b=g.locator('#ob [data-n]');ok('« Je n\'ai jamais joué » en premier',b.count()==5 and 'jamais' in b.first.inner_text())
     b.first.click();g.wait_for_timeout(400);t=g.locator('#ob').inner_text();ok('pas de question sur Chess.com','Chess.com' not in t and 'premier coup' in t,t[:60]);x=g.locator('.obb').bounding_box();q=x['width']/8
     g.mouse.click(x['x']+4.5*q,x['y']+6.5*q);g.mouse.click(x['x']+4.5*q,x['y']+4.5*q);g.wait_for_timeout(300);ok('puis la première leçon',g.locator('#obn').inner_text()=='Ma première leçon');g.locator('#obn').click();g.wait_for_timeout(700);ok('  bien ouverte',g.evaluate('location.hash')=='#pas-plateau');ok('sans erreur',not g.er,g.er[:2]);g.close()
+
+@point(302)
+def p302():
+    """Qui parle dans les bulles, les premiers coups montres, et la lecon proposee apres une erreur."""
+    CAP=os.environ.get('CAP')
+    g=ouvre(o={},pp={'z':1,'v':1});va(g,'premiere-jeu',1500);t=attend(g,'Kavi');b=g.locator('#panel .bul').all_inner_texts()
+    ok('le nom au-dessus de chaque bulle',len(b)==2 and b[0].startswith('Pépin :\n') and b[1].startswith('Kavi :\n'),b);ok('une queue',g.evaluate("()=>getComputedStyle(document.querySelector('#panel .bul'),'::before').width")=='10px')
+    if CAP:g.screenshot(path=CAP+'/x-pepin.png')
+    a=g.evaluate('X.B.arr.map(x=>x.slice(0,2))');ok('premier coup montré',a==[['e2','e4']],a);n=0
+    for _ in range(5):
+        a=g.evaluate("()=>{const r=X.ev('prGuide')(X.B.g,X.P.pg.g.m.length);return r&&[r.a,r.b,r.f]}")
+        if not a:break
+        joue(g,a[0],a[1]);n+=1;g.wait_for_function("()=>X.B.on||/Mat|Pat|Perdu/.test(document.querySelector('#panel').innerText)",timeout=30000);g.wait_for_timeout(300)
+    ok('coups suivis, puis plus rien',n>=2,n);ok('sans erreur',not g.er,g.er[:2]);g.close()
+    g=ouvre(pp={'z':1});f=lambda m,me='w',q=False:g.evaluate("([m,me,q])=>{const e=X.ev('cpErr')(m.split(' '),me,null,q);return e&&[e.k,e.n,e.d]}",[m,me,q])
+    for m,me,k in(('e4 e5 Qh5 Nf6 a3 Nxh5','w','cavalier'),('e4 d5 Bc4 dxc4','w','pion'),('e4 e5 Nf3 Nc6 Nxe5 Nxe5','w','valeur'),('e4 b6 a4 Bb7 a5 Bxe4 Nc3 Bxc2 Ra4 Bxd1','w','danger'),('f3 e5 g4 Qh4#','w','mats'),('e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#','b','mats'),('e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6','w',None),('e4 e5 Bc4 Nc6 Qh5 g6 Qxe5+ Nxe5','w','valeur')):
+        x=f(m,me);ok(f'{m[-24:]} : {k}',(x and x[0])==k,x)
+    g.close()
+    g=ouvre(pp={'z':1});partie(g,'pepin',['e4','e5','Qh5','Nf6','a3','Nxh5']);b=g.locator('#panel .bul').first.inner_text();ok('partie normale : le nom aussi',b.startswith('Pépin :'),b)
+    for _ in range(2):g.locator('#ctl button',has_text=re.compile('Abandonner|Sûr')).click();g.wait_for_timeout(300)
+    g.wait_for_timeout(1500);x=g.locator('#sgf');t=x.inner_text() if x.count() else '';ok('leçon proposée','cavalier' in t.lower() and 'ta dame' in t,t);ok('  avec la position',g.locator('#sgf .sgm svg').count()==1)
+    if CAP:x.scroll_into_view_if_needed();g.wait_for_timeout(300);g.screenshot(path=CAP+'/x-fin.png')
+    x.click();g.wait_for_timeout(2500);t=g.locator('#panel').inner_text();ok('elle commence par ta partie',g.evaluate('location.hash')=='#pas-cavalier' and 'Dans ta partie' in t and g.evaluate("X.B.g.get('h5').type")=='n',t[:90])
+    if CAP:g.screenshot(path=CAP+'/x-lecon.png')
+    ok('sans erreur',not g.er,g.er[:2]);g.close()
+    g=ouvre(lvl=2);partie(g,'pepin',['e4','e5','Qh5','Nf6','a3','Nxh5'])
+    for _ in range(2):g.locator('#ctl button',has_text=re.compile('Abandonner|Sûr')).click();g.wait_for_timeout(300)
+    g.wait_for_timeout(1000);ok('joueur de club : pas de leçon de débutant',g.locator('.sgc').count()==0);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
