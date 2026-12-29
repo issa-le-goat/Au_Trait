@@ -425,7 +425,10 @@ def p305():
     # le fond
     F="()=>{const s=getComputedStyle(document.querySelector('header.top.home'),'::before');return [s.maskImage.slice(0,3),document.documentElement.classList.contains('ptz')]}"
     g=ouvre();va(g,'ouvertures');ok('échiquier par défaut',g.evaluate(F)==['non',False],g.evaluate(F));va(g,'personnalisation');b=g.locator('.fac [data-pts]');ok('deux choix, échiquier choisi',b.count()==2 and b.first.get_attribute('aria-pressed')=='true')
-    b.nth(1).click();g.wait_for_timeout(300);b.nth(1).scroll_into_view_if_needed();g.wait_for_timeout(200)
+    b.nth(1).click();g.wait_for_timeout(300);M="s=>getComputedStyle(document.querySelector(s),'::before').maskImage.slice(0,3)"
+    for p in('problemes','jouer','mats','profil','personnalisation'):va(g,p,500);ok('points sur '+p,g.evaluate(M,'#list header.top')=='url')
+    va(g,'l-3',500);ok('points en leçon',g.evaluate(M,'#play .bar')=='url');va(g,'mats',400);g.locator('#hb button').first.click();g.wait_for_timeout(500);ok('points dans le menu',g.evaluate(M,'body')=='url');g.keyboard.press('Escape');g.wait_for_timeout(400);va(g,'personnalisation')
+    b.nth(1).scroll_into_view_if_needed();g.wait_for_timeout(200)
     if CAP:g.screenshot(path=CAP+'/r-fond.png')
     va(g,'ouvertures');ok('points à l\'accueil',g.evaluate(F)==['url',True],g.evaluate(F));g.reload();g.wait_for_selector('.top.home',timeout=15000);g.wait_for_timeout(500);ok('  gardé après avoir fermé',g.evaluate(F)==['url',True]);va(g,'personnalisation');g.locator('[data-pts="0"]').click();va(g,'ouvertures');ok('  et on revient à l\'échiquier',g.evaluate(F)==['non',False]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
 
