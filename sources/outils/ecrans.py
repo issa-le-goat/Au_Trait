@@ -610,11 +610,10 @@ def p322():
     g=ouvre(360,736);g.wait_for_function("X.ev('ready')");va(g,'l-0',800);e=lambda:g.locator('.bar p').inner_text();ok('leçon : étape 1','étape 1' in e());doigt(g);ok('  étape 2','étape 2' in e(),e());doigt(g);ok('  pas encore jouée : on reste','étape 2' in e(),e());ok('  rien ne reste décalé',net(g));g.keyboard.press('PageDown');g.wait_for_timeout(500);ok('  clavier : pareil','étape 2' in e());joue(g,'b1','d2');g.wait_for_timeout(1200);g.locator('#panel').hover();g.mouse.wheel(0,120);g.wait_for_timeout(900);ok('  jouée : la molette avance','étape 3' in e(),e());ok('  sans erreur',not g.er,g.er[:2]);g.close()
     # ouverture lue : l'ecran de fin
     g=ouvre(360,736);g.wait_for_function("X.ev('ready')");va(g,'o-italienne-0',900)
-    for _ in range(40):
-        b=g.locator('#ctl button',has_text='Avancer')
+    L=g.evaluate("(()=>{const o=X.ev('OPENINGS').find(o=>o.id=='italienne'),h=new X.Chess();return o.vars[0].mv.map(x=>{const m=h.move(x[0]);return[m.from,m.to]})})()")
+    for k in range(0,len(L),2):
         if g.locator('#fin').count():break
-        if b.count() and b.is_enabled():b.click()
-        g.wait_for_timeout(350)
+        joue(g,*L[k]);g.wait_for_timeout(1100)
     g.wait_for_timeout(2500);ok('ouverture : écran de fin',g.locator('#fin').count()==1);doigt(g);g.wait_for_timeout(400);ok('  balayer continue',g.locator('#fin').count()==0 and net(g),g.locator('#play').inner_text()[:80]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
     # probleme resolu
     g=ouvre(360,736);g.wait_for_function("X.ev('ready')");p=g.evaluate("(()=>{const p=X.ev('PUZZLES').find(p=>p.th=='Mat en 1'&&p.id&&p.r),m=X.ev('mk')(new X.Chess(p.start),p.mv[0][0]);return{i:p.i,l:[m.from,m.to]}})()");va(g,'c-mats',500);va(g,f'p-{p["i"]}',900);doigt(g);ok('problème pas fini : on reste',H(g)==f'#p-{p["i"]}');joue(g,*p['l']);g.wait_for_timeout(1500);n=0
