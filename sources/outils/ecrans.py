@@ -576,5 +576,64 @@ def p321():
     for a,b in T.items():ok('coup '+a,g.evaluate("t=>X.ev('lxCoup')(t)",a)==b,g.evaluate("t=>X.ev('lxCoup')(t)",a))
     va(g,'parametres',700);g.locator('#lxc button',has_text='Non').click();ok('réglage : on peut couper',g.evaluate('X.P.mo')==0);va(g,'p-0',900);ok('  plus rien n\'est souligné',g.locator('#panel .mot').count()==0);ok('  sans erreur',not g.er,g.er[:2]);g.close()
 
+@point(322)
+def p322():
+    """Balayer vers le haut mene a la suite : revisions, lecons, bilan, ouvertures, problemes. Et un texte long se lit d'abord."""
+    CAP=os.environ.get('CAP');F='rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2'
+    def doigt(g,dy=-190,x=None,y=None,pas=8,garde=None):
+        c=g.context.new_cdp_session(g);b=g.locator('#fin' if g.locator('#fin').count() else '#panel').bounding_box();X=x or b['x']+b['width']/2;Y=y or min(b['y']+b['height']-12,g.viewport_size['height']-20)
+        c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':X,'y':Y}]})
+        for i in range(1,pas+1):c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':X,'y':Y+dy*i/pas}]});g.wait_for_timeout(25)
+        if garde:g.screenshot(path=garde)
+        c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});g.wait_for_timeout(900);c.detach()
+    net=lambda g:g.evaluate("[...document.querySelectorAll('#play .main,#list,#panel')].every(e=>!e.style.transform)")
+    H=lambda g:g.evaluate('location.hash')
+    E3=[{'i':f'abc{i}','f':F,'y':'Ke7','b':'Nc6','x':'Nxe5','o':'Contre Bob','c':'Menace non vue'} for i in(1,2,3)]
+    for w,ht in((360,736),(320,568)):
+        g=ouvre(w,ht,err=E3);g.wait_for_function("X.ev('ready')");g.evaluate("()=>{X.A.rev=['e:abc1','e:abc2','e:abc3'];X.A.rvn=3;X.ev('nextRev')()}");g.wait_for_timeout(700);ok(f'{w} : première gaffe',H(g)=='#e-abc1',H(g))
+        doigt(g,-30);ok('  un petit geste ne change rien',H(g)=='#e-abc1' and net(g));doigt(g,-190,garde=CAP and f'{CAP}/bal{w}.png')
+        for _ in range(4):
+            if H(g)!='#e-abc1':break
+            doigt(g)
+        ok('  pas finie : on passe, elle reviendra',H(g)=='#e-abc2' and g.evaluate('X.A.rev.join()')=='e:abc3,e:abc1',(H(g),g.evaluate('X.A.rev.join()')));ok('  rien ne reste décalé',net(g))
+        joue(g,'b8','c6');g.wait_for_timeout(700);
+        for _ in range(4):
+            if H(g)!='#e-abc2':break
+            doigt(g)
+        ok('  finie : la suivante',H(g)=='#e-abc3',H(g));doigt(g,190);ok('  vers le bas : rien',H(g)=='#e-abc3' and net(g))
+        joue(g,'g8','h6');g.wait_for_selector('.pnv',timeout=20000);g.wait_for_timeout(1500)
+        for _ in range(6):
+            if H(g)!='#e-abc3':break
+            doigt(g)
+        ok('  pendant l\'explication aussi, après l\'avoir lue',H(g)=='#e-abc1',H(g));ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    # lecon : etape suivante, bloquee tant que ce n'est pas joue
+    g=ouvre(360,736);g.wait_for_function("X.ev('ready')");va(g,'l-0',800);e=lambda:g.locator('.bar p').inner_text();ok('leçon : étape 1','étape 1' in e());doigt(g);ok('  étape 2','étape 2' in e(),e());doigt(g);ok('  pas encore jouée : on reste','étape 2' in e(),e());ok('  rien ne reste décalé',net(g));g.keyboard.press('PageDown');g.wait_for_timeout(500);ok('  clavier : pareil','étape 2' in e());joue(g,'b1','d2');g.wait_for_timeout(1200);g.locator('#panel').hover();g.mouse.wheel(0,120);g.wait_for_timeout(900);ok('  jouée : la molette avance','étape 3' in e(),e());ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    # ouverture lue : l'ecran de fin
+    g=ouvre(360,736);g.wait_for_function("X.ev('ready')");va(g,'o-italienne-0',900)
+    for _ in range(40):
+        b=g.locator('#ctl button',has_text='Avancer')
+        if g.locator('#fin').count():break
+        if b.count() and b.is_enabled():b.click()
+        g.wait_for_timeout(350)
+    g.wait_for_timeout(2500);ok('ouverture : écran de fin',g.locator('#fin').count()==1);doigt(g);g.wait_for_timeout(400);ok('  balayer continue',g.locator('#fin').count()==0 and net(g),g.locator('#play').inner_text()[:80]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    # probleme resolu
+    g=ouvre(360,736);g.wait_for_function("X.ev('ready')");p=g.evaluate("(()=>{const p=X.ev('PUZZLES').find(p=>p.th=='Mat en 1'&&p.id&&p.r),m=X.ev('mk')(new X.Chess(p.start),p.mv[0][0]);return{i:p.i,l:[m.from,m.to]}})()");va(g,'c-mats',500);va(g,f'p-{p["i"]}',900);doigt(g);ok('problème pas fini : on reste',H(g)==f'#p-{p["i"]}');joue(g,*p['l']);g.wait_for_timeout(1500);n=0
+    while H(g)==f'#p-{p["i"]}' and n<6:doigt(g);n+=1
+    ok('  résolu : le suivant',H(g).startswith('#p-') and H(g)!=f'#p-{p["i"]}',(H(g),n));ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    # bilan d'une partie : d'une erreur a l'autre
+    g=ouvre(360,736,imp={'u':'moi','t':1,'g':[{'me':'w','r':'p','o':'Bob','d':'2026-12-20','id':'cc00001','L':{'k':0,'i':0},'bl':[],'m':'e4 e5 Qh5 Nc6 Qxf7+ Kxf7 Nf3 Nf6 Nc3 Bc5 Nxe5+ Nxe5 d4 Bxd4 Bh6 gxh6'}]});g.wait_for_function("X.ev('ready')");va(g,'relire-cc00001',500)
+    try:g.wait_for_selector('#bil',timeout=90000)
+    except Exception:pass
+    n=g.locator('.rll [data-k]').count();ok('bilan : plusieurs erreurs',n>1,n)
+    if n>1:
+        ks=g.evaluate("[...document.querySelectorAll('.rll [data-k]')].map(b=>+b.dataset.k)");g.locator('.rll [data-k]').first.click();g.wait_for_timeout(700);k0=g.evaluate('X.A.rl.k')
+        for _ in range(4):
+            if g.evaluate('X.A.rl.k')!=k0:break
+            doigt(g)
+        ok('  balayer : l\'erreur d\'après',g.evaluate('X.A.rl.k')==ks[1],(ks,g.evaluate('X.A.rl.k')));ok('  sans erreur',not g.er,g.er[:2])
+    g.close()
+    # une partie contre un bot : rien ne se balaye
+    g=ouvre(360,736);partie(g,'pepin',['e4','e5']);f=g.evaluate('X.P.game.m.length');doigt(g);ok('partie en cours : rien ne bouge',H(g)=='#partie' and g.evaluate('X.P.game.m.length')==f and net(g));g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
