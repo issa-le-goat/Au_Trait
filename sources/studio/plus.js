@@ -108,7 +108,7 @@ const by=(g,s,c)=>ALL.filter(q=>{const p=g.get(q);return p&&p.color==c&&hits(g,q
 function expl(f,m,my){const g0=new Chess(f),g=new Chess(f),v=g.move({from:m.from,to:m.to,promotion:m.promotion});if(!v)return'';const c=v.color,e=c=='w'?'b':'w',O=my?PM:PN,own=k=>O[k],his=k=>my?PN[k]:PM[k],o=[],up=t=>t[0].toUpperCase()+t.slice(1),at=(s,h)=>(h?his:own)(g.get(s).type)+' en '+s,t=v.promotion||v.piece;
  if(g.in_checkmate())return'Échec et mat ! Le roi est attaqué et toutes ses cases sont prises ou contrôlées.';
  if(v.promotion)o.push(`${up(own('p'))} se transforme en ${PN[v.promotion].slice(3)}.`);
- if(v.captured){const d=by(g0,v.to,e).length,L=PVV[v.captured]-PVV[v.piece];o.push(`${my?'Tu prends':'Il prend'} ${his(v.captured)} en ${v.to}`+(!d?`, que rien ne protégeait.`:L>0?', qui vaut plus que la pièce engagée.':L==0?" : c'est un échange à valeur égale.":'.'))}
+ if(v.captured){const d=by(g0,v.to,e).length,L=PVV[v.captured]-PVV[v.piece];o.push(`${my?'Tu prends':'Il prend'} ${his(v.captured)} en ${v.to}`+(!d?`, que rien ne protégeait.`:L>0?', qui vaut plus que la pièce engagée.':L==0?(typeof echange=='function'&&echange(g,v.to)[0]<PVV[v.captured]?`, et ${my?"l'autre":'tu'} ne peu${my?'':'x'}${my?'t':''} pas reprendre sans perdre plus.`:" : c'est un échange à valeur égale."):'.'))}
  if(/[kq]/.test(v.flags))o.push(`${up(own('k'))} se met à l'abri et la tour entre en jeu.`);
  const gA=by(g,v.to,e),gD=by(g,v.to,c),safe=!gA.length||(gD.length&&Math.min(...gA.map(s=>PVV[g.get(s).type]))>=PVV[t]);
  const T=hits(g,v.to).filter(s=>{const p=g.get(s);return p&&p.color==e&&(p.type=='k'||PVV[p.type]>PVV[t]||(p.type!='p'&&!by(g,s,e).length))}).sort((a,b)=>PVV[g.get(b).type]-PVV[g.get(a).type]);

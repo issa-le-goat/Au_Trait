@@ -481,5 +481,11 @@ def p404():
         g=ouvre();g.route(re.compile('lichess.org/api/games'),lambda r:r.fulfill(status=404,headers=CO,body='{}'));g.route(re.compile('lichess.org/api/user'),lambda r:r.fulfill(status=200 if existe else 404,headers=CO,body='{}'))
         va(g,'importer');g.locator('#si').select_option('l');g.locator('#un').fill('essai');g.locator('#fi button').click();g.wait_for_timeout(1500);t=g.locator('#ip').inner_text();ok('Lichess 404, compte '+('réel' if existe else 'inconnu'),txt in t,t);g.close()
 
+@point(405)
+def p405():
+    g=ouvre();e=lambda f,a,b:g.evaluate("([f,a,b])=>X.ev('expl')(f,{from:a,to:b},false)",[f,a,b])
+    t=e('r1bq1rk1/pp4bp/6p1/5p2/n3p3/1PB3P1/P2Q1PBP/R3NR1K b - - 0 18','a4','c3');ok('prise gardée par un fou : pas « valeur égale »','sans perdre plus' in t,t)
+    t=e('4k3/8/8/8/n7/2B5/3Q4/4K3 b - - 0 1','a4','c3');ok('vrai échange : « valeur égale »','valeur égale' in t,t);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

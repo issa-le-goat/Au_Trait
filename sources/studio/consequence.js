@@ -23,7 +23,7 @@ csPiege=(h,c)=>{const e=c=='w'?'b':'w',V=x=>PVV[x];if(h.in_check())return null;c
  for(const s of S)if(!M.some(x=>tient(x,s)))return{p:s};
  return S.length>1&&!N.some(x=>S.every(s=>tient(x,s))&&csPrend(x.g,e)[0]-x.don<2)?{d:S.slice(0,2)}:null},
 /* une suite du moteur a partir de g0 : ce que c y perd pour de bon, une fois les echanges finis. min : 2 pour une piece, 1 pour un pion */
-csPerte=(g0,pv,c,min=2)=>{const g=new Chess(g0.fen()),P=[],C=[],o='qrbnp';let ok=null;const L=(pv||[]).slice(0,9),net=()=>{const p=P.slice(),k=[];for(const x of C){const j=p.indexOf(x);j<0?k.push(x):p.splice(j,1)}const t=(a,b)=>o.indexOf(a)-o.indexOf(b);return{p:p.sort(t),c:k.sort(t),b:k.reduce((a,x)=>a+PVV[x],0)-p.reduce((a,x)=>a+PVV[x],0)}};
+csPerte=(g0,pv,c,min=2,N=9)=>{const g=new Chess(g0.fen()),P=[],C=[],o='qrbnp';let ok=null;const L=(pv||[]).slice(0,N),net=()=>{const p=P.slice(),k=[];for(const x of C){const j=p.indexOf(x);j<0?k.push(x):p.splice(j,1)}const t=(a,b)=>o.indexOf(a)-o.indexOf(b);return{p:p.sort(t),c:k.sort(t),b:k.reduce((a,x)=>a+PVV[x],0)-p.reduce((a,x)=>a+PVV[x],0)}};
  for(let i=0;i<L.length;i++){const m=g.move(L[i]);if(!m||m.promotion)break;if(m.captured)(m.color==c?C:P).push(m.captured);if(i<L.length-1&&!/x/.test(L[i+1])){const n=net();ok=n.b<=-min||n.b<0&&n.p.length&&PVV[n.p[0]]>2&&n.c.every(x=>x=='p')?n:null}}return ok&&ok.p.length?ok:null},
 /* une menace claire apres son coup : mat, ou une prise qui gagne */
 csMenace=(h,e,r)=>{const c=e=='w'?'b':'w',z=csTour(h,e);if(!z||h.in_check())return null;const m=z.moves({verbose:true}).find(x=>{const d=new Chess(z.fen());d.move(x);return d.in_checkmate()});if(m)return{m};const pris=h.moves({verbose:true}).some(x=>x.to==r.to&&x.captured&&PVV[x.captured]-(()=>{const d=new Chess(h.fen());d.move(x);return echange(d,x.to)[0]})()>=0),S=ALL.filter(s=>{const p=h.get(s);return p&&p.color==c&&/[nbrq]/.test(p.type)&&echange(z,s)[0]>=2&&!(pris&&hits(h,r.to).includes(s)&&by(h,s,e).length<2)}).sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]);if(S.length)return{s:S};
@@ -42,7 +42,7 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
   const h=new Chess(g.fen());h.move(r.san);const sur=!h.moves({verbose:true}).some(x=>x.to==r.to&&x.captured),T=hits(h,r.to).filter(s=>{const p=h.get(s);return p&&p.color==c&&p.type!='p'&&(p.type=='k'||PVV[p.type]>PVV[r.promotion||r.piece]||!by(h,s,c).length)});
   if(sur&&T.length>1&&ap>=80){const N=T.sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]).slice(0,2).map(s=>PM[h.get(s).type]);return R0('fourchette',`Fourchette${R} : ${PN[r.piece]} attaque ${N[0]} et ${N[1]}.`)}
   /* 3. une piece ou un pion en prise */
-  const val=L=>L.reduce((a,x)=>a+PVV[x],0),pe=perdu(f,san,r),lg=o.pv&&o.pv.length>2,vrai=pe&&lg?csPerte(g0,[san,...o.pv],c,1):null;
+  const val=L=>L.reduce((a,x)=>a+PVV[x],0),pe=perdu(f,san,r),lg=o.pv&&o.pv.length>2,vrai=pe&&lg?csPerte(g0,[san,...o.pv],c,1,10):null;
   /* la suite du moteur rend une partie de ce qui est pris sur cette case : on annonce le vrai compte, ou rien */
   const juste=!pe||!lg||o.l===undefined||o.l>=80*(val(pe.p)-val(pe.c))||vrai&&val(pe.p)-val(pe.c)+vrai.b<1.5;if(pe&&!juste)evite=r.to;if(pe&&!juste&&vrai&&vrai.b<=-1)return R0('perte',`Après <b>${fr(r.san)}</b>, t${csPer(vrai).slice(1)}`);
   if(r.promotion&&!sur&&r.captured&&r.captured!='p')return R0('perte',`Après <b>${fr(r.san)}</b>, tu perds ${PM[r.captured]} contre un pion.`);
@@ -50,7 +50,7 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
   if(pe&&juste)return R0('prise',`<b>${fr(r.san)}</b>, et t${perduTxt(pe).slice(1)}`,r.to);
   const gr=ap>=80?csPiege(h,c):null,ha=s=>PM[h.get(s).type]+' en '+s;if(gr&&gr.p)return R0('piege',`<b>${fr(r.san)}</b> piège ${PM[h.get(gr.p).type]}.`,gr.p);
   if(gr)return R0('double',`Après <b>${fr(r.san)}</b>, ${ha(gr.d[0])} et ${ha(gr.d[1])} sont attaqués : tu ne peux pas sauver les deux.`,gr.d[0]);
-  if(o.grave){const x=csPerte(g,o.pv,c),kr=ALL.find(s=>{const p=g.get(s);return p&&p.type=='k'&&p.color==c}),y1=c=='w'?'1':'8',ab=['f1','g1','h1','a1','b1','c1'].includes(kr[0]+(kr[1]==y1?1:0)),cl=s=>s.charCodeAt(0);
+  if(o.grave){/* le compte part de mon coup : ce que je viens de prendre est a moi */const x=csPerte(g0,[san,...(o.pv||[])],c,2,10),kr=ALL.find(s=>{const p=g.get(s);return p&&p.type=='k'&&p.color==c}),y1=c=='w'?'1':'8',ab=['f1','g1','h1','a1','b1','c1'].includes(kr[0]+(kr[1]==y1?1:0)),cl=s=>s.charCodeAt(0);
    /* un pion pousse devant le roi roque, et aucune piece perdue : c'est la vraie raison */
    if(m.piece=='p'&&!m.captured&&!(r.captured&&r.captured!='p')&&ab&&kr[1]==y1&&m.from[1]==(c=='w'?'2':'7')&&Math.abs(cl(m.from)-cl(kr))<2&&(!x||x.p.every(k=>k=='p'))&&tot>14&&ALL.some(s=>{const p=g.get(s);return p&&p.type=='q'&&p.color==e}))return R0('roi',`Ce pion protégeait ton roi, qui est maintenant exposé.${x?` Après <b>${fr(r.san)}</b>, t${csPer(x).slice(1)}`:''}`);
    if(x)return R0('perte',`Après <b>${fr(r.san)}</b>, t${csPer(x).slice(1)}`);
@@ -69,7 +69,7 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
  const nu=ALL.filter(s=>{const p=g.get(s);return p&&p.color==c&&p.type!='k'&&!by(g,s,c).length&&g.moves({verbose:true}).some(x=>x.to==s&&x.captured)}).sort((a,b)=>PVV[g.get(b).type]-PVV[g.get(a).type]).find(pvPrend);if(nu)return R0('prise',`${csCap(at(nu))} est attaqué${csQui(g.get(nu).type)?'e':''}, et rien ne ${csQui(g.get(nu).type)?'la':'le'} défend.`,nu);
  /* 4 bis. son echange force ton roi a reprendre, ou la suite coute un pion */
  if(o.grave&&r){const h=new Chess(g.fen());h.move(r.san);const w=h.moves({verbose:true}).filter(x=>x.to==r.to&&x.captured);if(D1&&tot>16&&w.length&&w.every(x=>x.piece=='k'))return R0('roque',`Après <b>${fr(r.san)}</b>, ton roi doit reprendre : tu ne peux plus roquer.`);
-  if(!(r.captured&&!w.length)&&csPerte(g,o.pv,c,1))return R0('perte',`Après <b>${fr(r.san)}</b>, tu perds un pion.`)}
+  if(!(r.captured&&!w.length)&&csPerte(g0,[san,...(o.pv||[])],c,1,10))return R0('perte',`Après <b>${fr(r.san)}</b>, tu perds un pion.`)}
  /* 5. le roi expose : un pion devant lui a bouge */
  const fil=s=>s.charCodeAt(0),dev=m.piece=='p'&&Math.abs(fil(m.from)-fil(K))<2&&(c=='w'?m.from[1]>K[1]:m.from[1]<K[1])&&Math.abs(m.from[1]-K[1])<=2,dq=ALL.some(s=>{const p=g.get(s);return p&&p.type=='q'&&p.color==e});/* pour une vraie erreur, seulement si sa reponse vise le roi */
  const vise=!o.grave||!r||(h=>{h.move(r.san);return h.in_check()||hits(h,r.to).some(s=>Math.abs(fil(s)-fil(K))<2&&Math.abs(s[1]-K[1])<2)||/^[gh]1|^[gh]8|^[abc]1|^[abc]8/.test(K)&&!r.captured&&Math.abs(fil(r.to)-fil(K))<2})(new Chess(g.fen()));if(dev&&vise&&dq&&tot>14&&(K[1]==(c=='w'?1:8)||K[1]==(c=='w'?2:7))&&(!/^[de]/.test(K)||/^f/.test(m.from)))return R0('roi',`Ce pion protégeait ton roi, qui est maintenant plus exposé.`);

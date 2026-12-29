@@ -34,5 +34,6 @@ V('le roi sort du carré','8/8/4p1p1/p1P2kPp/P6P/4K3/8/8 b - h3 0 40|Kg4','c6',/
 V('mat en deux, pas tout de suite','rnbqkb1r/pppp1ppp/8/4P3/8/4n2P/PPPNPPP1/R1BQKBNR w KQkq - 1 5|fxe3','Qh4+',/te mater en 2 coups/,29996,'c3',{grave:1,l:900,pv:'Qh4+ g3 Qxg3#'});
 V('le roi exposé est nommé','r1bqk2r/pppp1ppp/8/4n3/1b2n3/1B6/PPPP1PPP/RNBQ1RK1 w kq - 2 7|g4','h5',/protégeait ton roi/,790,'Qe2',{grave:1,l:750,pv:'h5 Qe2 d5 d4 hxg4'});
 V('le roi exposé, et des pions perdus','r1bqk2r/pppp1ppp/8/4n3/1b2n3/1B6/PPPP1PPP/RNBQ1RK1 w kq - 2 7|g4','Bc5',/protégeait ton roi, qui est maintenant exposé/,790,'Qe2',{grave:1,l:750,pv:'Bc5 Qe2 Bxf2+ Rxf2 Nxf2 Qxf2 d5'});
+V('échange de dames : pas « tu perds ta dame »','r3k2r/1pp1qp1p/p1p5/5bb1/7P/2p5/PPP1QPP1/R3KRN1 w Qkq - 0 14|Qxe7+','Bxe7',/gagner un fou/,250,'hxg5',{grave:1,l:350,pv:'Bxe7 bxc3 Bf6 Rd1 O-O',pv0:'hxg5 Qxe2+ Nxe2 cxb2 Rb1 O-O'});
 V('promotion avec prise','4r1kr/1pp2pp1/2n1b3/7p/1q2PP2/2N1B3/Pp3QPN/R3K2R w KQ - 0 20|Kd2','bxa1=Q',/tu perds ta tour contre un pion/,900,'Rb1',{grave:1,l:600,pv:'bxa1=Q Rxa1 Bxc4'});
 process.exit(ko?1:0);
