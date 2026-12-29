@@ -357,5 +357,31 @@ def p302():
     for _ in range(2):g.locator('#ctl button',has_text=re.compile('Abandonner|Sûr')).click();g.wait_for_timeout(300)
     g.wait_for_timeout(1000);ok('joueur de club : pas de leçon de débutant',g.locator('.sgc').count()==0);g.close()
 
+@point(303)
+def p303():
+    """Installer l'appli : le menu de gauche des le debut, une fenetre, proposee une seule fois. Sur le vrai site construit."""
+    CAP=os.environ.get('CAP')
+    UA={'android':'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36','iphone':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1','pc':None}
+    INV="()=>{const e=new Event('beforeinstallprompt');e.prompt=()=>{window.DEM=1};e.userChoice=Promise.resolve({outcome:'accepted'});dispatchEvent(e)}"
+    def site(q,neuf=0,w=390,ht=844,d=None,**ls):
+        c=BR.new_context(viewport={'width':w,'height':ht},has_touch=True,service_workers='block',**({'user_agent':UA[q]} if UA[q] else {}));g=c.new_page();g.er=[];g.on('pageerror',lambda e:g.er.append(str(e)))
+        g.goto(U+'manifest.webmanifest');g.evaluate("([d,ls])=>{localStorage.anim='0';if(d)localStorage.atelier=JSON.stringify(d);for(const k in ls)localStorage[k]=ls[k]}",[None if neuf else {**BASE,**(d or {})},ls]);g.goto(U);g.wait_for_timeout(1500);return g
+    menu=lambda g:(g.locator('#hb button').first.click(),g.wait_for_timeout(500))
+    for w,ht in((390,844),(320,568)):
+        g=site('android',w=w,ht=ht);g.wait_for_selector('#ins',timeout=9000);b=g.locator('#ins button').all_inner_texts();ok(f'{w} : proposé sur l\'accueil',b==['Installer','Plus tard'],b)
+        r=g.evaluate("()=>{const r=document.querySelector('#ins').getBoundingClientRect();return [r.left>=0,r.right<=innerWidth,r.top>=0,r.bottom<=innerHeight,...[...document.querySelectorAll('#ins button')].map(b=>b.offsetHeight>=44)]}");ok('  tient dans l\'écran',all(r),r)
+        if CAP:g.screenshot(path=f'{CAP}/i-pop{w}.png')
+        g.locator('#ins .nn').click();ok('  plus tard : fermé',g.locator('#ins').count()==0);g.reload();g.wait_for_timeout(5000);ok('  jamais proposé deux fois',g.locator('#ins').count()==0)
+        menu(g);ok('  dans le menu',g.locator('#dwi').inner_text()=="Installer l'appli")
+        if CAP:g.screenshot(path=f'{CAP}/i-menu{w}.png')
+        g.locator('#dwi').click();g.wait_for_timeout(500);ok('  le menu ouvre la fenêtre',g.locator('#ins').count()==1 and not g.evaluate("document.body.classList.contains('dw')"))
+        g.evaluate(INV);g.locator('#ins .go').click();g.wait_for_timeout(400);ok('  Installer : la vraie demande du téléphone',g.evaluate('window.DEM')==1 and g.locator('#aide').count()==0)
+        g.evaluate("dispatchEvent(new Event('appinstalled'))");menu(g);ok('  installée : l\'option disparaît',g.locator('#dwi').count()==0);ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    g=site('android',neuf=1);g.wait_for_timeout(5000);ok('toute première visite : rien par-dessus l\'accueil de bienvenue',g.locator('#ins').count()==0 and g.locator('#ob').count()==1)
+    g.locator('#ob .obs').click();g.wait_for_selector('#ins',timeout=9000);ok('  proposé juste après',True);g.keyboard.press('Escape');g.wait_for_timeout(200);ok('  Échap ferme',g.locator('#ins').count()==0);g.close()
+    g=site('iphone');g.wait_for_selector('#ins',timeout=9000);g.locator('#ins .go').click();g.wait_for_timeout(300);ok('iPhone : les étapes','Partager' in g.locator('#aide').inner_text());g.close()
+    g=site('android',installer='non');g.wait_for_timeout(4500);ok('déjà refusé : on ne redemande pas',g.locator('#ins').count()==0);menu(g);ok('  mais l\'option reste au menu',g.locator('#dwi').count()==1);g.close()
+    g=site('pc',w=1366,ht=768);g.wait_for_timeout(4500);ok('ordinateur : rien ne s\'ouvre seul',g.locator('#ins').count()==0);menu(g);g.locator('#dwi').click();g.wait_for_timeout(400);ok('  le menu donne le code à scanner',g.locator('#ins svg').count()==1);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

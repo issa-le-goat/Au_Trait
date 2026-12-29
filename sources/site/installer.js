@@ -30,9 +30,44 @@
   /* rien a installer tant que la premiere lecon n'est pas finie */
   const fini = () => { try { const p = JSON.parse(localStorage.getItem('atelier')) || {}; return Object.keys(p.o || {}).length + Object.keys(p.ls || {}).length + ((p.pp || {}).pion ? 1 : 0) > 0 } catch (e) { return false } };
 
+  /* ---- la fenetre : ouverte depuis le menu, et proposee une seule fois sur l'accueil d'un telephone ---- */
+  let vuIci = false;
+  const VU = 'installer-vu', deja = () => { try { return localStorage.getItem(VU) } catch (e) { return '1' } };
+  const lance = async () => {
+    if (!invite) return aide();
+    const i = invite; invite = null; i.prompt();
+    const r = await i.userChoice; if (r.outcome === 'accepted') { const d = document.querySelector('#pose'); if (d) d.remove() }
+  };
+  const fenetre = () => {
+    if (document.querySelector('#ins')) return;
+    const pc = !ios && !android && !invite, d = document.createElement('dialog'), avant = document.activeElement;
+    d.id = 'ins'; d.setAttribute('aria-labelledby', 'insh');
+    d.innerHTML = pc
+      ? '<h2 id="insh">Au trait sur ton téléphone</h2>' + QR + '<p>Scanne ce code avec l\'appareil photo de ton téléphone. L\'appli s\'installe depuis là-bas.</p><button class="nn">Fermer</button>'
+      : '<img src="logo/icone-180.png" alt="" width="76" height="76"><h2 id="insh">Installer Au trait ?</h2><p>Une vraie icône sur ton écran d\'accueil, en plein écran, même sans internet. C\'est gratuit, et ça se retire quand tu veux.</p><button class="go">Installer</button><button class="nn">Plus tard</button>';
+    document.body.append(d);
+    const fin = () => { if (d.open && d.close) d.close(); d.remove(); if (avant && avant.isConnected && avant.focus) avant.focus({ preventScroll: true }) };
+    d.oncancel = e => { e.preventDefault(); fin() };
+    d.onclick = e => { if (e.target === d || e.target.closest('.nn')) return fin(); if (e.target.closest('.go')) { fin(); lance() } };
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  };
+  /* une seule fois, quand l'accueil est la et que rien d'autre ne demande l'attention */
+  const proposer = () => {
+    if (!(ios || android) || deja() || lu()) return;
+    let calme = 0;
+    const t = setInterval(() => {
+      const h = location.hash, libre = /^#?(ouvertures)?$/.test(h) && !document.hidden && document.querySelector('.home') && !document.querySelector('#intro,#ob,.unl,#cqs,#sheet,#sua,#aide,#ins,dialog[open]') && !document.body.classList.contains('dw');
+      calme = libre ? calme + 1 : 0;
+      if (calme < 4) return;
+      clearInterval(t); try { localStorage.setItem(VU, '1') } catch (e) {}
+      vuIci = true; const c = document.querySelector('#pose'); if (c) c.remove(); fenetre();
+    }, 500);
+  };
+  window.auInstaller = { dispo: () => lu() !== 'oui' || !!invite, ouvre: fenetre };
+
   const poser = () => {
     const c = document.querySelector('#list .hq .hl');
-    if (!c || !document.querySelector('.home') || document.querySelector('#pose') || lu() === 'non') return;
+    if (!c || !document.querySelector('.home') || document.querySelector('#pose') || lu() === 'non' || vuIci) return;
     if (!fini()) return;
     const d = document.createElement('div');
     d.id = 'pose';
@@ -46,10 +81,7 @@
     d.innerHTML = '<img src="logo/icone-180.png" alt="" width="52" height="52"><span><b>Mets Au trait sur ton téléphone</b><small>Une vraie icône, en plein écran, même sans internet.</small></span><button class="go">Installer</button><button class="nn">Non merci</button>';
     c.append(d);
     d.querySelector('.nn').onclick = () => { note('non'); d.remove() };
-    d.querySelector('.go').onclick = async () => {
-      if (invite) { const i = invite; invite = null; i.prompt(); const r = await i.userChoice; if (r.outcome === 'accepted') d.remove(); return }
-      aide();
-    };
+    d.querySelector('.go').onclick = lance;
   };
 
   const aide = () => {
@@ -75,7 +107,8 @@
   };
 
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; poser() });
-  addEventListener('appinstalled', () => { note('oui'); const d = document.querySelector('#pose'); if (d) d.remove() });
+  addEventListener('appinstalled', () => { note('oui'); invite = null; const d = document.querySelector('#pose'); if (d) d.remove() });
   new MutationObserver(poser).observe(document.querySelector('#list'), { childList: true });
   poser();
+  proposer();
 })();
