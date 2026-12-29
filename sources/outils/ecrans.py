@@ -444,5 +444,14 @@ def p306():
     g=ouvre();va(g,'mats',600);t(g,'touchstart',(300,300));t(g,'touchmove',(250,300));t(g,'touchmove',(120,300));t(g,'touchend');g.wait_for_timeout(700);ok('un vrai balayage change toujours d\'onglet',g.evaluate('location.hash')=='#profil' and n(g)==0,g.evaluate('location.hash'));g.close()
     g=ouvre();va(g,'ouvertures',600);t(g,'touchstart',(60,300));t(g,'touchmove',(110,300));t(g,'touchmove',(240,300));t(g,'touchend');g.wait_for_timeout(700);ok('balayer depuis l\'accueil ouvre toujours le menu',g.evaluate("document.body.classList.contains('dw')") and n(g)==0);g.close()
 
+@point(401)
+def p401():
+    def fin(i,f,a,b,n=15):
+        g=ouvre();g.evaluate("([i,f,n])=>{const J=X.ev('LESS[FIN0+'+i+'].jeu');J.f=f;J.n=n}",[i,f,n]);va(g,f'finale-{i}',900);joue(g,a,b);t=attend(g,'Réussi|Pas cette fois',20000);er=g.er[:1];g.close();return t,er
+    t,e=fin(14,'Q6R/5k2/8/r7/8/5K2/8/8 b - - 0 1','a5','a8');ok('Vancura : la dame prise, mais la tour perdue ensuite',"Pas cette fois" in t and not e,t[:90])
+    t,e=fin(14,'Q7/5k2/8/r7/8/5K2/8/8 b - - 0 1','a5','a8');ok('Vancura : la dame prise pour rien','Réussi' in t and not e,t[:90])
+    t,e=fin(15,'8/8/8/8/8/4K3/2k5/1q6 w - - 0 1','e3','f3',1);ok('fous : une dame noire sur l\'échiquier','Pas cette fois' in t and not e,t[:90])
+    t,e=fin(13,'8/5pk1/6p1/7p/5K1P/p5P1/r4P2/8 w - - 0 1','f4','f3',1);ok('quinze coups, mais une tour de moins','Pas cette fois' in t and not e,t[:90])
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

@@ -131,6 +131,7 @@ python3 studio/points.py
 python3 studio/reprendre.py
 python3 studio/balayage.py
 python3 studio/ronds.py
+python3 studio/juste-finales.py
 python3 studio/doublons.py
 python3 studio/build.py
 echo ok
