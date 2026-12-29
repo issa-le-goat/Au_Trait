@@ -282,5 +282,51 @@ def p201():
     g.locator('#ctl button',has_text='Autre coup').click();g.wait_for_timeout(200);t=juge(g,'d1','g4');ok('noirs : dame sortie trop tôt','Réponds d5' in t,t[:200]);g.close()
     g=ouvre(o={});g.evaluate("X.A.next='test'");va(g,'o-italienne-0',900);joue(g,'e2','e4');g.wait_for_timeout(1700);ok('de mémoire : pas de bouton',g.locator('#aco').count()==0);g.close()
 
+@point(301)
+def p301():
+    """Les premiers pas, comme quelqu'un qui n'a jamais joue : chaque lecon, chaque ecran, puis la suite."""
+    CAP=os.environ.get('CAP')
+    MES="()=>{const p=document.querySelector('#panel'),c=[...document.querySelectorAll('#ctl button,#panel button')];return [document.documentElement.scrollWidth>innerWidth+1,p.scrollHeight-p.clientHeight,Math.min(...c.map(b=>b.getBoundingClientRect().height)),document.querySelector('#ctl').getBoundingClientRect().bottom>innerHeight+1]}"
+    for w,ht in((390,844),(320,568),(1366,768)):
+        g=ouvre(w,ht,o={},xp=0,pp={'z':1});K=g.evaluate("X.ev('PAS.map(p=>[p.k,p.e.length])')");va(g,'pas-plateau');lar=[];defil=[];petit=[];bas=[];vus=[]
+        for k,n in K:
+            if g.evaluate('location.hash')!='#pas-'+k:
+                if k=='pat':g.wait_for_timeout(300)
+                ok(f'{w} : on arrive à {k}',False,g.evaluate('location.hash'));va(g,'pas-'+k)
+            for j in range(n):
+                e=g.evaluate("([k,j])=>X.ev('PAS').find(p=>p.k==k).e[j]",[k,j]);g.wait_for_timeout(120)
+                if j==n-1 or CAP:g.wait_for_timeout(250)
+                if CAP and w==390:g.wait_for_timeout(500);g.screenshot(path=f'{CAP}/{k}-{j+1:02d}.png')
+                m=g.evaluate(MES);lar+=[k]*m[0];bas+=[k]*m[3]
+                if m[2]<43.5:petit.append((k,j,m[2]))
+                if m[1]>4:defil.append((k,j+1,m[1]))
+                if e['t']=='touche':
+                    tape(g,'h5');vus.append('Là' in g.locator('#panel').inner_text());tape(g,e['c'][0])
+                elif e['t']=='quiz':g.locator('.ppq button').nth(e['i']).click()
+                elif e['t']=='joue':
+                    if e.get('p'):g.wait_for_timeout(800)
+                    g.locator('#ctl button',has_text='Aide-moi').click()
+                    s=g.evaluate("()=>{const e=X.B.arr[0];return [e[0],e[1]]}");joue(g,*s)
+                    if g.locator('.pro').count():g.locator('.pro button').first.click()
+                g.wait_for_timeout(120)
+                b=g.locator('#ctl .pri')
+                if not b.count():ok(f'{w} : {k} {j+1} réussie',False,g.locator('#panel').inner_text()[:90]);g.evaluate("location.hash='pas'");break
+                b.click()
+            g.wait_for_timeout(250)
+            if k=='mats':ok(f'{w} : après le mat, jouer ou continuer',g.locator('#ctl button').all_inner_texts()==['Refaire','Jouer','Continuer'] and g.evaluate("X.ev('ppFini')()"),g.locator('#ctl button').all_inner_texts())
+            g.locator('#ctl .pri').click();g.wait_for_timeout(450)
+        ok(f'{w} : tout le cours, {sum(n for _,n in K)} écrans',g.evaluate("X.ev('ppTout')()"),g.evaluate('X.P.pp'));ok('  la suite : première partie',g.evaluate('location.hash').startswith('#premiere'),g.evaluate('location.hash'))
+        ok('  rien ne dépasse',not lar and not bas,(lar,bas));ok('  boutons assez grands',not petit,petit[:4]);ok('  un mot quand on se trompe',all(vus),vus);print('     à faire défiler :',defil);ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    # une erreur ne bloque pas, l'aide montre le coup
+    g=ouvre(o={},pp={'z':1});va(g,'pas-pion');g.locator('#ctl .pri').click();g.wait_for_timeout(200);joue(g,'d4','e5');t=g.locator('#panel').inner_text();ok('coup interdit : on dit pourquoi','prend en diagonale' in t,t[:90]);g.close()
+    # celui qui avait deja fini n'est pas renvoye au debut
+    V={x:1 for x in('pion','tour','fou','dame','cavalier','roi')}
+    g=ouvre(pp={**V,'mats':3,'mx':1,'v':1});ok('ancien parcours fini : rien ne change',g.evaluate("X.ev('ppFini')()") and g.evaluate("!X.ev('ppReste')()"));va(g,'pas');ok('  les nouvelles leçons sont là',g.locator('.ppl button').count()==len(K));g.close()
+    g=ouvre(o={},pp={'saute':True,'tour':1,'fou':1,'dame':1,'roi':1,'pion':1,'v':1});ok('petit test déjà passé : seulement ce qui manque',g.evaluate("X.ev('ppNx')()")=='cavalier');g.close()
+    # premiere visite
+    g=ouvre(o={},xp=0,lvl=None,ob=0);g.evaluate("()=>{localStorage.clear();localStorage.anim='0'}");g.goto(U);g.reload();g.wait_for_selector('#ob',timeout=15000);g.wait_for_timeout(500);b=g.locator('#ob [data-n]');ok('« Je n\'ai jamais joué » en premier',b.count()==5 and 'jamais' in b.first.inner_text())
+    b.first.click();g.wait_for_timeout(400);t=g.locator('#ob').inner_text();ok('pas de question sur Chess.com','Chess.com' not in t and 'premier coup' in t,t[:60]);x=g.locator('.obb').bounding_box();q=x['width']/8
+    g.mouse.click(x['x']+4.5*q,x['y']+6.5*q);g.mouse.click(x['x']+4.5*q,x['y']+4.5*q);g.wait_for_timeout(300);ok('puis la première leçon',g.locator('#obn').inner_text()=='Ma première leçon');g.locator('#obn').click();g.wait_for_timeout(700);ok('  bien ouverte',g.evaluate('location.hash')=='#pas-plateau');ok('sans erreur',not g.er,g.er[:2]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

@@ -29,7 +29,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **La pièce de l'accueil** : pion, puis fou au niveau 10, cavalier à 20, tour à 30, dame à 40 et roi à 50. Chaque nouvelle pièce écrase la précédente
 - **Plein soleil** : six plateaux avec de vraies pièces en 3D et leurs ombres, ouverts à tous. Les images sont fabriquées avec Blender par `sources/outils/soleil`
 - **Succès** : 49 logos dessinés, du plus facile au plus dur : chaque ouverture jouée et contrée, dix-sept mats, le coup brillant, la prise en passant, 10, 20 et 30 jours de suite, les problèmes, les bots et le dernier niveau. Les neuf plus durs sont dorés. `node sources/outils/succes.js` contrôle les motifs de mat
-- **Premiers pas** : comment bougent les pièces, puis trois mats, pour qui n'a jamais joué
+- **Premiers pas** : quinze leçons pour qui n'a jamais joué, de l'échiquier au mat, puis comment lire un coup (Dxe5, Cf3, O-O)
 - **Mode clair** : un curseur où une tour noire (nuit) devient blanche (jour) en sautant sur un pion
 - **Trois couleurs suffisent** : `--c60` (fond), `--c30` (cartes), `--c10` (action) : chaque palette a sa version sombre et sa version claire, dans `sources/couleurs.css`. Tout le reste en est un mélange
 - **Des couleurs qui ont un sens** : l'accent montre où appuyer, une autre couleur est réservée aux réussites
