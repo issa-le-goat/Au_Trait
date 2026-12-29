@@ -24,5 +24,14 @@ ok('arche de Noé','r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R w KQkq - 0
 ok('perte dans la suite du moteur','4k3/8/8/8/8/8/4K3/8 w - - 0 1|Kd3','Kd7',/^(?!.*tu perds)/,0,'',{grave:1,pv:['Kd7','Kd4']});
 ok('deux pièces attaquées','rnbqkb1r/ppp2ppp/4p3/8/3Pn3/3BB3/PPP3PP/RN1QK1NR b KQkq - 1 6|Qh4+','g3',/ta dame en h4/,300,'',{grave:1});
 ok('perte à la fin des échanges','r2q1rk1/pb1p1ppp/1pn5/3Npn2/1PP5/P3P1P1/3P1PBP/R1BQK2R b KQ - 0 12|Nce7','Nxe7+',/^Après Nxe7\+, tu perds ta tour\.$/,300,'',{grave:1,pv:'Nxe7+ Nxe7 Bxb7 d5 Bxa8 Qxa8 c5 f5 O-O'.split(' ')});
-ok('occasion manquée','r2qkbnr/ppp1pppp/2n5/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 5|a3','e6',/côté de Bb5/,0,'Bb5',{grave:1});
+ok('rien de perdu tout de suite : on ne l\'invente pas','r2qkbnr/ppp1pppp/2n5/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 5|a3','e6',/nettement moins bonne/,0,'Bb5',{grave:1});
+/* fautes relevees par des testeurs, notes et suites du moteur */
+const V=(n,s,rep,re,ap,mieux,o)=>ok(n,s,rep,re,ap,mieux,{...o,pv:o.pv.split(' '),pv0:(o.pv0||'').split(' ').filter(Boolean)});
+V('reprise par l\'autre fou : pas « ta tour contre un pion »','r4r2/ppp2p2/5k2/3BR3/4p2p/2P2b1P/PPP2P1K/8 w - - 3 24|Bxe4','Kxe5',/perds ta tour contre un fou et un pion/,900,'Rxe4',{l:70,pv:'Kxe5 Bxf3 Rad8 Be2 Rd2 Bd3'});
+V('le pion h5 n\'est pas la raison','r4rk1/1pp2pp1/p1nbb3/2q1p1Np/P1P1Q3/8/1P2B1PP/R1K2R2 b - - 10 26|Rfe8','Qh7+',/^(?!.*h5)/,-466,'f5',{grave:1,l:373,pv:'Qh7+ Kf8 Kb1'});
+V('le pion h3 n\'est pas la raison','1k1r4/pp1qb3/3p3p/3Qn1p1/3RB3/1P3P1P/P4P2/4R1K1 w - - 12 34|Re3','Qc6',/^(?!.*h3)/,-279,'Rb4',{grave:1,l:540,pv:'Qc6 Qe6 Qd7 Qxh6 Qc8'});
+V('le roi sort du carré','8/8/4p1p1/p1P2kPp/P6P/4K3/8/8 b - h3 0 40|Kg4','c6',/roi s'éloigne trop du pion c5/,1455,'Ke5',{grave:1,l:1297,pv:'c6'});
+V('mat en deux, pas tout de suite','rnbqkb1r/pppp1ppp/8/4P3/8/4n2P/PPPNPPP1/R1BQKBNR w KQkq - 1 5|fxe3','Qh4+',/te mater en 2 coups/,29996,'c3',{grave:1,l:900,pv:'Qh4+ g3 Qxg3#'});
+V('le roi exposé est nommé','r1bqk2r/pppp1ppp/8/4n3/1b2n3/1B6/PPPP1PPP/RNBQ1RK1 w kq - 2 7|g4','h5',/protégeait ton roi/,790,'Qe2',{grave:1,l:750,pv:'h5 Qe2 d5 d4 hxg4'});
+V('promotion avec prise','4r1kr/1pp2pp1/2n1b3/7p/1q2PP2/2N1B3/Pp3QPN/R3K2R w KQ - 0 20|Kd2','bxa1=Q',/tu perds ta tour contre un pion/,900,'Rb1',{grave:1,l:600,pv:'bxa1=Q Rxa1 Bxc4'});
 process.exit(ko?1:0);

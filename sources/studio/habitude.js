@@ -12,12 +12,13 @@ habTxt=(z,f,san,rep)=>{const g=new Chess(f),m=g.move(san);if(!m||!z||!z.k)return
  if(z.k=='perte')return m.captured||r&&r.captured?'Avant un échange, compte les prises jusqu\'à la dernière.':'Avant de jouer, cherche sa réponse la plus gênante, puis encore la suivante.';
  if(z.k=='menace')return N&&bouge?`Avant de bouger ${N}, vérifie quelles pièces peuvent l'attaquer.`:'Avant de jouer, demande-toi quelle pièce il pourra attaquer au coup suivant.';
  if(z.k=='roque')return'Garde ton roi et tes tours sur place jusqu\'au roque.';if(z.k=='roi')return'Garde les pions devant ton roi, sauf si tu as compté sa réponse.';if(z.k=='enferme')return'Avant de poser une pièce, regarde si elle bloque les autres.';if(z.k=='dev')return'Au début, sors une pièce nouvelle à chaque coup.';
+ if(z.k=='carre')return'En finale, vérifie que ton roi peut encore rattraper son pion avant de t\'éloigner.';if(z.k=='echec')return'Avant chaque coup, cherche les échecs qu\'il peut donner à ton roi.';
  if(z.k=='rate')return'Avant chaque coup, regarde les échecs, puis les prises, puis les menaces.';
  return'Avant chaque coup, demande-toi quelle réponse te gênerait le plus.'};
 /*FINH*/
 /* ==== « Pourquoi ? » contre un bot : ma suite et la sienne sur l'echiquier, puis la regle ==== C : {f, san, pv, z, dit} */
 const pqBot=C=>{const g=new Chess(C.f),me=g.turn(),d0=pqMat(g,me),v=g.move(C.san),mv=[[v.san,'']],sc=[],V=n=>`${n} point${n>1?'s':''}`;let pr=null;
  (C.pv||[]).slice(0,3).forEach((s,i)=>{const f=g.fen(),m=g.move(s);if(!m)return;mv.push([m.san,'']);const moi=i%2==1,d=pqMat(g,me)-d0;let x=g.in_checkmate()?'Échec et mat.':'';
-  if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil(e,C.dit)&&/attaque|fourchette|échec|prend|transforme|protège /.test(e)&&!/valeur égale|sacrifice/.test(e)?e:d<0?`Tu as ${V(-d)} de moins qu'avant ton coup.`:moi?m.captured?`Tu reprends ${PN[m.captured]}.`:'C\'est ta meilleure réponse.':d>0?'Il attend son heure : rien n\'est encore pris.':'Pour l\'instant, le matériel est égal.'}
-  if(x==pr)x=moi?'C\'est ta meilleure réponse.':'Et la pression continue.';pr=x;sc.push({n:i+2,t:moi?'D':'S',x,s:m.san})});
+  if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil(e,C.dit)&&/attaque|fourchette|échec|prend|transforme|protège /.test(e)&&!/valeur égale|sacrifice/.test(e)?e:d<0?`Tu as ${V(-d)} de moins qu'avant ton coup.`:moi?m.captured?`Tu reprends ${PN[m.captured]}.`:'C\'est ce que jouerait le moteur à ta place.':d>0?'Il attend son heure : rien n\'est encore pris.':'Pour l\'instant, tu n\'as rien perdu de plus.'}
+  if(x==pr)x=moi?'C\'est ce que jouerait le moteur à ta place.':'Et la pression continue.';pr=x;sc.push({n:i+2,t:moi?'D':'S',x,s:m.san})});
  sc.push({n:mv.length,t:'R',x:habTxt(C.z,C.f,C.san,C.pv&&C.pv[0]?{san:C.pv[0]}:null)});return{start:C.f,side:me,mv,sc}};
