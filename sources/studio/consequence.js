@@ -40,7 +40,7 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
  const ca=csCarre(f,m,mieux);if(ca)return R0('carre',ca);
  let evite='';if(r){/* 2. la fourchette : deux pieces de plus grande valeur, ou sans defense, attaquees par une piece qu'on ne reprend pas. La capture compte aussi */
   const h=new Chess(g.fen());h.move(r.san);const sur=!h.moves({verbose:true}).some(x=>x.to==r.to&&x.captured),T=hits(h,r.to).filter(s=>{const p=h.get(s);return p&&p.color==c&&p.type!='p'&&(p.type=='k'||PVV[p.type]>PVV[r.promotion||r.piece]||!by(h,s,c).length)});
-  if(sur&&T.length>1&&ap>=80){const N=T.sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]).slice(0,2).map(s=>PM[h.get(s).type]);return R0('fourchette',`Fourchette${R} : ${PN[r.piece]} attaque ${N[0]} et ${N[1]}.`)}
+  if(sur&&T.length>1&&ap>=80){const N=T.sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]).slice(0,2).map(s=>PM[h.get(s).type]);return R0('fourchette',`Fourchette${R} : ${PN[r.piece]} attaque ${N[0]} et ${N[1]} en même temps, et tu ne peux pas sauver les deux.`)}
   /* 3. une piece ou un pion en prise */
   const val=L=>L.reduce((a,x)=>a+PVV[x],0),pe=perdu(f,san,r),lg=o.pv&&o.pv.length>2,vrai=pe&&lg?csPerte(g0,[san,...o.pv],c,1,10):null;
   /* la suite du moteur rend une partie de ce qui est pris sur cette case : on annonce le vrai compte, ou rien */
@@ -48,7 +48,7 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
   if(r.promotion&&!sur&&r.captured&&r.captured!='p')return R0('perte',`Après <b>${fr(r.san)}</b>, tu perds ${PM[r.captured]} contre un pion.`);
   if(r.promotion&&sur&&ap>=80)return R0('perte',`Après <b>${fr(r.san)}</b>, ${r.captured&&r.captured!='p'?`tu perds ${PM[r.captured]}, et `:''}son pion devient ${PUNE[r.promotion]}.`);
   if(pe&&juste)return R0('prise',`<b>${fr(r.san)}</b>, et t${perduTxt(pe).slice(1)}`,r.to);
-  const gr=ap>=80?csPiege(h,c):null,ha=s=>PM[h.get(s).type]+' en '+s;if(gr&&gr.p)return R0('piege',`<b>${fr(r.san)}</b> piège ${PM[h.get(gr.p).type]}.`,gr.p);
+  const gr=ap>=80?csPiege(h,c):null,ha=s=>PM[h.get(s).type]+' en '+s;if(gr&&gr.p)return R0('piege',`<b>${fr(r.san)}</b> piège ${PM[h.get(gr.p).type]} : ${csQui(h.get(gr.p).type)?'elle':'il'} n'a plus aucune case sûre.`,gr.p);
   if(gr)return R0('double',`Après <b>${fr(r.san)}</b>, ${ha(gr.d[0])} et ${ha(gr.d[1])} sont attaqués : tu ne peux pas sauver les deux.`,gr.d[0]);
   if(o.grave){/* le compte part de mon coup : ce que je viens de prendre est a moi */const x=csPerte(g0,[san,...(o.pv||[])],c,2,10),kr=ALL.find(s=>{const p=g.get(s);return p&&p.type=='k'&&p.color==c}),y1=c=='w'?'1':'8',ab=['f1','g1','h1','a1','b1','c1'].includes(kr[0]+(kr[1]==y1?1:0)),cl=s=>s.charCodeAt(0);
    /* un pion pousse devant le roi roque, et aucune piece perdue : c'est la vraie raison */
@@ -56,8 +56,8 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
    if(x)return R0('perte',`Après <b>${fr(r.san)}</b>, t${csPer(x).slice(1)}`);
    /* rien de perdu : une occasion manquee */
    if(mieux){const y=csPerte(g0,o.pv0,e);if(y)return R0('rate',`Tu pouvais gagner ${csDes(y.p)}${y.c.length?` contre ${csDes(y.c)}`:''} avec <b>${fr(mieux)}</b>.`)}
-   const M=csMenace(h,e,r);if(M)return R0('menace',M.m?`Après <b>${fr(r.san)}</b>, l'autre menace mat avec <b>${fr(M.m.san)}</b>.`:M.n?`Après <b>${fr(r.san)}</b>, ${ha(M.n[0])} est attaqué${csQui(h.get(M.n[0]).type)?'e':''} ${M.n[1]} fois et défendu${csQui(h.get(M.n[0]).type)?'e':''} ${M.n[2]} fois.`:M.s.length>1?`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} et ${ha(M.s[1])} sont attaqués en même temps.`:`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} est menacé${csQui(h.get(M.s[0]).type)?'e':''}.`,M.s?M.s[0]:M.n?M.n[0]:undefined)}
-  if(r.captured&&juste){const[v]=echange(new Chess(g.fen()),r.to),don=m.captured?PVV[m.captured]:0;if(v-don>=1){const d=by(g,r.to,c).length;return R0('prise',`${csCap(PM[r.captured])} en ${r.to} ${d?"n'a pas assez de défenseurs":'est sans défense'} : <b>${fr(r.san)}</b> ${r.captured=='p'?'le gagne':'gagne du matériel'}.`,r.to)}}}
+   const M=csMenace(h,e,r);if(M)return R0('menace',M.m?`Après <b>${fr(r.san)}</b>, l'autre menace de te mater avec <b>${fr(M.m.san)}</b>.`:M.n?`Après <b>${fr(r.san)}</b>, ${ha(M.n[0])} est attaqué${csQui(h.get(M.n[0]).type)?'e':''} par ${M.n[1]} pièces et protégé${csQui(h.get(M.n[0]).type)?'e':''} par ${M.n[2]} seulement.`:M.s.length>1?`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} et ${ha(M.s[1])} sont attaqués en même temps.`:`Après <b>${fr(r.san)}</b>, ${ha(M.s[0])} est menacé${csQui(h.get(M.s[0]).type)?'e':''}.`,M.s?M.s[0]:M.n?M.n[0]:undefined)}
+  if(r.captured&&juste){const[v]=echange(new Chess(g.fen()),r.to),don=m.captured?PVV[m.captured]:0;if(v-don>=1){const d=by(g,r.to,c).length;return R0('prise',`${csCap(PM[r.captured])} en ${r.to} ${d?"n'est pas assez protégé"+(csQui(r.captured)?'e':''):"n'est pas protégé"+(csQui(r.captured)?'e':'')} : l'autre ${csQui(r.captured)?'la':'le'} prend avec <b>${fr(r.san)}</b>.`,r.to)}}}
  const K=ALL.find(s=>{const p=g.get(s);return p&&p.type=='k'&&p.color==c}),droits=x=>(x.split(' ')[2].match(c=='w'?/[KQ]/g:/[kq]/g)||[]).length,D0=droits(f),D1=droits(g.fen()),echec=g0.in_check(),L=[];
  /* 4. les pieces que ce coup enferme : elles avaient des coups, elles n'en ont plus */
  const enf=[],gen=[];if(!echec&&!g.in_check()&&tot>12)for(const s of ALL){const p=g.get(s);if(!p||p.color!=c||!/[brq]/.test(p.type)||s==m.to||m.flags.match(/[kq]/))continue;const a=csMob(g0,s,c),b=csMob(g,s,c);if(a&&!b)enf.push(s);else if(m.piece=='k'&&b<a&&PVV[p.type]>1&&hits(g0,s).includes(m.to))gen.push(s)}

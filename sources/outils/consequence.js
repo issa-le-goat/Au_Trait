@@ -16,7 +16,7 @@ ok('roi exposé 2','r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N2/PPP2PPP/R1BQ1RK1
 ok('retard','e4 e5 Qh5 Nc6 Bc4 Nf6 Qh4','d5',/cavaliers et fous n'ont pas encore bougé/);
 ok('coup raté','rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3|a3','dxe4',/pion|prendre/,150,'Nxe5');
 const PG='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5';
-ok('dame piégée',PG,'Bb6',/^Bb6 piège ta dame\.$/,600,'',{grave:1});
+ok('dame piégée',PG,'Bb6',/^Bb6 piège ta dame : elle/,600,'',{grave:1});
 ok('jamais le développement pour une gaffe','e4 e5 Qh5 Nc6 Bc4 Nf6 Qh4','d5',/^(?!.*pas encore bougé)/,250,'',{grave:1});
 ok('fou piégé','r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5|d4','b5',/^(?!.*piège)/,20);
 ok('fou vraiment piégé','rnbqkbnr/2pppppp/1p6/p7/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 4|Ba6','Bxa6',/tu perds ton fou/,300,'',{grave:1});

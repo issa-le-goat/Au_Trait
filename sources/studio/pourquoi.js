@@ -1,6 +1,6 @@
 /* ==== « Pourquoi ? » en images : la solution d'un probleme rejouee, avec ses phrases ====
    Rien n'est invente : chaque scene reprend une phrase du probleme. On allume les cases qu'elle nomme, et on fleche ce que la piece jouee attaque */
-const PQB=/^(Il tient comme il peut|Le pion avance|Le roi se place sur la bonne case)\.$/,PQL={Q:'Regarde',D:'Ton coup',S:'Sa réponse',R:'À retenir'},
+const PQB=/^((Ton|Son) \S+ (avance en|va en) [a-h][1-8]\.( C'est le seul bon coup ici\.)?|Son roi était en échec : il va en [a-h][1-8]\.|Il tient comme il peut\.|Le pion avance\.)$/,PQL={Q:'Regarde',D:'Ton coup',S:'Sa réponse',R:'À retenir'},
 pqCases=(t,g)=>[...new Set(t.match(/\b[a-h][1-8]\b/g)||[])].filter(c=>g.get(c)),
 /* la piece en a voit-elle la case b ? */
 pqVoit=(g,a,b)=>{const p=g.get(a);if(!p||a==b)return false;const x=b.charCodeAt(0)-a.charCodeAt(0),y=b[1]-a[1],X=Math.abs(x),Y=Math.abs(y);if(p.type=='n')return X*Y==2;if(p.type=='k')return X<2&&Y<2;if(p.type=='p')return X==1&&y==(p.color=='w'?1:-1);if(!(X==Y&&p.type!='r'||!(X&&Y)&&p.type!='b'))return false;for(let i=1;i<Math.max(X,Y);i++)if(g.get(String.fromCharCode(a.charCodeAt(0)+Math.sign(x)*i)+(+a[1]+Math.sign(y)*i)))return false;return true};

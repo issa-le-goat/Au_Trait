@@ -3,11 +3,11 @@ const FIN0=LESS.length;
 LESS.push(
 {fi:1,t:'L\'opposition',d:'Deux rois face à face : celui qui doit bouger cède le passage.',s:[
 {f:'8/4k3/8/4K3/4P3/8/8/8 b - - 0 1',x:'Les deux rois sont face à face, avec une case entre eux. C\'est aux noirs de jouer : ils doivent s\'écarter. On dit que les blancs ont l\'opposition.',h:['e6'],a:[['e5'],['e7',null,'#c22a1c']]},
-{f:'8/4k3/8/4K3/4P3/8/8/8 w - - 0 1',x:'La même position, mais c\'est à toi. Cette fois, c\'est toi qui dois céder : partie nulle si les noirs jouent bien. Un seul temps change tout.',h:['e6']},
+{f:'8/4k3/8/4K3/4P3/8/8/8 w - - 0 1',x:'La même position, mais c\'est à toi. Cette fois, c\'est toi qui dois céder : partie nulle si les noirs jouent bien. Un seul coup d\'écart change tout.',h:['e6']},
 {f:'4k3/8/8/4K3/4P3/8/8/8 w - - 0 1',x:'À toi : prends l\'opposition.',q:['Ke6'],ok:'Le roi noir doit s\'écarter. Ton roi passe de l\'autre côté, et il protège la route du pion jusqu\'au bout.',su:['Kd8', 'Kf7'],no:'Place ton roi juste en face du sien, avec une case entre les deux.'},
 {f:'8/8/4k3/8/3K4/8/4P3/8 w - - 0 1',x:'Encore. Un seul coup gagne ici.',q:['Ke4'],ok:'Face à face, une case entre les rois, et c\'est à lui de bouger. Pousser le pion tout de suite aurait donné la nulle.',no:'La partie serait nulle. Cherche la case en face du roi noir.'},
 {f:'8/8/4k3/8/4K3/8/4P3/8 w - - 0 1',x:'Les rois sont déjà face à face, mais c\'est à toi de jouer. Ton pion a une case en réserve : sers-t\'en pour passer ton tour.',q:['e3'],ok:'Et c\'est au roi noir de céder. La règle : le roi marche devant, le pion suit, et on garde un petit coup de pion en réserve.',su:['Kf6','Kd5'],no:'Ne bouge pas ton roi, il est bien placé. Avance ton pion d\'une case.'}],
-jeu:{f:'8/8/4k3/8/4K3/8/4P3/8 w - - 0 1',b:'dame',c:'Amène ton pion à dame.'}},
+jeu:{f:'8/8/4k3/8/4K3/8/4P3/8 w - - 0 1',b:'dame',c:'Amène ton pion au bout pour en faire une dame.'}},
 {fi:1,t:'Le carré du pion',d:'Savoir d\'un coup d\'œil si le roi rattrape le pion.',s:[
 {f:'8/8/8/1P3k2/8/8/8/6K1 b - - 0 1',x:'Dessine un carré qui part du pion et va jusqu\'à la dernière rangée. Il a autant de cases de côté qu\'il en reste au pion, la sienne comprise. Si le roi noir entre dedans, il rattrape le pion.',h:['b5','c5','d5','e5','b6','e6','b7','e7','b8','c8','d8','e8']},
 {f:'8/8/8/1P3k2/8/8/8/6K1 b - - 0 1',x:'À toi, avec les noirs. Entre dans le carré.',q:['Ke6','Ke5'],ok:'Ton roi est dans le carré : il arrivera à temps.',su:{'Ke6': ['b6', 'Kd7', 'b7', 'Kc7', 'b8=Q+', 'Kxb8']},no:'Ton roi reste hors du carré, et le pion passe. Le carré va de b5 à e8.',h:['b5','c5','d5','e5','b6','e6','b7','e7','b8','c8','d8','e8']},
@@ -20,7 +20,7 @@ jeu:{f:'8/8/8/6k1/1P6/8/8/7K b - - 0 1',b:'prend',c:'Rattrape le pion avant qu\'
 {f:'6K1/3k2P1/8/8/8/8/7r/4R3 w - - 0 1',x:'Maintenant, le coup du pont : place ta tour sur la quatrième rangée.',q:['Re4'],ok:'Elle attend là pour servir de bouclier à ton roi.',no:'Cherche la case e4. La tour y protégera ton roi plus tard.'},
 {f:'8/3k1KP1/8/8/4R3/8/8/5r2 w - - 0 1',x:'Ton roi est sorti par f7, et la tour noire donne échec. Ne fuis pas au hasard : reste près du pion, et descends vers ta tour.',q:['Kg6'],ok:'Oui. Elle continue ses échecs, et ton roi descend jusqu\'en g5, tout près de ta tour.',su:['Rg1+','Kf6','Rf1+','Kg5','Rg1+'],no:'Ton roi doit garder le pion et se rapprocher de ta tour : va en g6.'},
 {f:'8/3k2P1/8/6K1/4R3/8/8/6r1 w - - 0 1',x:'La tour noire donne encore échec, depuis g1. C\'est le moment : ferme la route.',q:['Rg4'],ok:'Le pont est fini : plus d\'échec possible, et le pion devient une dame.',su:['Rxg4+', 'Kxg4', 'Ke7', 'g8=Q'],no:'Utilise ta tour comme bouclier, entre ton roi et la tour noire.'}],
-jeu:{f:'6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1',b:'dame',c:'Construis le pont, et amène ton pion à dame.'}},
+jeu:{f:'6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1',b:'dame',c:'Construis le pont, et amène ton pion au bout pour en faire une dame.'}},
 {fi:1,t:'La défense de Philidor',d:'Tour contre tour et pion : comment tenir la nulle.',s:[
 {f:'4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1',x:'Tu as les noirs, et un pion de moins. Ta tour garde la sixième rangée : le roi blanc ne peut pas y monter. Attends, en faisant glisser ta tour sur cette rangée.',h:['a6','b6','c6','d6','e6','f6','g6','h6']},
 {f:'4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1',x:'À toi : trouve un coup d\'attente sûr, sur la sixième rangée.',q:['Rb6','Rg6'],ok:'La barrière tient toujours.',no:'Reste sur la sixième rangée, sur une case où rien ne peut prendre ta tour.'},

@@ -134,6 +134,8 @@ python3 studio/pourquoi-non.py
 python3 studio/ronds.py
 python3 studio/juste-finales.py
 python3 studio/juste.py
+python3 studio/pourquoi-tout.py
+python3 studio/lexique.py
 python3 studio/doublons.py
 python3 studio/build.py
 echo ok

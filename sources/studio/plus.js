@@ -106,26 +106,26 @@ const ALL=[...Array(64).keys()].map(i=>nm(i%8,i>>3));
 const by=(g,s,c)=>ALL.filter(q=>{const p=g.get(q);return p&&p.color==c&&hits(g,q).includes(s)});
 /* f: position avant, m: coup, my: est-ce le joueur */
 function expl(f,m,my){const g0=new Chess(f),g=new Chess(f),v=g.move({from:m.from,to:m.to,promotion:m.promotion});if(!v)return'';const c=v.color,e=c=='w'?'b':'w',O=my?PM:PN,own=k=>O[k],his=k=>my?PN[k]:PM[k],o=[],up=t=>t[0].toUpperCase()+t.slice(1),at=(s,h)=>(h?his:own)(g.get(s).type)+' en '+s,t=v.promotion||v.piece;
- if(g.in_checkmate())return'Échec et mat ! Le roi est attaqué et toutes ses cases sont prises ou contrôlées.';
+ if(g.in_checkmate())return'Échec et mat ! Le roi est attaqué, et il n\'a plus aucune case où aller.';
  if(v.promotion)o.push(`${up(own('p'))} se transforme en ${PN[v.promotion].slice(3)}.`);
- if(v.captured){const d=by(g0,v.to,e).length,L=PVV[v.captured]-PVV[v.piece];o.push(`${my?'Tu prends':'Il prend'} ${his(v.captured)} en ${v.to}`+(!d?`, que rien ne protégeait.`:L>0?', qui vaut plus que la pièce engagée.':L==0?(typeof echange=='function'&&echange(g,v.to)[0]<PVV[v.captured]?`, et ${my?"l'autre":'tu'} ne peu${my?'':'x'}${my?'t':''} pas reprendre sans perdre plus.`:" : c'est un échange à valeur égale."):'.'))}
+ if(v.captured){const d=by(g0,v.to,e).length,L=PVV[v.captured]-PVV[v.piece];o.push(`${my?'Tu prends':'Il prend'} ${his(v.captured)} en ${v.to}`+(!d?`, que rien ne protégeait.`:L>0?', qui a plus de valeur que la pièce qui prend.':L==0?(typeof echange=='function'&&echange(g,v.to)[0]<PVV[v.captured]?`, et ${my?"l'autre":'tu'} ne peu${my?'':'x'}${my?'t':''} pas reprendre sans perdre plus.`:" : c'est un échange à valeur égale."):'.'))}
  if(/[kq]/.test(v.flags))o.push(`${up(own('k'))} se met à l'abri et la tour entre en jeu.`);
  const gA=by(g,v.to,e),gD=by(g,v.to,c),safe=!gA.length||(gD.length&&Math.min(...gA.map(s=>PVV[g.get(s).type]))>=PVV[t]);
  const T=hits(g,v.to).filter(s=>{const p=g.get(s);return p&&p.color==e&&(p.type=='k'||PVV[p.type]>PVV[t]||(p.type!='p'&&!by(g,s,e).length))}).sort((a,b)=>PVV[g.get(b).type]-PVV[g.get(a).type]);
- if(safe&&T.length>1)o.push(`C'est une fourchette : ${own(t)} attaque ${at(T[0],1)} et ${at(T[1],1)}.`);
+ if(safe&&T.length>1)o.push(`C'est une fourchette : ${own(t)} attaque ${at(T[0],1)} et ${at(T[1],1)} en même temps.`);
  else{if(g.in_check())o.push("C'est échec : il faut répondre tout de suite.");else if(safe&&T.length)o.push(`${v.captured?'De là, ':''}${v.captured?own(t):up(own(t))} attaque ${at(T[0],1)}.`)}
  if(!safe&&v.captured&&PVV[v.captured]<PVV[t])o.push(`Mais ${own(t)} peut être repris${/[rq]/.test(t)?'e':''} : c'est un sacrifice.`);
  if(!safe&&!v.captured&&PVV[t]>1)o.push(`Attention, ${own(t)} peut être pris${/[rq]/.test(t)?'e':''} en ${v.to}.`);
  if(o.length<2&&!v.captured){const a0=by(g0,v.from,e);if(PVV[v.piece]>1&&v.piece!='k'&&safe&&a0.length&&(!by(g0,v.from,c).length||Math.min(...a0.map(s=>PVV[g0.get(s).type]))<PVV[v.piece]))o.push(`${up(own(v.piece))} était attaqué${/[rq]/.test(v.piece)?'e':''} et se met en sécurité.`);
   const D=hits(g,v.to).find(s=>{const p=g.get(s);return p&&p.color==c&&p.type!='k'&&by(g0,s,e).length&&!by(g0,s,c).length});if(D)o.push(`${o.length?'Et il':'Ce coup'} protège ${at(D)}.`)}
  if(!o.length){const H=v.from[1]==(c=='w'?1:8),n=g0.history().length,mid=['d4','e4','d5','e5'],ce=hits(g,v.to).filter(s=>mid.includes(s)),fl=ALL.filter(s=>s[0]==v.to[0]&&(g.get(s)||{}).type=='p');
-  if(v.piece=='p'&&mid.includes(v.to))o.push(`${up(own('p'))} prend sa place au centre et ouvre des lignes pour les pièces.`);
+  if(v.piece=='p'&&mid.includes(v.to))o.push(`${up(own('p'))} prend sa place au centre et ouvre le passage à d'autres pièces.`);
   else if(/[nb]/.test(v.piece)&&H)o.push(`${up(own(v.piece))} sort de sa case de départ`+(ce.length?` et surveille ${ce.slice(0,2).join(' et ')}.`:'.'));
-  else if(v.piece=='r'&&!fl.length)o.push(`${up(own('r'))} prend une colonne ouverte, sa meilleure place.`);
-  else if(g0.in_check())o.push(v.piece=='k'?`${up(own('k'))} sort de l'échec.`:`${up(own(v.piece))} s'interpose pour parer l'échec.`);
-  else if(v.piece=='k')o.push(ALL.filter(s=>g.get(s)).length<13?`${up(own('k'))} s'active : en finale, c'est une pièce forte.`:`${up(own('k'))} change de case, sans roquer.`);
-  else if(v.piece=='p'){const r=c=='w'?+v.to[1]:9-v.to[1];o.push(r>5?`${up(own('p'))} avance vers la promotion : il reste ${8-r} case${8-r>1?'s':''}.`:`${up(own('p'))} avance`+(hits(g,v.to).length?` et contrôle ${hits(g,v.to).slice(0,2).join(' et ')}.`:'.'))}
-  else o.push(ce.length?`${up(own(v.piece))} vise le centre : ${ce.slice(0,2).join(' et ')}.`:`${up(own(v.piece))} change de place, sans menace directe.`)}
+  else if(v.piece=='r'&&!fl.length)o.push(`${up(own('r'))} se place sur une colonne sans pion : elle peut aller loin.`);
+  else if(g0.in_check())o.push(v.piece=='k'?`${up(own('k'))} sort de l'échec.`:`${up(own(v.piece))} se met devant le roi pour bloquer l'échec.`);
+  else if(v.piece=='k')o.push(ALL.filter(s=>g.get(s)).length<13?`${up(own('k'))} avance : quand il reste peu de pièces, le roi aussi doit participer.`:`${up(own('k'))} change de case, sans roquer.`);
+  else if(v.piece=='p'){const r=c=='w'?+v.to[1]:9-v.to[1];o.push(r>5?`${up(own('p'))} avance vers la promotion : il reste ${8-r} case${8-r>1?'s':''}.`:`${up(own('p'))} avance`+(hits(g,v.to).length?` et surveille ${hits(g,v.to).slice(0,2).join(' et ')}.`:'.'))}
+  else o.push(ce.length?`${up(own(v.piece))} surveille le centre : ${ce.slice(0,2).join(' et ')}.`:`${up(own(v.piece))} change de place, sans menace directe.`)}
  return o.slice(0,2).join(' ')}
 /* commentaire ecrit, si la partie suit une ouverture de l'appli */
 const bookSay=l=>{for(const o of OPENINGS)for(const v of o.vars)if(!o.vs&&v.mv.length>=l.length&&l.every((s,i)=>v.mv[i][0]==s))return o.name;return''};

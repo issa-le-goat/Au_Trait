@@ -9,10 +9,10 @@ mnAvant=(f,l)=>{const g=new Chess(f),p=g.remove(l.slice(2,4));g.put(p,l.slice(0,
 mnNom=(g,s)=>`${PM[g.get(s).type]} ${s}`,
 mnSa=k=>({p:'son pion',n:'son cavalier',b:'son fou',r:'sa tour',q:'sa dame',k:'son roi'})[k],
 /* une phrase vraie sur la menace, calculee sur l'echiquier */
-mnTxt=([id,f,l,T,ci,,,k])=>{const n=mnVue(f),m=mnUci(n,T[0]),S=`<b>${fr(m.san)}</b>`,sa=mnSa(m.piece);if(k=='m')return`Il menace mat avec ${S}`;
+mnTxt=([id,f,l,T,ci,,,k])=>{const n=mnVue(f),m=mnUci(n,T[0]),S=`<b>${fr(m.san)}</b>`,sa=mnSa(m.piece);if(k=='m')return`Il menace de te mater avec ${S}`;
  if(k=='f')return`Il menace ${S} : ${sa} attaquerait ${enSuite(ci.map(s=>mnNom(n,s)))} en même temps.`;
  const moi=n.get(m.to).color,D=by(n,m.to,moi),A1=by(n,m.to,moi=='w'?'b':'w'),v=PVV[m.piece]<PVV[m.captured];
- return`${k=='d'?'Son dernier coup a ouvert la route. ':''}Il menace de prendre ${mnNom(n,m.to)} avec ${sa}. ${!D.length?'Rien ne défend cette case.':v?`${sa[0].toUpperCase()+sa.slice(1)} vaut moins : même si tu reprends, tu perds au change.`:A1.length>D.length?'Il l\'attaque plus de fois que tu ne la défends.':'Même si tu reprends, tu y perds du matériel.'}`},
+ return`${k=='d'?'Son dernier coup a ouvert la route. ':''}Il menace de prendre ${mnNom(n,m.to)} avec ${sa}. ${!D.length?'Rien ne défend cette case.':v?`${sa[0].toUpperCase()+sa.slice(1)} vaut moins : même si tu reprends, tu perds plus que lui.`:A1.length>D.length?'Il a plus de pièces qui l\'attaquent que tu n\'en as pour la protéger.':'Même si tu reprends, tu perds plus que lui.'}`},
 /* les cases acceptees quand on designe la menace */
 mnCases=([,f,,T,ci,,,k])=>{const n=mnVue(f),o=new Set(T.map(u=>u.slice(2,4)));ci.forEach(s=>o.add(s));if(k=='m')ALL.forEach(s=>{const p=n.get(s);if(p&&p.type=='k'&&p.color!=n.turn())o.add(s)});return[...o]},
 /* les pieces qu'une fourchette touche vraiment : le roi, une piece plus chere, ou une piece que rien ne defend */
@@ -20,7 +20,7 @@ mnVise=(d,s)=>{const p=d.get(s);return hits(d,s).filter(q=>{const o=d.get(q);ret
 /* la menace marche-t-elle encore apres ce coup ? c : position apres mon coup */
 mnReste=([,,,T,,,,k],c)=>{for(const u of T){const m=mnUci(c,u);if(!m)continue;const d=new Chess(c.fen());d.move(m);if(k=='m'?d.in_checkmate():k=='f'?echange(d,m.to)[0]<=0&&mnVise(d,m.to).length>1:m.captured&&PVV[m.captured]-echange(d,m.to)[0]>=2)return m}return null},
 /* comment le coup pare, seulement si l'echiquier le montre */
-mnPare=(x,v,c)=>{const[,f,,T,ci,,,k]=x,u=T[0],de=u.slice(0,2),a=u.slice(2,4),op=c.turn(),m=mnUci(c,u);if(c.in_checkmate())return'Échec et mat : la meilleure des parades.';if(v.to==de)return'Tu prends la pièce qui menaçait.';
+mnPare=(x,v,c)=>{const[,f,,T,ci,,,k]=x,u=T[0],de=u.slice(0,2),a=u.slice(2,4),op=c.turn(),m=mnUci(c,u);if(c.in_checkmate())return'Échec et mat : la meilleure des réponses.';if(v.to==de)return'Tu prends la pièce qui menaçait.';
  if('cd'.includes(k)&&v.from==a)return by(c,v.to,op).length?'Ta pièce quitte la case attaquée.':'Ta pièce se met à l\'abri.';
  if(!m&&hits(new Chess(f),de).includes(a)&&!hits(c,de).includes(a)&&c.get(de))return'Tu coupes la route de sa pièce.';
  if(k=='m'&&!mnReste(x,c))return'Le mat n\'est plus possible.';
@@ -38,12 +38,12 @@ function playMen(id){const x=mnDe(id);if(!x)return go('menaces');const[,f,l,T0]=
    pan.innerHTML=`<p class="say" role="status">${s==L.to||mt.from==s?`Oui, la menace vient de cette pièce. Mais que vise-t-elle ?`:p&&p.color!=me?'C\'est une de ses pièces. Touche ce qu\'elle vise.':`Pas ${s}. Si c'était encore à lui de jouer, quel coup te ferait mal ?`}</p>`+dern;ctl([['Montrer la menace',()=>vu(0)]])};
   ctl([['Montrer la menace',()=>vu(0)]])}
  function vu(ok){ph=1;B.tp=null;if(!ok)miss=1;else snd('ok',.1);deux(`<p class="say" role="status">${ok?'<b>Bien vu.</b> ':''}${mnTxt(x)}</p>`)}
- function deux(t){B.show(g,null,joue);B.arr=[[mt.from,mt.to,'#c22a1c']];B.paint();pan.innerHTML=(t+'<p class="s10t">À toi : trouve une parade.</p>').replace(/ ([:;?!»])/g,'\u00a0$1');pan.scrollTop=0;ctl(miss?[['Montrer une parade',()=>{const u=x[5][0];miss=1;fin(mnUci(g,u),1)}]]:[])}
+ function deux(t){B.show(g,null,joue);B.arr=[[mt.from,mt.to,'#c22a1c']];B.paint();pan.innerHTML=(t+'<p class="s10t">À toi : joue un coup qui arrête cette menace.</p>').replace(/ ([:;?!»])/g,'\u00a0$1');pan.scrollTop=0;ctl(miss?[['Montrer un bon coup',()=>{const u=x[5][0];miss=1;fin(mnUci(g,u),1)}]]:[])}
  async function joue(m){const c=new Chess(f),v=c.move(m);if(x[5].includes(v.from+v.to+(v.promotion||''))||c.in_checkmate())return fin(v,0);miss=1;B.shake();const r=mnReste(x,c);let t='',a=null;B.show(c,v,null);
   if(r){t=`La menace est toujours là : <b>${fr(r.san)}</b>`;a=r}else{pan.innerHTML='<p class="say">Je regarde ce que l\'autre peut faire…</p>';ctl([]);const z=await refute(c,v).catch(()=>null);if(!vif())return;t=z?`Cette menace est parée, mais ce coup en permet une autre. ${z.t}`:'Cette menace est parée, mais il y a mieux.';a=z&&z.m}
-  if(a){B.arr=[[a.from,a.to,'#c22a1c']];B.paint()}pan.innerHTML=`<p class="say" role="status"><b>${fr(v.san)}</b> ${t}</p>`;ctl([['Montrer une parade',()=>fin(mnUci(new Chess(f),x[5][0]),1)],['Reprendre mon coup',()=>deux(`<p class="say">${mnTxt(x)}</p>`),'pri']]);$('#ctl .pri').focus({preventScroll:true})}
+  if(a){B.arr=[[a.from,a.to,'#c22a1c']];B.paint()}pan.innerHTML=`<p class="say" role="status"><b>${fr(v.san)}</b> ${t}</p>`;ctl([['Montrer un bon coup',()=>fin(mnUci(new Chess(f),x[5][0]),1)],['Reprendre mon coup',()=>deux(`<p class="say">${mnTxt(x)}</p>`),'pri']]);$('#ctl .pri').focus({preventScroll:true})}
  function fin(m,vue){const c=new Chess(f),v=c.move(m),ok=!miss&&!vue,M=P.mna=P.mna||{},neuf=M[id]===undefined;M[id]=ok?1:M[id]||0;if(ok){if(SR()['m:'+id])srOk('m:'+id)}else srKo('m:'+id);gain(ok?neuf?8:3:2,'p');seFait(ok);save();journal('menace_finie',{ok,genre:x[7]});B.show(c,v,null);const aut=x[5].filter(u=>u!=v.from+v.to+(v.promotion||'')).slice(0,3).map(u=>fr(mnUci(g,u).san));
-  pan.innerHTML=`<h2 class="good" role="status">${vue?'Une bonne parade':ok?'Menace vue, menace parée.':'Menace parée.'}</h2><p class="say"><b>${fr(v.san)}</b> ${mnPare(x,v,c)}</p>${aut.length?`<p class="foot">Aussi bon : ${enSuite(aut)}.</p>`:''}${ok?'':'<p class="foot">Cette position reviendra dans tes révisions.</p>'}`;pan.scrollTop=0;
+  pan.innerHTML=`<h2 class="good" role="status">${vue?'Un bon coup':ok?'Menace vue, menace parée.':'Menace parée.'}</h2><p class="say"><b>${fr(v.san)}</b> ${mnPare(x,v,c)}</p>${aut.length?`<p class="foot">Aussi bon : ${enSuite(aut)}.</p>`:''}${ok?'':'<p class="foot">Cette position reviendra dans tes révisions.</p>'}`;pan.scrollTop=0;
   ctl(enSea()?seBtn():Q?[[Q.length?'Révision suivante':'Terminer',nextRev,'pri']]:[['Toutes',()=>go('menaces')],['Suivante',()=>go('menace-'+mnSuite(id)[0]),'pri']]);$('#ctl .pri').focus({preventScroll:true})}
  /* on voit d'abord son coup se jouer */
  if(calm())un();else{B.show(mnAvant(f,l),null,null);pan.innerHTML='<p class="say">Regarde son coup…</p>';ctl([]);wait(()=>un(),650)}}
