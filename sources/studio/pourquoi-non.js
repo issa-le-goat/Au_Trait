@@ -1,0 +1,54 @@
+/* ==== pourquoi ce coup ne marche pas ==== dans tous les problemes, a chaque erreur. Stockfish joue la reponse et la suite, on les montre sur l'echiquier, et on dit ce qu'elles changent.
+   Chaque phrase se verifie sur l'echiquier ou vient de Stockfish. Le bon coup n'est jamais nomme : seulement ce qu'il rapporte */
+const pnS={p:'son pion',n:'son cavalier',b:'son fou',r:'sa tour',q:'sa dame',k:'son roi'},pnF=t=>/[rq]/.test(t),
+/* le materiel qui change de main dans une suite, une fois les echanges finis. n : au bout de combien de coups. pr : un pion est arrive au bout */
+pnBilan=(f,L,me)=>{const g=new Chess(f),o='qrbnp',P=[],C=[],J=[];let pr=null;for(let i=0;i<L.length;i++){const m=g.move(L[i]);if(!m)break;if(m.captured)(m.color==me?C:P).push(m.captured);if(m.promotion){pr={c:m.color,t:m.promotion,n:i+1};break}
+  const y=i<L.length-1,calme=y?!/[x=]/.test(L[i+1])&&!g.in_check():!m.captured||!echange(g,m.to)[0];if(!calme&&!g.game_over())continue;
+  const p=P.slice(),c=[];for(const x of C){const j=p.indexOf(x);j<0?c.push(x):p.splice(j,1)}const t=(a,b)=>o.indexOf(a)-o.indexOf(b),v=(a,x)=>a+PVV[x];J.push({p:p.sort(t),c:c.sort(t),b:c.reduce(v,0)-p.reduce(v,0),n:i+1})}
+ /* le premier moment ou le compte est fait : la suite n'y change plus grand-chose */
+ const z=J[J.length-1]||{p:[],c:[],b:0,n:0},k=x=>x.p+'/'+x.c,pres=x=>Math.abs(z.b)>=3?x.b/z.b>=.6&&x.b/z.b<=1.2&&(z.b<0?x.p[0]==z.p[0]:x.c[0]==z.c[0]):k(x)==k(z);return{...(J.find(pres)||z),pr}},
+pnRace=(p,ms)=>Promise.race([p.catch(()=>null),new Promise(y=>setTimeout(()=>y(null),ms))]),
+pnMat=g=>{for(const m of g.moves({verbose:true})){const d=new Chess(g.fen());d.move(m);if(d.in_checkmate())return m}return null},
+/* ce que le coup rate avait de tentant */
+pnTente=(g,w,x)=>{if(x.in_check())return['Cet échec est tentant, mais il ne suffit pas.','Tu donnes échec, mais il a une bonne réponse.','L\'échec est tentant, mais il s\'en sort.'][(w.to.charCodeAt(0)+ +w.to[1])%3];if(w.captured)return`Prendre ${PN[w.captured]} est tentant, mais ça ne suffit pas.`;const z=csTour(x,w.color);if(!z)return'';if(pnMat(z)&&!(csTour(g,w.color)&&pnMat(new Chess(g.fen()))))return'Tu menaces mat, mais il peut répondre.';
+ const T=hits(x,w.to).filter(s=>{const p=x.get(s);return p&&p.color!=w.color&&/[nbrq]/.test(p.type)&&echange(z,s)[0]>1});return T.length?`Tu attaques ${enSuite(T.slice(0,2).map(s=>pnS[x.get(s).type]))}, mais il peut répondre.`:''},
+/* sa reponse : ce qu'elle fait, vu sur l'echiquier */
+pnRep=(x,w,r,h)=>{const me=w.color,e=r.color,S=r.san,z=csTour(x,me),R=t=>`Il répond <b>${fr(S)}</b>${t}`;let t='';
+ if(r.captured){const nu=!by(h,r.to,me).length;t=w.captured&&r.to==w.to?` : il reprend, et ${PM[r.captured]} part.`:` et prend ${PM[r.captured]}${nu?', que rien ne protégeait':''}.`;if(/k/.test(r.piece)&&r.to==w.to&&nu&&!w.captured)t=` : son roi prend ${PM[r.captured]}, que rien ne protégeait.`}
+ else if(x.in_check())t=r.piece=='k'?' : son roi sort de l\'échec.':` et se protège avec ${pnS[r.piece]}.`;
+ else if(/[kq]/.test(r.flags))t=' et met son roi à l\'abri.';
+ else if(r.promotion)t=' : son pion arrive au bout.';
+ else if(z){const H=new Chess(h.fen()),M=pnMat(z);if(M&&!pnMat(H))t=' et empêche le mat.';
+  else if(/[nbrq]/.test(r.piece)&&echange(z,r.from)[0]>1&&!echange(H,r.to)[0])t=` : ${pnS[r.piece]} s'en va, tu ne peux plus la prendre.`.replace('la prendre',pnF(r.piece)?'la prendre':'le prendre');
+  else{const v=csPrend(x,me);if(v[0]>1&&x.get(v[1])&&!echange(H,v[1])[0]&&by(h,v[1],e).length>by(x,v[1],e).length)t=` et protège ${pnS[x.get(v[1]).type]} en ${v[1]}.`}}
+ if(!r.captured||!t){const m=h.in_check()?null:qnMenace(h.fen());const q=h.in_check()?'et c\'est échec':m?m.m?'et il menace de te mater':`et il attaque ${PM[h.get(m.s[0]).type]} en ${m.s[0]}`:'';if(q)t=t?t.replace(/\.$/,`, ${q}.`):`, ${q}.`}
+ return R(t||'.').replace(/ :/g,'\u00a0:')},
+pnGagne=x=>`${csDes(x.c)}${x.p.length?` contre ${csDes(x.p)}`:''}`;
+/* g : la position, w : le coup rate, sol : le bon coup, o {nul : il fallait sauver la nulle}. Rend {t : le texte, mv : la suite a montrer, egal : le coup valait autant} */
+async function pourquoiNon(g0,w,sol,o={}){const f=g0.fen(),g=new Chess(f),x=new Chess(f);w=x.move(w);if(typeof sol=='string')sol=mk(new Chess(f),sol);const me=w.color,f1=x.fen();if(x.in_checkmate())return{egal:1,t:'',mv:[]};
+ if(x.in_stalemate())return{t:'C\'est pat : il n\'a plus aucun coup, et son roi n\'est pas en échec. La partie est nulle.',mv:[]};
+ if(x.game_over())return{t:'Il ne reste plus assez de pièces pour mater : la partie est nulle.',mv:[]};
+ const lire=async(F,t,m)=>{const a=A.rlk?null:await pnRace(sfPv(F,t,m),6e3);if(a){for(let k=0;k<2&&a.pv.length<5;k++){const h=new Chess(F);a.pv.forEach(s=>h.move(s));if(h.game_over())break;const b=await pnRace(sfPv(h.fen(),150),3e3);if(!b)break;a.pv.push(...b.pv)}}return a};
+ let a=await lire(f1,450),b=sol&&a?await lire(f,350,sol):null;
+ if(!a){const q=await biAsk({fen:f1,t:300}),m=q&&q.m&&new Chess(f1).move({...q.m,promotion:q.m.promotion||'q'});if(!m)return{t:'',mv:[]};a={s:q.s,m,pv:[m.san]}}
+ const eg=()=>{if(!b)return false;const v=-a.s,s=b.s;return o.nul?v>-40&&s<150:s>29e3&&!o.large?v-1>=s:o.large?s-v<o.large||v>1e3:v>=150&&s-v<50};
+ if(eg()){const a2=await lire(f1,900),b2=await lire(f,900,sol);if(a2&&b2){a=a2;b=b2}if(eg())return{egal:1,t:'',mv:[]}}
+ const v=-a.s,pv=a.pv,h=new Chess(f1),r=h.move(pv[0]),N=pnBilan(f,[w.san,...pv],me),S=b?pnBilan(f,b.pv,me):null,bon=!b?'':w.promotion&&sol.from==w.from&&sol.to==w.to?'Le pion devait se transformer en une autre pièce.':b.s>29e3?'Le bon coup mène au mat.':o.nul?'Le bon coup sauve la nulle.':S.pr&&S.pr.c==me&&S.pr.n<8?'Le bon coup amène un pion à la promotion.':S.b>0&&S.c.length&&S.b>N.b?`Le bon coup gagne ${pnGagne(S)}.`:b.s-v>150?`Le bon coup ${b.s>150?'te laisse bien mieux':b.s>-120?'te garde à égalité':'limite la casse'}.`:'';
+ const T=[];let n=1;
+ const kM=v<-29e3?Math.ceil((3e4+v)/2):0;if(kM&&kM<7){const k=kM;if(k<2)T.push(`Il répond <b>${fr(r.san)}</b>, et tu es mat.`);else{T.push(`Il commence par <b>${fr(r.san)}</b> et te mate en ${k} coups.`);const q=new Chess(f1);let i=0;for(;i<pv.length&&!q.in_checkmate();i++)q.move(pv[i]);n=q.in_checkmate()&&i<8?i:Math.min(3,pv.length)}if(b&&b.s>-29e3)T.push(bon||'Il fallait d\'abord penser à ton roi.');return{t:T.join(' '),mv:pv.slice(0,n),r}}
+ if(v>29e3){const k=Math.ceil((3e4-v)/2)+1;return{t:`Tu mates aussi, mais en ${k} coups. Il y a plus rapide.`,mv:pv.slice(0,1),r}}
+ const direct=r.captured&&N.n==2&&N.p.length==1&&!N.c.length,te=direct?'':pnTente(g,w,x),au=N.n>2?'Au bout, tu':'Tu';if(te)T.push(te);T.push(pnRep(x,w,r,h));
+ if(N.pr&&N.pr.c!=me&&N.pr.n<9&&v<-120){if(N.pr.n>2)T.push('Puis son pion arrive au bout et se transforme.');n=N.pr.n-1}
+ else if(N.b<0&&N.p.length){if(!direct)T.push(`${au} perds ${csDes(N.p)}${N.c.length?` contre ${csDes(N.c)}`:''}.`);if(v>120&&!direct)T[T.length-1]=T[T.length-1].replace(/\.$/,', même si tu restes devant.');n=N.n-1}
+ else if(N.b>0&&N.c.length&&N.n<6){T.push(v>=150?`Tu gagnes seulement ${pnGagne(N)}.`:`Tu gagnes ${pnGagne(N)}, mais ${v<=-120?'c\'est lui qui a l\'avantage':'ça ne suffit pas pour gagner'}.`);n=N.n-1}
+ else T.push(v>=150?'Tu restes devant, mais tu n\'as rien gagné de plus.':v<=-400?'Maintenant, c\'est lui qui gagne.':v<=-120?'C\'est lui qui a l\'avantage maintenant.':'L\'occasion est passée.');
+ if(bon)T.push(bon);return{t:T.join(' '),mv:pv.slice(0,Math.max(1,Math.min(7,n))),r}}
+/* la suite jouee sur l'echiquier : ses coups en rouge, les miens dans la couleur du theme. vif : faut-il continuer ? */
+function pnFilm(x,w,R,vif,fin=()=>{}){let h=new Chess(x.fen()),l=w,i=0;const c=calm(),pas=()=>{if(!vif())return;if(i>=R.mv.length){if(l&&i)B.arrow([l.from,l.to,...(l.color==w.color?[]:['#c22a1c'])]);$('#pnl')&&$('#pnl').querySelectorAll('b').forEach(e=>e.className='');return fin()}const m=new Chess(h.fen()).move(R.mv[i]);B.show(h,l,null);if(!m)return fin();B.arrow([m.from,m.to,...(m.color==w.color?[]:['#c22a1c'])]);setTimeout(()=>{if(!vif())return;l=h.move(R.mv[i]);i++;B.show(h,l,null);$('#pnl')&&$('#pnl').querySelectorAll('b').forEach((e,k)=>e.className=k==i-1?'on':'');setTimeout(pas,i<R.mv.length?c?1100:620:c?0:260)},c?300:480)};pas()}
+/* la suite ecrite, et le bouton pour la revoir */
+const pnSuite=R=>R.mv&&R.mv.length?`<div class="pnr"><span id="pnl" aria-label="La suite">${R.mv.map(s=>`<b>${fr(s)}</b>`).join(' ')}</span><button class="pnv">Revoir</button></div>`:'',
+pbNul=p=>p.c=='pat'||/nulle|Réti|deux tableaux/.test(p.th||'');
+/* pas de petite phrase toute faite a cote de l'explication */
+const pnSeul=()=>{const e=document.querySelector('#panel .bul .pnt');if(e)e.closest('.co')?.classList.add('pnc'),e.parentNode.querySelectorAll(':scope>p:not(.pnt)').forEach(x=>x.remove())};
+/* rejouer sa gaffe ou le moment cle : la meme explication, puis « Reessayer » */
+const pnRejoue=(e,v,c,R,encore)=>{const t=T;$('#panel').innerHTML=`<p><b>${fr(v.san)}</b> ${v.san==e.y?'C\'est le coup que tu avais joué.':'Pas celui-là.'}</p><p class="say pnt" role="status">${R&&R.t||'Il y a mieux.'}</p>${R?pnSuite(R):''}`;ctl([['Réessayer',encore,'pri']]);pnSeul();if(!R)return;const f=()=>pnFilm(c,v,R,()=>T==t&&!!$('#panel .pnr')),b=$('#panel .pnv');if(b)b.onclick=f;f()};
