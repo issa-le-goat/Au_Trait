@@ -257,5 +257,30 @@ def p110():
     except Exception:pass
     g.wait_for_timeout(1500);t=g.locator('#list').inner_text();ok('compte de démo : analysé','Compte de démonstration' in t and 'Ce qui coûte le plus' in t);g.wait_for_timeout(15000);t=g.locator('#list').inner_text();ok('  sorties de ligne jugées',g.evaluate("X.P.imp.g.filter(g=>g.L.mine&&g.L.k>1&&g.L.x&&g.L.y).every(g=>g.L.bon!==undefined)"),re.findall(r'[^\n]*(?:est bon aussi|Tu en sors)[^\n]*',t)[:4]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(201)
+def p201():
+    def juge(g,a,b):
+        joue(g,a,b);return attend(g,'Réponds|échec et mat|ne répond pas|coup de ta leçon',20000)
+    for w,h in((320,568),(390,844),(1366,768)):
+        g=ouvre(w,h,o={});va(g,'o-italienne-0',900)
+        for a,b in(('e2','e4'),('g1','f3')):
+            if g.locator('.pln').count():break
+            joue(g,a,b);g.wait_for_timeout(1700)
+        x0=g.evaluate('X.P.xp');m0=g.locator('#moves').inner_text();ok(f'{w} : le bouton est là',g.locator('#aco').is_visible());g.screenshot(path=os.environ.get('CAP','/tmp')+f'/ac0_{w}.png');g.locator('#aco').click();g.wait_for_timeout(300)
+        ok('  à lui de jouer, on voit son coup de la leçon','Joue un coup pour lui' in g.locator('#panel').inner_text());t=juge(g,'b8','c6');ok('  le coup de la leçon est reconnu','coup de ta leçon' in t,t[:80])
+        t=juge(g,'f7','f6');ok('  2...f6 : mauvais coup, réponse déjà écrite','mauvais coup' in t and 'Réponds Cxe5' in t,t[:260]);g.screenshot(path=os.environ.get('CAP','/tmp')+f'/ac1_{w}.png')
+        ok('  rien ne déborde',g.evaluate('document.documentElement.scrollWidth<=innerWidth') and g.evaluate("Math.min(...[...document.querySelectorAll('#ctl button,#acv')].map(b=>b.offsetHeight))")>=44)
+        g.locator('#acv').scroll_into_view_if_needed();g.locator('#acv').click();g.wait_for_timeout(500);S=[]
+        for _ in range(6):
+            g.wait_for_timeout(900);S.append(re.sub(r'\s+',' ',g.locator('.pqs').inner_text()));b=g.locator('#ctl button',has_text='Suivant')
+            if not b.count() or b.is_disabled():break
+            b.click()
+        ok('  la suite, puis la phrase à retenir',len(S)==4 and S[0].startswith('Ton coup Cxe5') and S[-1].startswith('À retenir'),S);g.locator('#ctl .pri').click();g.wait_for_timeout(300)
+        joue(g,'f3','e5');g.wait_for_timeout(400);ok('  on peut continuer',"Continue : que pourrait-il" in g.locator('#panel').inner_text());t=juge(g,'f6','e5');ok('  coup suivant jugé','Réponds Dh5' in t,t[:200])
+        g.locator('#ctl button',has_text='Autre coup').click();g.wait_for_timeout(200);g.locator('#ctl button',has_text='Retour').click();g.wait_for_timeout(500);ok('  retour à la leçon, au même endroit, sans rien compter',g.locator('#moves').inner_text()==m0 and g.evaluate('X.P.xp')==x0 and g.locator('#aco').count()==1);joue(g,'f1','c4');g.wait_for_timeout(1600);ok('  la leçon continue','Fc4' in g.locator('#moves').inner_text());ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre(o={});va(g,'o-caro-kann-1',900);joue(g,'c7','c6');g.wait_for_timeout(1700);g.locator('#aco').click();g.wait_for_timeout(300);t=juge(g,'d2','d3');ok('noirs : un coup calme est accepté',re.search('bon coup|jouable',t) and 'Réponds d5' in t,t[:200])
+    g.locator('#ctl button',has_text='Autre coup').click();g.wait_for_timeout(200);t=juge(g,'d1','g4');ok('noirs : dame sortie trop tôt','Réponds d5' in t,t[:200]);g.close()
+    g=ouvre(o={});g.evaluate("X.A.next='test'");va(g,'o-italienne-0',900);joue(g,'e2','e4');g.wait_for_timeout(1700);ok('de mémoire : pas de bouton',g.locator('#aco').count()==0);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

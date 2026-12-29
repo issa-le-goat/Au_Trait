@@ -122,6 +122,7 @@ python3 studio/sortie.py
 python3 studio/xp.py
 python3 studio/details.py
 python3 studio/lecon-message.py
+python3 studio/autre-coup.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py

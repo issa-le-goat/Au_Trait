@@ -43,6 +43,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Mon répertoire** : une ouverture avec les Blancs, une contre 1.e4, une contre 1.d4. Tes révisions commencent par elles
 - **S'il ne suit pas la ligne** : pour presque chaque variante, les coups adverses les plus joués et ta réponse. Compté sur 30 248 parties Lichess sous 1450 Elo de moyenne, réponses vérifiées avec Stockfish 19. `cd sources && node outils/ecarts.js` les contrôle
 - **Menaces adverses** : son dernier coup se joue, tu désignes ce qu'il menace, puis tu trouves une parade. 60 positions de parties entre 800 et 1500, toutes les bonnes parades acceptées. `cd sources && node outils/menaces.js` les contrôle
+- **Et s'il joue autre chose ?** : dans une ouverture, tu joues un coup pour l'adversaire. Stockfish dit s'il est bon, quoi répondre, et montre la suite. Rien n'est compté
 - **Une question avant de jouer** : contre les bots, Kavi t'arrête parfois, avant un bon ou un mauvais coup. Quatre questions selon la vraie cause : sa menace, une pièce en prise, ton roi, sa réponse. Plus tu réponds bien, moins il demande. `cd sources && node outils/question.js`
 - **Mon habitude de la semaine** : une seule, tirée de tes vraies parties, avec un exercice de trois positions par jour. Un progrès n'est annoncé qu'avec assez de parties. `cd sources && node outils/semaine.js`
 - **Sans filet** : une partie avec pendule, sans indice, sans reprise et sans commentaire. Le bilan s'ouvre à la fin
