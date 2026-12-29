@@ -127,6 +127,7 @@ python3 studio/premiers-pas.py
 python3 studio/main-tenue.py
 python3 studio/menu-installer.py
 python3 studio/cours-clairs.py
+python3 studio/points.py
 python3 studio/ronds.py
 python3 studio/doublons.py
 python3 studio/build.py
