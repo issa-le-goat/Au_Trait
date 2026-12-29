@@ -383,5 +383,28 @@ def p303():
     g=site('android',installer='non');g.wait_for_timeout(4500);ok('déjà refusé : on ne redemande pas',g.locator('#ins').count()==0);menu(g);ok('  mais l\'option reste au menu',g.locator('#dwi').count()==1);g.close()
     g=site('pc',w=1366,ht=768);g.wait_for_timeout(4500);ok('ordinateur : rien ne s\'ouvre seul',g.locator('#ins').count()==0);menu(g);g.locator('#dwi').click();g.wait_for_timeout(400);ok('  le menu donne le code à scanner',g.locator('#ins svg').count()==1);g.close()
 
+@point(304)
+def p304():
+    """Les lecons : chaque etape de chaque lecon a l'ecran, avec la suite qui se joue apres la bonne reponse."""
+    CAP=os.environ.get('CAP')
+    for w,ht in((390,844),(320,568)):
+        g=ouvre(w,ht,lvl=1);N=g.evaluate("X.ev('LESS').map(l=>l.s.length)");ko=[];su=0
+        for i,n in enumerate(N):
+            va(g,'l-'+str(i),350)
+            for j in range(n):
+                s=g.evaluate("([i,j])=>X.ev('LESS')[i].s[j]",[i,j]);t=g.locator('#panel').inner_text()
+                if s.get('q'):
+                    m=g.evaluate("([f,q])=>{const g=new X.Chess(X.B.g.fen()),v=g.move(q);return [v.from,v.to]}",[0,s['q'][0]]);joue(g,*m);S=s.get('su');S=S if isinstance(S,list) else (S or {}).get(s['q'][0])
+                    if S and w==390:
+                        su+=1;g.wait_for_timeout(1000*len(S)+500);z=g.evaluate("([i,j,q,S])=>{const s=X.ev('LESS')[i].s[j],g=s.m?new X.Chess():new X.Chess(s.f);for(const m of (s.m||'').split(' ').filter(Boolean))g.move(m);g.move(q);for(const m of S)g.move(m);return g.fen().split(' ')[0]==X.B.g.fen().split(' ')[0]}",[i,j,s['q'][0],S])
+                        if not z:ko.append((i,j,'suite'))
+                        if g.locator('#ctl button',has_text='Revoir').count()!=1:ko.append((i,j,'revoir'))
+                        if CAP and (i,j)==(18,3):g.screenshot(path=CAP+'/x-suite.png')
+                b=g.locator('#ctl .pri')
+                if b.count()!=1:ko.append((i,j,'bouton',g.locator('#panel').inner_text()[:60]));break
+                if g.evaluate("document.documentElement.scrollWidth>innerWidth+1"):ko.append((i,j,'large'))
+                if j<n-1:b.click();g.wait_for_timeout(120)
+        ok(f'{w} : {len(N)} leçons, {sum(N)} étapes, {su} suites jouées',not ko,ko[:6]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

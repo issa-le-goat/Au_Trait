@@ -2,10 +2,10 @@ OPENINGS.push(
 {id:'alien',name:'Gambit Alien',side:'w',level:'Piège',idea:"Contre la Caro-Kann, tu sacrifies un cavalier en f7 dès le sixième coup. C'est un mauvais coup si les noirs répondent bien, et un piège redoutable s'ils se trompent.",
 trunk:`e4 On prend le centre.
 c6 La Caro-Kann.
-d4 Centre complet.
+d4 On prend tout le centre avec deux pions.
 d5 Les noirs attaquent e4.
 Nc3 On défend e4.
-dxe4 Les noirs échangent.
+dxe4 Les noirs prennent : ton cavalier va pouvoir venir en e4.
 Nxe4 Le cavalier est au centre.
 Nf6 Les noirs proposent l'échange des cavaliers.
 Ng5 Au lieu d'échanger, le cavalier vise f7.
@@ -25,9 +25,9 @@ Bxe6# Mat ! Le roi est étouffé par ses propres pièces en f8, g7, h7 et h8.`},
 {name:'Contre 7...Fg4',idea:"Les noirs clouent ton cavalier, mais ce clouage ne tient pas.",plan:"Tu as récupéré ta pièce et le roi noir reste mal placé. Joue simplement : 0-0, Te1, et vise e6.",line:`Nf3 Prépare Ce5.
 Bg4 Les noirs clouent ton cavalier sur la dame.
 Ne5+ Le clouage ne compte pas : le cavalier part avec échec.
-Kg8 Le roi rentre.
+Kg8 Le roi retourne se cacher, mais sa tour h8 reste enfermée derrière lui.
 Nxg4 On récupère la pièce.
-Nxg4 Les noirs reprennent.
+Nxg4 Les noirs reprennent ton cavalier. Leur cavalier est maintenant attaqué par ta dame.
 Bc4+ L'échec intermédiaire, avant de reprendre.
 e6 Pare l'échec.
 Qxg4 Matériel récupéré avec un pion de plus, et e6 est attaqué deux fois.`},
@@ -45,11 +45,11 @@ c5 La réaction la plus forte : frapper le centre.
 Bc4+ On prend la diagonale avec échec.
 e6 Pare l'échec.
 Ne5+ Le cavalier rejoint l'attaque.
-Kg8 Le roi rentre.
+Kg8 Le roi retourne se cacher, mais sa tour h8 reste enfermée derrière lui.
 Ng6 Le cavalier attaque la tour h8, et elle n'a que h7.
 cxd4 Les noirs prennent un second pion.
 O-O On développe plutôt que de prendre la tour trop vite.
-Bd6 Les noirs développent.
+Bd6 Les noirs sortent leur fou et le gardent près de leur roi.
 Qd3 La dame vise g6 et la diagonale vers h7.`}]},
 {id:'moderne',name:'Défense moderne',side:'b',level:'Intermédiaire',idea:"Tu laisses les blancs prendre tout le centre et tu l'attaques de loin avec le fou en g7. Souple : tu gardes ton cavalier g8 et ton roi en réserve.",
 trunk:`e4 Les blancs prennent le centre.
@@ -81,13 +81,13 @@ O-O Roi à l'abri.
 Nd7 Prépare ...c5.
 e5 Les blancs avancent et ferment ton fou g7.
 c5 La réponse à connaître : tu frappes la base d4.`},
-{name:'Contre le système classique',idea:"Les blancs se développent calmement. Tu as le temps de tout installer.",plan:"Cherche ...c5 et la case c4 pour ton cavalier.",line:`Nf3 Développement simple.
+{name:'Contre le système classique',idea:"Les blancs se développent calmement. Tu as le temps de tout installer.",plan:"Cherche ...c5 et la case c4 pour ton cavalier.",line:`Nf3 Le cavalier sort et protège d4.
 d6 Contrôle e5.
 Be2 Prépare le roque.
 Nf6 Ici tu peux transposer : ...Cf6 attaque e4.
 Nc3 Défend e4.
 O-O Ton roi est en sécurité.
-O-O Le leur aussi.
+O-O Leur roi est à l'abri aussi. La partie peut commencer au centre.
 c6 Contrôle d5 et prépare ...b5.
 a4 Les blancs empêchent ...b5.
 Nbd7 Prépare ...e5.
@@ -99,51 +99,51 @@ Nc3 Soutient le centre.
 Nc6 Tu attaques d4 tout de suite.
 Be3 Défend d4.
 e5 Tu obliges les blancs à décider.
-d5 Ils ferment.
+d5 Ils avancent : le centre est fermé, et la case d4 se libère pour ton cavalier.
 Nd4 Ton cavalier s'installe au milieu de leur position.
 Nge2 Ils veulent l'échanger.
 Nxe2 Tu échanges avant de perdre un pion.
-Bxe2 Ils reprennent.
+Bxe2 Ils reprennent avec le fou. Tu as échangé une pièce sans perdre de temps.
 f5 La poussée typique : tu attaques la base du centre.`}]},
 {id:'contre-alien',vs:'alien',name:'Contrer le gambit Alien',side:'b',level:'Utile',idea:"Tu joues la Caro-Kann et on te sacrifie un cavalier en f7. Reste calme : avec les bons coups, tu gardes la pièce de plus.",
 trunk:`e4 Les blancs prennent le centre.
 c6 Ta Caro-Kann.
 d4 Centre complet.
 d5 Tu attaques e4.
-Nc3 Ils défendent.
-dxe4 Tu échanges.
-Nxe4 Ils reprennent.
+Nc3 Ils défendent e4 avec leur cavalier.
+dxe4 Tu prends, pour pouvoir sortir tes pièces librement.
+Nxe4 Ils reprennent avec le cavalier, qui arrive au centre.
 Nf6 Tu proposes l'échange.
 Ng5 Attention, le piège se prépare en f7.`,
 vars:[
 {name:'Accepter, puis 7...c5',idea:"La réponse la plus forte : prendre la pièce et casser le centre.",plan:"Rends du matériel si nécessaire et échange les dames : sans dames, ton roi ne craint plus rien.",line:`h6 Tu demandes au cavalier ce qu'il veut.
-Nxf7 Le gambit.
+Nxf7 Voilà le gambit : ils donnent un cavalier contre un pion, pour faire sortir ton roi.
 Kxf7 Tu acceptes, tu n'as pas le choix.
 Nf3 Ils visent e5.
 c5 Le meilleur coup : leur centre disparaît, et l'attaque avec lui.
-Bc4+ Échec sur la diagonale.
+Bc4+ Le fou donne échec sur la diagonale. Un pion en e6 va la fermer.
 e6 Tu fermes la diagonale.
-Ne5+ Second échec.
+Ne5+ Un second échec. Garde ton calme : ton roi a une bonne case en g8.
 Kg8 Le roi rentre.
 Ng6 Ils attaquent ta tour.
 cxd4 Tu ne t'inquiètes pas : une tour enfermée vaut moins que le centre.
-O-O Ils roquent.
+O-O Ils mettent leur roi à l'abri. Toi, tu as toujours une pièce de plus.
 Bd6 Tu développes et vises h2.
 Qd3 Ils soutiennent g6.
 Nc6 Toutes tes pièces sortent. Tu as l'avantage.`},
 {name:'Accepter, puis 7...e6',idea:"La version simple à retenir : fermer la diagonale avant tout.",plan:"Mets ton roi en g8, développe la dame en c7 et prépare ...c5 ou ...e5.",line:`h6 Tu chasses le cavalier.
-Nxf7 Le gambit.
-Kxf7 Tu prends.
+Nxf7 Voilà le gambit : ils donnent un cavalier contre un pion, pour faire sortir ton roi.
+Kxf7 Tu prends. Le cavalier attaquait ta dame et ta tour, et il est gratuit.
 Nf3 Ils visent e5.
 e6 Tu fermes la diagonale c4-f7 avant l'échec.
 Bd3 Ils visent h7.
 Bd6 Tu contrôles e5, la case clé de leur attaque.
-O-O Ils roquent.
+O-O Ils mettent leur roi à l'abri. Toi, tu as toujours une pièce de plus.
 Re8 La tour protège e6.
-c3 Ils consolident.
+c3 Ils protègent d4. Ce coup ne menace rien : profites-en.
 Kg8 Ton roi a roqué à la main : la pièce de plus compte maintenant.`},
 {name:"L'éviter avec 5...e6",idea:"Si tu ne veux pas de complications, tu peux refuser le débat.",plan:"Position normale de Caro-Kann : développe et joue ...c5.",line:`e6 Tu protèges f7 indirectement : le sacrifice ne marche plus, le fou n'a pas de diagonale.
-N1f3 Ils se développent.
+N1f3 Leur second cavalier sort et soutient le premier.
 h6 Maintenant tu peux chasser le cavalier.
 Nh3 Il doit reculer : prendre f7 perdrait une pièce pour trop peu.
 c5 Tu frappes le centre.
@@ -158,37 +158,37 @@ vars:[
 {name:"L'avance, système de Short",idea:"Tu gagnes de l'espace et tu te développes tranquillement.",plan:"Garde le pion e5, il gêne tout leur jeu. Attaque ensuite avec f4 ou c4.",line:`e5 On gagne de l'espace et on gêne le cavalier g8.
 Bf5 Leur fou sort.
 Nf3 Développement simple, le plan de Short.
-e6 Ils ferment.
+e6 Ils construisent un mur solide. Leur fou est déjà sorti, donc il n'est pas enfermé.
 Be2 Prépare le roque sans se presser.
 c5 Leur contre-attaque habituelle.
 Be3 On soutient d4 en développant.
-cxd4 Ils échangent.
+cxd4 Ils échangent leur pion c contre ton pion d4 : la colonne c s'ouvre.
 Nxd4 Le cavalier attaque le fou f5.
-Ne7 Ils le protègent.
+Ne7 Ils protègent le fou f5, que ton cavalier attaquait.
 Nd2 Le second cavalier vient soutenir le premier.
 Nbc6 Pression sur d4.
 N2f3 Tout est protégé, et tu as plus d'espace.`},
 {name:'Attaque Panov',idea:"Tu ouvres le jeu avec c4. Tes pièces deviennent très actives.",plan:"Tu auras souvent un pion isolé en d4 : attaque l'aile roi et pousse d5 au bon moment.",line:`exd5 On échange d'abord.
-cxd5 Ils reprennent.
+cxd5 Ils reprennent avec le pion c, pour garder un pion au centre.
 c4 L'attaque Panov : on conteste d5 aussitôt.
 Nf6 Ils défendent d5.
 Nc3 On remet la pression.
 e6 Ils soutiennent d5.
-Nf3 Développement.
+Nf3 Ton cavalier sort, et tu te rapproches du roque.
 Bb4 Ils clouent ton cavalier.
-cxd5 On clarifie le centre.
+cxd5 On échange en d5 pour ouvrir le jeu et sortir nos pièces.
 Nxd5 Ils reprennent avec le cavalier.
 Bd2 On supprime le clouage.
-Nc6 Ils développent.
+Nc6 Leur cavalier sort et attaque d4.
 Bd3 Le fou vise h7.
-O-O Ils roquent.
+O-O Ils mettent leur roi à l'abri.
 O-O Toi aussi, avec un jeu libre.`},
 {name:'Classique avec h4',idea:"Tu gênes le fou de cases blanches avec h4 et h5.",plan:"Grand roque, puis c4 ou Ce5. Le pion h5 gêne leur roi pour toute la partie.",line:`Nc3 On défend e4.
-dxe4 Ils échangent.
-Nxe4 Cavalier central.
+dxe4 Ils prennent, pour libérer leur jeu et sortir leur fou en f5.
+Nxe4 Tu reprends, avec un cavalier bien placé au centre.
 Bf5 Le fou sort en attaquant.
 Ng3 On l'attaque à notre tour.
-Bg6 Il recule.
+Bg6 Ton cavalier l'attaquait : le fou recule en gardant sa diagonale.
 h4 Menace h5 pour l'enfermer.
 h6 Ils lui font une case.
 Nf3 Vise e5.
@@ -196,9 +196,9 @@ Nd7 Ils contrôlent e5.
 h5 On gagne de l'espace pour toute la partie.
 Bh7 Le fou se cache.
 Bd3 On échange leur meilleure pièce.
-Bxd3 Ils acceptent.
+Bxd3 Ils acceptent l'échange : leur meilleur fou disparaît.
 Qxd3 La dame est active, le grand roque se prépare.
-e6 Ils ferment.
+e6 Ils construisent un mur solide. Leur fou est déjà sorti, donc il n'est pas enfermé.
 Bf4 Développe et contrôle e5.`}]},
 {id:'contre-moderne',vs:'moderne',name:'Contrer la défense moderne',side:'w',level:'Utile',idea:"Les noirs te laissent le centre : prends-le, puis attaque avant qu'ils ne le grignotent. Trois façons, de la plus agressive à la plus sûre.",
 trunk:`e4 On prend le centre.
@@ -211,7 +211,7 @@ d6 Ils contrôlent e5.
 f4 Le grand centre.
 Nf6 Ils attaquent e4.
 Nf3 On développe et on soutient e5.
-O-O Ils roquent.
+O-O Ils mettent leur roi derrière le fou g7.
 Bd3 Le fou protège e4 et vise leur roi.
 Na6 Ils préparent ...c5.
 O-O Notre roi est à l'abri.
@@ -222,36 +222,36 @@ d6 Contrôle e5.
 Be3 Prépare Dd2.
 a6 Ils préparent ...b5.
 Qd2 La dame et le fou visent h6.
-b5 Ils avancent.
+b5 Ils avancent leurs pions du côté où tu vas roquer. Il faudra attaquer plus vite qu'eux.
 f3 On renforce e4 avant d'attaquer.
 Nd7 Ils préparent ...c5.
 O-O-O On roque à l'opposé de l'attaque.
 Bb7 Ils visent e4.
-h4 L'attaque commence.`},
-{name:'La version sûre avec c3',idea:"Le pion c3 bouche la diagonale de leur meilleur fou.",plan:"Garde ton centre et joue Te1, Cbd2, puis a4. Rien à calculer.",line:`Nf3 Développement simple.
+h4 L'attaque commence : h5 ouvrira la colonne h pour ta tour.`},
+{name:'La version sûre avec c3',idea:"Le pion c3 bouche la diagonale de leur meilleur fou.",plan:"Garde ton centre et joue Te1, Cbd2, puis a4. Rien à calculer.",line:`Nf3 Ton cavalier sort et protège d4.
 d6 Contrôle e5.
 c3 Le mur : le fou g7 n'a plus de cible.
 Nf6 Ils attaquent e4.
 Bd3 On protège e4.
-O-O Ils roquent.
-O-O Nous aussi.
+O-O Ils mettent leur roi derrière le fou g7.
+O-O Ton roi aussi est à l'abri. Tu peux jouer au centre sans crainte.
 e5 Ils frappent le centre.
 h3 On empêche ...Fg4.
-Nc6 Ils développent.
+Nc6 Leur cavalier sort, soutient e5 et attaque d4.
 Re1 Le centre tient solidement.`}]},
 {id:'contre-italienne',vs:'italienne',name:"Contrer l'italienne",side:'b',level:'Utile',idea:"Le fou en c4 vise f7. Développe vite, connais la parade ...d5, et tu n'as rien à craindre.",
 trunk:`e4 Les blancs prennent le centre.
 e5 Tu prends ta part.
 Nf3 Ils attaquent e5.
-Nc6 Tu défends.
+Nc6 Tu défends e5 en sortant une pièce.
 Bc4 Le fou vise f7.`,
 vars:[
 {name:'Contre la version calme',idea:"Tu copies leur plan, puis tu proposes l'échange de leur meilleur fou.",plan:"Après ...Fe6, prépare ...d5 : c'est toi qui prends le centre.",line:`Nf6 Tu attaques e4.
-d3 Ils protègent.
+d3 Ils protègent e4, que ton cavalier attaquait.
 Bc5 Ton fou vise f2.
 c3 Ils préparent d4.
 a6 Tu fais une case de repli au fou.
-O-O Ils roquent.
+O-O Ils mettent leur roi à l'abri.
 d6 Tu soutiens e5.
 Re1 Ils soutiennent e4.
 Ba7 Le fou se met à l'abri de d4.
@@ -261,44 +261,44 @@ Nbd2 Le cavalier part vers g3.
 Be6 Tu proposes d'échanger leur meilleur fou.`},
 {name:'Contre Cg5',idea:"La seule attaque directe sur f7. Tu donnes un pion et tu prends l'initiative.",plan:"Tes pièces sortent avec des menaces. Roque, puis joue ...Te8 et vise h2.",line:`Nf6 Tu attaques e4.
 Ng5 Deux pièces visent f7.
-d5 La seule bonne parade.
-exd5 Ils prennent.
+d5 La bonne parade : ton pion coupe la diagonale du fou vers f7.
+exd5 Ils prennent, et leur pion attaque ton cavalier.
 Na5 À retenir ! Reprendre en d5 permettrait le sacrifice en f7.
 Bb5+ Le fou se sauve avec échec.
-c6 Tu offres un pion.
-dxc6 Ils le prennent.
+c6 Tu pares l'échec en offrant un pion. En échange, tes pièces sortiront très vite.
+dxc6 Ils prennent le pion offert.
 bxc6 Tu attaques encore le fou.
-Be2 Il recule.
+Be2 Ton pion c6 attaquait le fou : il recule.
 h6 Tu chasses le cavalier.
-Nf3 Il recule aussi.
+Nf3 Le cavalier recule aussi, et attaque e5.
 e4 Et tu le chasses encore.
 Ne5 Il s'installe au centre.
 Bd6 Tu l'attaques en développant. Toutes tes pièces jouent.`},
-{name:'Contre le gambit Evans',idea:"Prends le pion, puis rends-le pour te libérer.",plan:"Échange des pièces : sans attaque, leur centre devient une faiblesse.",line:`Bc5 Tu développes.
-b4 Le gambit Evans.
-Bxb4 Tu acceptes.
+{name:'Contre le gambit Evans',idea:"Prends le pion, puis rends-le pour te libérer.",plan:"Échange des pièces : sans attaque, leur centre devient une faiblesse.",line:`Bc5 Ton fou sort et vise f2.
+b4 Le gambit Evans : ils offrent un pion pour gagner du temps.
+Bxb4 Tu prends le pion. C'est tout à fait jouable.
 c3 Ils gagnent un temps.
 Ba5 Le meilleur recul : il gêne c3.
 d4 Ils prennent le centre.
-exd4 Tu prends.
+exd4 Tu prends. C'est à eux de montrer que ça valait un pion.
 O-O Ils continuent à se développer.
 Nge7 Le coup sûr : il prépare ...d5 et le roque.
-cxd4 Ils reprennent.
+cxd4 Ils reprennent, avec deux pions au centre.
 d5 Tu casses leur centre.
-exd5 Ils prennent.
+exd5 Ils prennent, et leur pion attaque ton cavalier.
 Nxd5 Ton cavalier domine le centre. Leur attaque est finie.`},
 {name:'Contre d4 rapide',idea:"Les blancs ouvrent le centre. Il existe une suite précise qui égalise totalement.",plan:"Roque du côté dame et profite de ta majorité de pions.",line:`Nf6 Tu attaques e4.
 d4 Ils ouvrent le jeu.
-exd4 Tu prends.
+exd4 Tu prends. C'est à eux de montrer que ça valait un pion.
 O-O Ils roquent au lieu de reprendre.
 Nxe4 Tu prends aussi celui-ci.
 Re1 Ils clouent ton cavalier.
 d5 Tu le protèges en attaquant le fou.
-Bxd5 Une petite combinaison.
-Qxd5 Tu reprends.
+Bxd5 Ils donnent leur fou pour attirer ta dame en d5, juste devant le coup suivant.
+Qxd5 Tu reprends avec la dame.
 Nc3 Le pion d4 et le cavalier e4 sont cloués : ils attaquent la dame.
 Qa5 La bonne case pour la dame.
-Nxe4 Ils récupèrent la pièce.
+Nxe4 Ils récupèrent la pièce : ton cavalier e4 ne pouvait pas partir sans ouvrir la colonne sur ton roi.
 Be6 Tu fermes la colonne e. Tu as un pion de plus et la paire de fous.`}]},
 {id:'contre-espagnole',vs:'espagnole',name:"Contrer l'espagnole",side:'b',level:'Utile',idea:"Le fou en b5 met une pression durable. Tu peux simplifier, jouer actif, ou compliquer.",
 trunk:`e4 Les blancs prennent le centre.
@@ -312,13 +312,13 @@ O-O Ils roquent.
 Nxe4 Tu prends le pion.
 d4 Ils ouvrent le centre.
 Nd6 Tu recules en attaquant le fou.
-Bxc6 Ils échangent.
+Bxc6 Ils prennent ton cavalier. Tu vas reprendre avec le pion d, pour ouvrir ta dame et ton fou.
 dxc6 Tu ouvres le fou c8.
 dxe5 Ils reprennent le pion.
 Nf5 La meilleure case.
-Qxd8+ Échange des dames.
+Qxd8+ Ils échangent les dames. Sans elles, ton roi au centre ne risque presque rien.
 Kxd8 Ton roi ne risque rien sans les dames.
-Nc3 Ils développent.
+Nc3 Leur cavalier sort vers le centre.
 Ke8 Le roi laisse d8 à la tour.
 h3 Ils préparent g4.
 h5 Tu les en empêches.`},
@@ -327,9 +327,9 @@ Ba4 Il garde la pression.
 Nf6 Tu attaques e4.
 O-O Ils roquent.
 Nxe4 Tu prends : c'est l'espagnole ouverte.
-d4 Ils ouvrent le jeu.
+d4 Ils ouvrent le centre pendant que ton roi y est encore. Pas de panique.
 b5 Tu chasses le fou d'abord.
-Bb3 Il recule.
+Bb3 Ton pion b5 l'attaquait : il recule, mais il regarde toujours d5 et f7.
 d5 Tu soutiens ton cavalier.
 dxe5 Ils reprennent le pion.
 Be6 Tu protèges d5.
@@ -338,7 +338,7 @@ Bc5 Ton fou vise f2.
 Nbd2 Ils attaquent ton cavalier.
 O-O Tu roques avec une position active.`},
 {name:"Contre l'échange, le piège ...h5",idea:"Une réponse agressive : tu offres un fou pour ouvrir la colonne h.",plan:"Si les blancs prennent en g4, reprends avec le pion h : ta tour et ta dame attaquent h2.",line:`a6 Tu interroges le fou.
-Bxc6 Ils échangent.
+Bxc6 Ils prennent ton cavalier. Tu vas reprendre avec le pion d, pour ouvrir ta dame et ton fou.
 dxc6 Tu ouvres tes lignes.
 O-O Ils roquent. C'est ce qu'il te faut.
 Bg4 Tu cloues le cavalier.
@@ -346,7 +346,7 @@ h3 Ils chassent le fou.
 h5 Le piège ! S'ils prennent, ...hxg4 ouvre la colonne h sur leur roi.
 d3 Ils refusent sagement.
 Qf6 Tu ajoutes de la pression sur f3.
-Nbd2 Ils défendent.
+Nbd2 Le cavalier vient défendre f3, que ta dame et ton fou attaquent.
 Ne7 Ton cavalier part vers g6 et f4.`}]},
 {id:'contre-ecossaise',vs:'ecossaise',name:"Contrer l'écossaise",side:'b',level:'Utile',idea:"Le centre s'ouvre vite : développe-toi en attaquant leur cavalier d4 ou leur pion e4.",
 trunk:`e4 Les blancs prennent le centre.
@@ -354,27 +354,27 @@ e5 Tu prends ta part.
 Nf3 Ils attaquent e5.
 Nc6 Tu défends.
 d4 Ils ouvrent le centre.
-exd4 Tu prends.`,
+exd4 Tu prends : ton pion e5 était attaqué, et tu fais sortir leur cavalier.`,
 vars:[
-{name:'Avec ...Fc5',idea:"Tu attaques le cavalier d4 avec toutes tes pièces.",plan:"Dame active et cavalier en e5 : roque et joue ...d6.",line:`Nxd4 Ils reprennent.
+{name:'Avec ...Fc5',idea:"Tu attaques le cavalier d4 avec toutes tes pièces.",plan:"Dame active et cavalier en e5 : roque et joue ...d6.",line:`Nxd4 Ils reprennent. Ce cavalier au centre devient ta cible.
 Bc5 Tu attaques le cavalier.
-Be3 Ils défendent.
+Be3 Ils défendent le cavalier d4 en sortant leur fou.
 Qf6 Une attaque de plus sur d4.
-c3 Ils soutiennent.
+c3 Un défenseur de plus pour d4.
 Nge7 Tu développes sans gêner ta dame.
 Bc4 Ils visent f7.
 Ne5 Tu chasses le fou.
-Be2 Il recule.
+Be2 Ton cavalier l'attaquait : le fou recule et prépare le roque.
 Qg6 Tu attaques e4 et g2.
 O-O Ils offrent le pion e4.
 d6 Tu refuses : le prendre serait dangereux. Ta position est saine.`},
-{name:'Avec ...Cf6',idea:"Tu attaques e4 directement. La position devient bizarre, mais elle te va bien.",plan:"Attaque le pion e5 avec ...Fg7 et ...0-0.",line:`Nxd4 Ils reprennent.
+{name:'Avec ...Cf6',idea:"Tu attaques e4 directement. La position devient bizarre, mais elle te va bien.",plan:"Attaque le pion e5 avec ...Fg7 et ...0-0.",line:`Nxd4 Ils reprennent. Ce cavalier au centre devient ta cible.
 Nf6 Tu attaques e4.
-Nxc6 Ils échangent.
+Nxc6 Ils échangent les cavaliers, pour pousser ensuite e5.
 bxc6 Tu reprends vers le centre.
 e5 Ils chassent ton cavalier.
 Qe7 Tu cloues le pion e5.
-Qe2 Ils se dégagent.
+Qe2 Leur dame protège e5. Maintenant, ton cavalier f6 est vraiment attaqué.
 Nd5 Une bonne case centrale.
 c4 Ils te chassent encore.
 Ba6 Tu cloues le pion c4.
@@ -382,9 +382,9 @@ b3 Ils le protègent.
 g6 Ton fou ira en g7 attaquer e5.`},
 {name:'Contre le gambit écossais',idea:"Si le fou va en c4 au lieu de reprendre, la clé est ...d5.",plan:"Tu as la paire de fous et un beau cavalier en e4.",line:`Bc4 Le gambit écossais.
 Nf6 Tu attaques e4.
-e5 Ils poussent.
+e5 Ils poussent et attaquent ton cavalier. Ne le bouge pas tout de suite !
 d5 Le coup à connaître : tu contre-attaques le fou.
-Bb5 Il s'échappe.
+Bb5 Ton pion d5 l'attaquait : il s'échappe et cloue ton cavalier c6.
 Ne4 Ton cavalier prend le centre.
 Nxd4 Ils récupèrent le pion.
 Bd7 Tu protèges c6.
@@ -404,26 +404,26 @@ Bg5 Ils clouent ton cavalier.
 Be7 Tu supprimes le clouage.
 e3 Ils soutiennent d4.
 O-O Ton roi est à l'abri.
-Nf3 Développement.
+Nf3 Le cavalier sort, contrôle e5 et prépare le roque.
 h6 Tu demandes au fou de se décider.
 Bh4 Il garde le contact.
 b6 Le coup de Tartakover : ton fou sortira par b7 ou e6.
-cxd5 Ils clarifient.
+cxd5 Ils échangent en d5 pour savoir où ira ton fou c8.
 Nxd5 Tu proposes des échanges.
-Bxe7 Ils acceptent.
+Bxe7 Ils acceptent l'échange des fous.
 Qxe7 Ta dame est active.
 Nxd5 Encore un échange.
 exd5 Tu reprends : ton fou c8 est libre.`},
 {name:'Souple : la Slave',idea:"Tu soutiens d5 avec c6, et ton fou c8 sort.",plan:"Contrôle e4 avec le fou et les cavaliers, puis joue ...e5.",line:`c6 Tu soutiens d5 sans enfermer ton fou.
-Nf3 Développement.
+Nf3 Le cavalier sort, contrôle e5 et prépare le roque.
 Nf6 Tu contrôles e4.
-Nc3 Pression.
+Nc3 Un attaquant de plus sur d5.
 dxc4 Tu prends au bon moment.
 a4 Ils empêchent ...b5.
 Bf5 Ton fou sort, il contrôle e4.
 e3 Ils vont reprendre c4.
 e6 Tu fermes derrière ton fou.
-Bxc4 Pion repris.
+Bxc4 Ils ont repris leur pion. C'était prévu : pendant ce temps, tu t'es développé.
 Bb4 Tu cloues le cavalier.
 O-O Ils roquent.
 O-O Toi aussi : position solide et active.`},
@@ -432,16 +432,16 @@ Nf3 Ils empêchent ...e5.
 Nf6 Tu empêches e4.
 e3 Ils vont reprendre.
 e6 Tu ouvres ton fou.
-Bxc4 Pion repris.
+Bxc4 Ils ont repris leur pion. C'était prévu : pendant ce temps, tu t'es développé.
 c5 Tu attaques d4.
 O-O Ils roquent.
 a6 Tu prépares ...b5.
-dxc5 Ils simplifient.
+dxc5 Ils prennent c5 : les dames se retrouvent face à face, sans rien entre elles.
 Qxd1 Tu échanges les dames.
-Rxd1 Ils reprennent.
+Rxd1 La tour reprend. Ton roi peut encore roquer, tout va bien.
 Bxc5 Position égale et facile à jouer.`},
 {name:"Piège de Lasker",idea:"Le contre-gambit Albin cache une sous-promotion en cavalier, dès le septième coup !",plan:"Si les blancs évitent le piège avec Cf3, joue ...Cc6, ...Fe6 et le grand roque.",line:`e5 Le contre-gambit Albin.
-dxe5 Ils prennent.
+dxe5 Ils prennent le pion offert.
 d4 Ton pion devient très gênant.
 e3 L'erreur naturelle. Il fallait jouer Cf3.
 Bb4+ Tu donnes échec.
@@ -459,28 +459,28 @@ d5 Tu empêches e4.
 Bf4 Le Londres : b2 n'est plus protégé par ce fou.`,
 vars:[
 {name:'Actif : ...c5 et ...Db6',idea:"Tu attaques b2 dès le quatrième coup et tu obliges les blancs à réfléchir.",plan:"Gagne de l'espace avec ...b5 et ...b4 à l'aile dame.",line:`c5 Tu attaques d4 immédiatement.
-e3 Ils soutiennent.
+e3 Ils soutiennent d4 et ouvrent la route à leur fou f1.
 Nc6 Pression sur d4.
-c3 La pyramide.
+c3 Leur pyramide de pions, c3, d4, e3. Solide, mais b2 n'a plus de défenseur.
 Qb6 Tu attaques b2.
 Qb3 Ils proposent l'échange.
 c4 Tu gagnes de l'espace et chasses la dame.
-Qc2 Elle recule.
+Qc2 Ton pion c4 l'attaquait : elle recule.
 Nf6 Ton cavalier défend d5. C'est indispensable avant de sortir le fou.
-Nf3 Développement.
+Nf3 Leur cavalier sort et surveille e5.
 Bf5 Le coup malin : si la dame prend, ...Dxb2 attaque la tour a1 et gagne gros. Il marche car d5 est défendu et leur cavalier est encore en b1.
 Qc1 Elle doit reculer encore.
 e6 Tu te développes avec plusieurs temps d'avance.`},
-{name:'Solide : ...e6 et ...Fd6',idea:"Tu proposes l'échange de leur bon fou.",plan:"Installe ton cavalier en e4 : c'est la case faible de leur schéma.",line:`Nf6 Développement.
+{name:'Solide : ...e6 et ...Fd6',idea:"Tu proposes l'échange de leur bon fou.",plan:"Installe ton cavalier en e4 : c'est la case faible de leur schéma.",line:`Nf6 Ton cavalier sort et surveille e4.
 e3 Ils ouvrent le fou f1.
 e6 Tu ouvres le tien.
-Nf3 Développement.
+Nf3 Leur cavalier sort et surveille e5.
 Bd6 Tu attaques leur meilleur fou.
 Bg3 Ils le gardent.
 O-O Ton roi est à l'abri.
 Bd3 Ils visent h7.
 b6 Ton second fou ira en b7.
-Nbd2 Développement.
+Nbd2 Le cavalier passe par d2, pour laisser le pion c3 en place.
 Bb7 Il contrôle e4.
 Ne5 Leur avant-poste.
 c5 Tu attaques la base d4 : le cavalier e5 perdra son soutien.`}]},
@@ -491,36 +491,36 @@ vars:[
 {name:'Contre la Najdorf',idea:"L'attaque anglaise : grand roque et pions g4, g5.",plan:"Pousse g5, puis h4 et Rb1. Celui qui ouvre une ligne en premier gagne.",line:`Nf3 Prépare d4.
 d6 Contrôle e5.
 d4 On ouvre le centre.
-cxd4 Ils échangent.
+cxd4 Ils échangent leur pion c contre ton pion du centre.
 Nxd4 Cavalier central.
 Nf6 Ils attaquent e4.
-Nc3 On défend.
+Nc3 On défend e4, que leur cavalier attaque.
 a6 La Najdorf.
 Be3 L'attaque anglaise.
 e5 Ils chassent le cavalier.
-Nb3 Il recule.
+Nb3 Leur pion e5 attaquait ton cavalier : il recule.
 Be6 Ils contrôlent d5.
 f3 On protège e4 et on prépare g4.
 Be7 Ils préparent le roque.
 Qd2 On prépare le grand roque.
 O-O Ils roquent.
 O-O-O Roques opposés : l'attaque peut partir.
-Nbd7 Ils développent.
+Nbd7 Leur dernière petite pièce sort, et soutient e5.
 g4 Les pions avancent vers leur roi.`},
 {name:'Contre le Dragon',idea:"L'attaque yougoslave : échanger le fou g7, puis ouvrir la colonne h.",plan:"Fh6, h4, h5, et si besoin sacrifie sur h5. C'est presque un mode d'emploi.",line:`Nf3 Prépare d4.
 d6 Contrôle e5.
 d4 On ouvre le centre.
-cxd4 Ils échangent.
+cxd4 Ils échangent leur pion c contre ton pion du centre.
 Nxd4 Cavalier central.
 Nf6 Ils attaquent e4.
-Nc3 On défend.
+Nc3 On défend e4, que leur cavalier attaque.
 g6 Le Dragon.
 Be3 Prépare Dd2.
 Bg7 Leur fou vise loin.
 f3 Empêche ...Cg4.
 O-O Ils roquent.
 Qd2 On vise h6.
-Nc6 Ils développent.
+Nc6 Leur cavalier sort et attaque d4.
 Bc4 Empêche ...d5 et vise f7.
 Bd7 Ils préparent la colonne c.
 O-O-O L'attaque peut commencer.
@@ -530,27 +530,27 @@ Ne5 Ils visent c4.
 h4 En route vers h5.`},
 {name:"Simple : l'Alapine",idea:"Le coup c3 évite toute la théorie et te donne un centre clair.",plan:"Développe, roque, et utilise ton pion d4 pour gagner de l'espace.",line:`c3 On prépare d4.
 d5 La réponse principale.
-exd5 On prend.
+exd5 On prend : leur dame va devoir sortir tôt.
 Qxd5 La dame sort, mais Cc3 n'est pas possible.
 d4 On prend le centre.
-Nf6 Développement.
-Nf3 Développement.
+Nf6 Leur cavalier sort et prépare le roque.
+Nf3 Ton cavalier sort vers le centre, et tu te rapproches du roque.
 e6 Ils se préparent à roquer.
 Bd3 Le fou vise h7.
 Nc6 Pression sur d4.
 O-O Roi à l'abri, jeu facile.`},
 {name:'Agressif : le gambit Morra',idea:"Tu donnes un pion pour des lignes ouvertes et une attaque rapide.",plan:"Tours en d1 et c1, dame en e2. Attends la poussée e5 ou un sacrifice en e6 ou d5.",line:`d4 On ouvre tout de suite.
-cxd4 Ils prennent.
-c3 Le gambit.
-dxc3 Ils acceptent.
+cxd4 Ils prennent le pion.
+c3 Voilà le gambit : on offre un pion pour sortir toutes nos pièces en premier.
+dxc3 Ils acceptent : un pion de plus pour eux, de l'avance pour toi.
 Nxc3 On développe avec un temps d'avance.
-Nc6 Développement.
-Nf3 Développement.
+Nc6 Leur cavalier sort et contrôle d4 et e5.
+Nf3 Ton cavalier sort vers le centre, et tu te rapproches du roque.
 d6 Ils empêchent e5.
 Bc4 Le fou vise f7.
 e6 Ils ferment la diagonale.
 O-O Le roi est à l'abri, les tours arrivent.
-Nf6 Développement.
+Nf6 Leur cavalier sort et prépare le roque.
 Qe2 On laisse d1 à la tour.
 Be7 Ils préparent le roque.
 Rd1 La tour regarde leur dame. L'attaque suit.`}]},
@@ -563,41 +563,41 @@ vars:[
 {name:"L'avance",idea:"Tu fermes le centre et tu gagnes de l'espace.",plan:"Protège d4 coûte que coûte, puis attaque l'aile roi.",line:`e5 On ferme : leur fou c8 est enfermé.
 c5 Ils attaquent la base.
 c3 On soutient d4.
-Nc6 Pression.
-Nf3 On défend.
+Nc6 Un attaquant de plus sur d4.
+Nf3 On ajoute un défenseur à d4.
 Qb6 Ils visent d4 et b2.
 a3 On prépare b4.
 Nh6 Le cavalier va vers f5.
 b4 On gagne de l'espace et on règle le problème de b2.
-cxd4 Ils échangent.
+cxd4 Ils échangent les pions en d4, pour ouvrir la colonne c.
 cxd4 On garde la chaîne.
 Nf5 Ils attaquent d4.
 Bb2 On le protège une fois de plus : tout tient.`},
 {name:'La Tarrasch',idea:"Avec Cd2, tu évites le clouage en b4.",plan:"Attaque leur pion e6 et la case e5, avec Te1 et Ff4.",line:`Nd2 On défend e4 sans craindre ...Fb4.
 Nf6 Ils attaquent e4.
 e5 On gagne de l'espace.
-Nfd7 Il recule.
+Nfd7 Ton pion e5 attaquait le cavalier : il recule, et gêne ses propres pièces.
 Bd3 Le fou vise h7.
 c5 Ils attaquent d4.
-c3 On soutient.
-Nc6 Pression.
+c3 On soutient d4 avec un pion.
+Nc6 Un attaquant de plus sur d4.
 Ne2 Le cavalier protège d4 et laisse f3 à l'autre.
-cxd4 Ils échangent.
+cxd4 Ils échangent les pions en d4, pour ouvrir la colonne c.
 cxd4 On garde le centre.
 f6 Ils attaquent la tête de la chaîne.
 exf6 On ouvre : e6 devient faible.
-Nxf6 Ils reprennent.
+Nxf6 Ils reprennent avec le cavalier. Leur pion e6 ne peut plus être défendu par un pion.
 Nf3 Contrôle e5.
-Bd6 Eux aussi.
+Bd6 Leur fou contrôle e5 aussi, et regarde ton roi.
 O-O Roi à l'abri. Leur pion e6 est la cible.`},
-{name:"L'échange",idea:"La ligne la plus simple si tu n'as pas envie de théorie.",plan:"Position symétrique où tu as un temps de plus. Joue Te1 et Ce5.",line:`exd5 On échange.
-exd5 Ils reprennent.
+{name:"L'échange",idea:"La ligne la plus simple si tu n'as pas envie de théorie.",plan:"Position symétrique où tu as un temps de plus. Joue Te1 et Ce5.",line:`exd5 On échange les pions : la position devient claire et facile à jouer.
+exd5 Ils reprennent. Leur fou c8 est libre maintenant.
 Nf3 Développement.
-Nf6 Même chose.
+Nf6 Ils font comme toi : le cavalier sort.
 Bd3 Le fou vise h7.
-Bd6 Même chose.
+Bd6 Ils te copient encore : leur fou vise h2.
 O-O On roque en premier.
-O-O Eux ensuite.
+O-O Eux aussi. Mais c'est à toi de jouer : tu as un coup d'avance.
 Bg5 On cloue leur cavalier avant qu'ils le fassent.`}]},
 {id:'contre-scandinave',vs:'scandinave',name:'Contrer la scandinave',side:'w',level:'Utile',idea:"Leur dame sort trop tôt : gagne des temps en l'attaquant, et développe-toi plus vite.",
 trunk:`e4 On prend le centre.
@@ -608,43 +608,43 @@ vars:[
 Nc3 On l'attaque en développant.
 Qa5 Sa case habituelle.
 d4 On prend le centre.
-Nf6 Développement.
-Nf3 Développement.
+Nf6 Leur cavalier sort et surveille d5 et e4.
+Nf3 Ton cavalier sort, contrôle e5 et protège d4.
 c6 Une retraite pour la dame.
 Bc4 Le fou vise f7.
 Bf5 Leur fou sort.
 Bd2 On prépare un saut du cavalier qui démasque le fou.
 e6 Ils ferment.
 Nd5 Le voilà ! Le fou d2 attaque la dame.
-Qd8 Elle rentre.
-Nxf6+ On échange.
+Qd8 La dame rentre chez elle : elle a perdu du temps, et toi tu en as gagné.
+Nxf6+ On prend le cavalier avec échec, pour abîmer les pions devant leur roi.
 gxf6 Leur aile roi est abîmée.
 Bb3 Le fou se met à l'abri. Tu as une position plus saine.`},
 {name:'Contre ...Dd6',idea:"La dame en d6 est active, mais ton cavalier peut l'embêter.",plan:"Garde le cavalier fort au centre, puis joue Ff4 dès que possible.",line:`Qxd5 La dame reprend.
 Nc3 On l'attaque.
 Qd6 Une case moderne.
-d4 Le centre.
-Nf6 Développement.
-Nf3 Développement.
+d4 On prend le centre et on ouvre la route au fou c1.
+Nf6 Leur cavalier sort et surveille d5 et e4.
+Nf3 Ton cavalier sort, contrôle e5 et protège d4.
 c6 Contrôle d5.
 Ne5 On prépare Ff4, qui viserait la dame.
 Nbd7 Ils contestent e5.
 Nc4 On attaque la dame.
-Qc7 Elle recule.
+Qc7 La dame doit encore bouger : un temps de plus pour toi.
 Qf3 On empêche ...e5 et on prépare Ff4.`},
 {name:'Contre ...Cf6',idea:"Ils retardent la reprise. Rends le pion et prends tout le centre.",plan:"Avec plus d'espace, joue Dd2, Fh6 et d5.",line:`Nf6 Ils veulent reprendre du cavalier.
 d4 On rend le pion contre le centre.
-Nxd5 Ils reprennent.
+Nxd5 Ils reprennent leur pion avec le cavalier. Tu vas pouvoir l'attaquer.
 c4 On chasse le cavalier.
 Nb6 Il attaque c4.
-Nf3 Développement.
+Nf3 Ton cavalier sort, contrôle e5 et protège d4.
 g6 Leur fou ira en g7.
 Nc3 On renforce d5.
 Bg7 Pression sur d4.
-h3 On empêche ...Fg4, leur seule bonne idée.
-O-O Ils roquent.
+h3 On empêche ...Fg4, qui clouerait ton cavalier et affaiblirait d4.
+O-O Ils mettent leur roi à l'abri.
 Be3 On soutient d4.
-Nc6 Pression.
+Nc6 Un attaquant de plus sur d4.
 Qd2 On prépare Fh6 et la tour en d1. Tu as plus d'espace.`}]},
 {id:'contre-est-indienne',vs:'est-indienne',name:"Contrer l'est-indienne",side:'w',level:'Utile',idea:"Ils préparent une attaque sur ton roi. Sois plus rapide à l'aile dame, ou enlève-leur l'envie d'attaquer.",
 trunk:`d4 On prend le centre.
@@ -661,34 +661,34 @@ O-O Ils roquent.
 Be2 Prépare le roque.
 e5 Ils frappent le centre.
 O-O On laisse la tension.
-Nc6 Ils insistent.
+Nc6 Un attaquant de plus sur d4 : ils te demandent de choisir, avancer ou échanger.
 d5 On ferme et on gagne de l'espace.
 Ne7 Le cavalier part vers ton roi.
 b4 La baïonnette : l'aile dame démarre.
 Nh5 Ils visent f4.
 Re1 On laisse f1 au fou si ...Cf4.
-f5 Leur attaque.
+f5 Leur attaque commence : ce pion veut aller jusqu'à ton roi.
 Ng5 Le cavalier vise e6, une case formidable.`},
 {name:'La Sämisch',idea:"Avec f3, tu protèges tout et tu peux attaquer toi-même leur roi.",plan:"Grand roque, puis g4 : c'est toi qui attaques à l'aile roi.",line:`f3 Le centre devient en béton.
 O-O Ils roquent.
 Be3 Prépare Dd2.
-e5 Ils frappent.
-d5 On ferme.
+e5 Ils attaquent ton centre avec leur pion e.
+d5 On avance : le centre est fermé, et leur fou g7 est bloqué par ses propres pions.
 Nh5 Ils préparent ...f5.
 Qd2 On prépare le grand roque.
-f5 Leur poussée.
+f5 Ils poussent f5 pour attaquer e4, la base de ton centre.
 O-O-O Le roi quitte la zone de danger.
-Nd7 Ils développent.
+Nd7 Leur cavalier sort et soutient e5.
 Bd3 On vise f5 et h7.`},
 {name:"L'échange, sans risque",idea:"Tu échanges les dames : leur attaque n'existe plus.",plan:"Finale tranquille : joue Cd5 et occupe la colonne d.",line:`Nf3 Développement.
 O-O Ils roquent.
-Be2 Prépare la suite.
-e5 Ils frappent.
+Be2 Le fou sort et laisse la place au roque.
+e5 Ils attaquent ton centre avec leur pion e.
 dxe5 On échange les pions.
-dxe5 Ils reprennent.
+dxe5 Ils reprennent avec le pion d : la colonne d est ouverte.
 Qxd8 On échange les dames : plus d'attaque.
-Rxd8 Ils reprennent.
+Rxd8 La tour reprend. Sans les dames, ils ne peuvent plus attaquer ton roi.
 Bg5 On cloue le cavalier et on menace Cd5.
-Nbd7 Ils protègent.
+Nbd7 Ils protègent le cavalier f6, que ton fou attaque.
 O-O-O La tour arrive sur la colonne ouverte.`}]}
 );
