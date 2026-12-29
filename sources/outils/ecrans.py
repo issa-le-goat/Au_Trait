@@ -406,5 +406,28 @@ def p304():
                 if j<n-1:b.click();g.wait_for_timeout(120)
         ok(f'{w} : {len(N)} leçons, {sum(N)} étapes, {su} suites jouées',not ko,ko[:6]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
 
+@point(305)
+def p305():
+    """Reprendre une lecon a l'etape quittee, et le fond de l'accueil au choix (cases par defaut)."""
+    CAP=os.environ.get('CAP')
+    for w,ht in((390,844),(320,568)):
+        g=ouvre(w,ht,o={},pp={'z':1});va(g,'pas-tour',900);g.locator('#ctl .pri').click();g.wait_for_timeout(200);joue(g,'c4','c8');g.wait_for_timeout(200);g.locator('#ctl .pri').click();g.wait_for_timeout(200)
+        ok(f'{w} : étape gardée',g.evaluate("X.P.rpl['pas-tour']")==2,g.evaluate('X.P.rpl'));va(g,'pas');t=g.locator('[data-go="pas-tour"]').inner_text();ok('  la liste le dit',"Reprendre à l'étape 3" in t,t)
+        va(g,'mats');t=g.locator('#list .rcg').inner_text();ok('  et la page Leçons',"étape 3" in t and 'tour' in t,t)
+        if CAP:g.screenshot(path=f'{CAP}/r-lec{w}.png')
+        g.evaluate("location.hash='pas-tour'");g.reload();g.wait_for_selector('#rpd',timeout=15000);g.wait_for_timeout(500);t=g.locator('#panel').inner_text();ok('  repris au bon endroit, même après avoir fermé','saute par-dessus personne' in t and "étape 3" in t,t[:120])
+        ok('  bouton assez grand',g.locator('#rpd').bounding_box()['height']>=43.5 and not g.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        if CAP:g.screenshot(path=f'{CAP}/r-pas{w}.png')
+        g.locator('#rpd').click();g.wait_for_timeout(300);ok('  depuis le début','La tour va tout droit' in g.locator('#panel').inner_text() and not (g.evaluate('X.P.rpl')or{}).get('pas-tour'));ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    g=ouvre(lvl=1);va(g,'l-3',900);g.locator('#ctl .pri').click();g.wait_for_timeout(300);va(g,'mats');va(g,'l-3',900);t=g.locator('.bar,#play').first.inner_text();ok('leçon : reprise à l\'étape 2','étape 2 sur 3' in t and g.locator('#rpd').count()==1,t[:90])
+    g.locator('#ctl .pri').click();g.wait_for_timeout(200);joue(g,'c8','a6');g.wait_for_timeout(400);ok('  finie : plus rien à reprendre','l-3' not in (g.evaluate('X.P.rpl')or{}) and g.evaluate('X.P.ls[3]')==1);va(g,'mats');va(g,'l-3',900);ok('  et elle repart du début',g.locator('#rpd').count()==0 and g.locator('#ctl button').first.is_disabled());g.close()
+    g=ouvre(rpl={'l-3':99,'pas-tour':39});va(g,'l-3',800);ok('étape qui n\'existe plus : début',g.locator('#rpd').count()==0);va(g,'mats');ok('  page Leçons normale','étape' not in g.locator('#list .rcg').inner_text());ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    # le fond
+    F="()=>{const s=getComputedStyle(document.querySelector('header.top.home'),'::before');return [s.maskImage.slice(0,3),document.documentElement.classList.contains('ptz')]}"
+    g=ouvre();va(g,'ouvertures');ok('échiquier par défaut',g.evaluate(F)==['non',False],g.evaluate(F));va(g,'personnalisation');b=g.locator('.fac [data-pts]');ok('deux choix, échiquier choisi',b.count()==2 and b.first.get_attribute('aria-pressed')=='true')
+    b.nth(1).click();g.wait_for_timeout(300);b.nth(1).scroll_into_view_if_needed();g.wait_for_timeout(200)
+    if CAP:g.screenshot(path=CAP+'/r-fond.png')
+    va(g,'ouvertures');ok('points à l\'accueil',g.evaluate(F)==['url',True],g.evaluate(F));g.reload();g.wait_for_selector('.top.home',timeout=15000);g.wait_for_timeout(500);ok('  gardé après avoir fermé',g.evaluate(F)==['url',True]);va(g,'personnalisation');g.locator('[data-pts="0"]').click();va(g,'ouvertures');ok('  et on revient à l\'échiquier',g.evaluate(F)==['non',False]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
