@@ -82,7 +82,9 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
  /* 5. le roi expose : un pion devant lui a bouge */
  const fil=s=>s.charCodeAt(0),dev=m.piece=='p'&&Math.abs(fil(m.from)-fil(K))<2&&(c=='w'?m.from[1]>K[1]:m.from[1]<K[1])&&Math.abs(m.from[1]-K[1])<=2,dq=ALL.some(s=>{const p=g.get(s);return p&&p.type=='q'&&p.color==e});/* pour une vraie erreur, seulement si sa reponse vise le roi */
  const vise=!o.grave||!r||(h=>{h.move(r.san);return h.in_check()||hits(h,r.to).some(s=>Math.abs(fil(s)-fil(K))<2&&Math.abs(s[1]-K[1])<2)||/^[gh]1|^[gh]8|^[abc]1|^[abc]8/.test(K)&&!r.captured&&Math.abs(fil(r.to)-fil(K))<2})(new Chess(g.fen()));if(dev&&vise&&dq&&tot>14&&(K[1]==(c=='w'?1:8)||K[1]==(c=='w'?2:7))&&(!/^[de]/.test(K)||/^f/.test(m.from)))return R0('roi',`Ce pion protégeait ton roi, qui est maintenant plus exposé.`);
- /* 6. le coup rate : il prenait quelque chose pour rien */
+ /* 6. la bonne prise, mais pas avec la bonne piece */
+ if(mieux&&m.captured){const y=new Chess(f).move(mieux);if(y&&y.captured&&y.to==m.to&&y.san!=san)return R0('rate',`Bonne prise, mais avec la mauvaise pièce : <b>${fr(mieux)}</b> était plus sûr.`)}
+ /* le coup rate : il prenait quelque chose pour rien */
  if(mieux){const x=new Chess(f).move(mieux);if(x&&x.captured&&x.san!=san&&!(m.captured&&x.to==m.to)){const h=new Chess(f);h.move(x.san);const[v]=echange(h,x.to),w=PVV[x.captured]-v;if(w>=1)return R0('rate',`Tu pouvais prendre ${PN[x.captured]} en ${x.to}${w>=PVV[x.captured]?', sans rien perdre':''}.`)}}
  /* 7. le developpement : la meme piece rejoue, ou la dame sort, alors que les autres attendent */
  if(ply<24&&!o.grave){const dort=(g,k)=>(k=='w'?['b1','g1','c1','f1']:['b8','g8','c8','f8']).filter(s=>{const p=g.get(s);return p&&p.color==k&&/[nb]/.test(p.type)}).length,a=dort(g,c),b=dort(g,e),cha=m.from[1]!=(c=='w'?'1':'8');if(a>=2&&a>b&&(m.piece=='q'||cha&&/[nb]/.test(m.piece)||m.piece=='p'&&!/[c-f]/.test(m.to[0])))return R0('dev',`${m.piece=='p'?'Ce pion':csCap(PM[m.piece])} joue, mais ${a} de tes cavaliers et fous n'ont pas encore bougé.`)}

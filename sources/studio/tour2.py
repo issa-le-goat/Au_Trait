@@ -61,6 +61,12 @@ r("if(rythme()||$('#play .fch')||","if(!$('#play').hidden||rythme()||$('#play .f
 # une nulle apprend aussi quelque chose
 r("fr,biPiece,r=='l'?biHab(E,bas):'')","fr,biPiece,r!='w'?biHab(E,bas):'')")
 r("fr,biPiece,r=='l'?biHab(E,bascule(E,G.me)):'')","fr,biPiece,r!='w'?biHab(E,bascule(E,G.me)):'')")
+# quinze coups tenus : « nulle » seulement si c'est sur, et un coup coupable seulement si la note tombe d'un coup
+r("function verif(){busy=1;draw();const moi=g.turn()==me;rlAsk(g.fen(),1800).then(a=>{if(T==T1)finit((moi?a.s:-a.s)<-300?'q':'w')},()=>{if(T==T1)finit('w')})}","function verif(){busy=1;draw();pnTenu(J.f,g.fen(),me).then(r=>{if(T==T1)finit(r)},()=>{if(T==T1)finit('h')})}")
+r("q:'Ta position est perdue : l\\'autre peut gagner maintenant.'","q:'Ta position est perdue : l\\'autre peut gagner maintenant.',h:'L\\'autre a pris l\\'avantage, et je ne peux pas te dire si ta position tient encore.'")
+r("${bon()?'Réussi !':'Pas cette fois.'}</h2>","${bon()?'Réussi !':fini=='h'?'Quinze coups tenus, mais rien n\\'est sûr.':'Pas cette fois.'}</h2>")
+r("if(!bon()&&r!='r'){const t=T,vit","if(!bon()&&r!='r'&&r!='h'){const t=T,vit")
+r("e.textContent='Aucun coup ne ressort à lui seul : la position a glissé petit à petit. Rejoue-la en gardant la règle de la leçon en tête.';return}","e.textContent='Je n\\'ai pas trouvé un coup précis à te montrer. Rejoue la position en gardant la règle de la leçon en tête.';return}if(!P1.sur){const c=new Chess(P1.f),w=c.move(P1.m.san);e.innerHTML=`Ta position a craqué petit à petit. Après ton coup ${P1.n}, <b>${fr(w.san)}</b>, ${nul?'elle était perdue':'elle ne gagnait plus'}. L'erreur peut venir d'un coup plus tôt : rejoue-la en gardant la règle de la leçon en tête.`;return}")
 # petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
 i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
 '''+h[i:]

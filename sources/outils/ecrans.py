@@ -742,5 +742,15 @@ def p416():
     x=B('7k/8/8/6R1/8/8/8/K7 w - - 0 1','Rg2',900);ok('nulle en position gagnante : pas « équilibrée »','gagnais encore' in x and 'équilibrée' not in x,x)
     x=g.evaluate("""()=>{const F='r1bqkb1r/pppp1ppp/2n2n2/8/3pP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5',c=new X.Chess(F);c.move('Nh4');return X.ev('cause')(F,'Nh4',c.move('Nxe4'),270,'e5',{grave:1,l:300}).t}""");ok('pion perdu et pièce visée : les deux sont dits','tu perds un pion, et ton cavalier en h4 est menacé' in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(417)
+def p417():
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);H=lambda a,b,m:g.evaluate("([a,b,m])=>X.ev('pnTenu')(a,b,m)",[a,b,m])
+    T='8/R4pk1/6p1/7p/7P/p5P1/r4PK1/8 w - - 0 1';V='R7/6k1/P4r2/8/8/8/6K1/8 b - - 0 1';FO='8/8/3k4/2p5/1pKb4/8/8/3B4 w - - 0 1'
+    x=H(T,'R7/8/5p2/2k2p1p/7P/3K2P1/pr6/8 w - - 0 1','w');ok('finale perdue après quinze coups : jamais « réussi »',x!='w',x);x=[H(FO,'8/8/3k4/2p5/1pKb4/8/B7/8 b - - 0 1','w'),H(V,'R7/5k2/P4r2/8/8/8/6K1/8 w - - 0 1','b')];ok('  tenue : oui, perdue : non',x==['w','q'],x)
+    N=lambda f,m,s:g.evaluate("""async([f,m,s])=>{const z=await X.ev('pnTournant')(f,s.split(' '),m,-200,()=>true);return z&&[z.n,z.m.san,z.sur]}""",[f,m,s])
+    x=N(FO,'w','Kb5 Ke5 Kc6 Bg1 Kb5 Kd4 Ka4 Kc3 Be2 Bd4 Kb5 Be3 Bc4 b3');ok('le coup fautif : le bon',x==[2,'Kc6',True],x);x=N(V,'b','Kf7 a7 Rg6+ Kf1 Rf6+ Ke2 Re6+');ok('  Vancura : le bon',x==[1,'Kf7',True],x)
+    x=N(T,'w','Kf1 Kf6 Ke1 Ra1+ Kd2 a2 Kc3 Rc1+ Kb2 Rf1 Kxa2 Rxf2+ Kb3 Rf3+ Kc2 Rxg3 Kd2 Rg4 Ra6+ Kg7 Ke3 Rxh4 Rc6 g5');ok('  une position qui glisse : aucun coupable désigné',x is None or x[2] is False,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();g.evaluate("()=>{const J=X.ev('LESS[FIN0+13].jeu'),d=J.f;let z=0;window.apres=()=>z=1;Object.defineProperty(J,'f',{get:()=>z?d:'R7/8/5p2/2k2p1p/7P/3K2P1/pr6/8 w - - 0 1'});J.n=1}");va(g,'finale-13',900);g.evaluate('apres()');joue(g,'a8','a5');t=re.sub(r'\s+',' ',attend(g,'Réussi|Pas cette fois|rien n',25000) or '');ok('  à l\'écran : ni « réussi », ni coupable inventé',('rien n' in t or 'Pas cette fois' in t) and 'Réussi' not in t,t[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
