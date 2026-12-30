@@ -772,5 +772,16 @@ def p419():
     ok('  sans erreur',not g.er,g.er[:1]);g.close()
     g=pose('k7/5p2/6P1/8/7P/5P2/p4K2/6r1 w - - 0 1',15);joue(g,'g6','f7');g.wait_for_timeout(9000);t=L(g);ok('il fait dame, moi aussi ensuite : la partie continue','Pas cette' not in t,[g.evaluate("X.B.g.fen()"),t[:120]]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(420)
+def p420():
+    g=ouvre(lvl=1,el=700);g.wait_for_timeout(1000)
+    N=lambda F,w,b,o={}:re.sub('<.*?>','',g.evaluate("async([F,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(F),new X.Chess(F).move(w),b,o);return R.egal?'EGAL':R.t}",[F,w,b,o]));O={'large':60,'ouv':1}
+    L=[N('rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 3','b5','Bg7',O) for _ in range(4)];ok('un pion donné ne « se joue » jamais',all('ton pion en b5' in x for x in L),L[:2])
+    x=N('rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3','f6','c5',O);ok('f6 : le chemin ouvert vers le roi est dit',x=='EGAL' or 'roi' in x or 'pion' in x and 'prend' in x,x)
+    x=N('8/1p6/p7/4B3/1n2p1k1/PP2P3/5KP1/8 b - - 0 45','Na2','Nd3+');ok('cavalier enfermé : dit',"n'a plus aucune case" in x or 'perds un cavalier' in x,x);ok('  sans erreur',not g.er,g.er[:1])
+    x=g.evaluate("async()=>{const f='r1b1kbnr/pp3ppp/1qn1p3/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R w KQkq - 0 6',J=await X.ev('coJuge')(f,new X.Chess(f).move('Rg1'));return X.ev('cause')(f,'Rg1',J.ck.m,J.ck.s,J.c0.m.san,{grave:1,l:J.c0.s+J.ck.s,pv:[J.ck.m.san,...(J.ck.pv||[]).slice(1)],pv0:J.c0.pv}).t}");ok('occasion manquée : ce qu\'on pouvait gagner est dit','gagner' in x and 'Cb5' in x,x)
+    x=g.evaluate("()=>X.ev('biCourt')({g:[{l:800,f:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',y:'Qg4',b:'Nf3',x:'d6'},{l:900,f:'rnbqkbnr/ppp2ppp/3p4/4p3/4P1Q1/8/PPPP1PPP/RNB1KBNR w KQkq - 0 3',y:'Qe6+',b:'Qd1',x:'Bxe6'}]})");ok('partie arrêtée tôt : la dame donnée et quoi retenir','dame' in x and 'À retenir' in x,x);g.close()
+    g=ouvre(lvl=1,el=700);g.set_viewport_size({'width':320,'height':568});va(g,'p-598',1200);joue(g,'b4','a2');attend(g,'Il répond',15000);g.wait_for_timeout(1500);d=g.evaluate("()=>{const r=document.querySelector('#panel .bul').getBoundingClientRect(),c=document.querySelector('#ctl').getBoundingClientRect();return[r.bottom,c.top,c.bottom,innerHeight]}");ok('petit écran : toute l\'explication est visible',d[0]<=d[3] and (d[0]<=d[1] or d[2]<=d[0]),d);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

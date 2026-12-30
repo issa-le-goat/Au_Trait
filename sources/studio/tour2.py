@@ -92,7 +92,9 @@ r("${f?'':P.lvl===0||P.pg&&P.pg.g?`<button class=\"xca\" data-go=\"premiere\">",
 r("${f?'':jeuCarte()}","${f||(rvO()||{}).b?'':jeuCarte()}")
 # deux pieces du meme nom : « tes deux tours », pas « ta tour et ta tour »
 r("attaque ${N[0]} et ${N[1]} en même temps, et tu","attaque ${N[0]==N[1]?'tes deux '+N[0].split(' ')[1]+'s':N[0]+' et '+N[1]} en même temps, et tu")
+# une partie arretee tot : la piece donnee, et la lecon, se disent quand meme
+r("coup${G.m.length>2?'s':''}.</p>`);journal('bilan_vu',{resultat:res});return}","coup${G.m.length>2?'s':''}.</p>`+biCourt(G));journal('bilan_vu',{resultat:res});return}")
 # petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
-i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
+i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}#panel:has(.pnt) .kv0,#panel:has(.pnt) .co>:not(.bul){display:none}#panel:has(.pnt) .co{display:block;padding:0;margin:0}#panel:has(.pnt) .bul{padding:7px 10px;margin:0;max-width:none}#panel:has(.pnt) .bul::before,#panel:has(.pnt) .bul::after{display:none}#panel:has(.pnt) p{font-size:14px;line-height:1.3;margin-block:0 4px}#play:has(.pnt) #ctl button{min-height:42px}}
 '''+h[i:]
 open('studio/app.html','w').write(h)

@@ -1,6 +1,6 @@
 /* ==== en fin de partie, une seule suggestion ==== jamais deux fois de suite la meme (P.sg : la derniere montree). La premiere qui convient, sinon rien */
 const sgMat=(g,me)=>{const n={p:0,n:0,b:0,r:0,q:0,k:0},e={...n};for(const c of g.fen().split(' ')[0])if(/[a-z]/i.test(c))((c<'a'?'w':'b')==me?n:e)[c.toLowerCase()]++;const v=o=>o.p+3*o.n+3*o.b+5*o.r+9*o.q;const d=v(n)-v(e);if(d<5||(e.q||e.r)&&d<9)return null;return n.q?'m-Q':n.r>1?'m-RR':n.r?'m-R':n.b>1?'m-BB':n.b&&n.n?'m-BN':n.p?'m-Q':null},
-sgOuv=(M,me)=>{if(M.length>40||M.length<6)return null;const l=leave({m:M.join(' '),me});if(!l||l.k<2||l.k>=M.length||!l.x)return null;const o=OPENINGS.find(o=>o.id==l.o);return{h:`o-${l.o}-${l.i}`,o,v:o.vars[l.i]}},
+sgOuv=(M,me)=>{if(M.length>40||M.length<6)return null;const l=leave({m:M.join(' '),me});if(!l||/* deux ou trois coups communs ne font pas une ouverture : le nom serait faux */l.k<5||l.k>=M.length||!l.x)return null;const o=OPENINGS.find(o=>o.id==l.o);return{h:`o-${l.o}-${l.i}`,o,v:o.vars[l.i]}},
 /* c : {M coups, me, g position finale, r resultat, quit, od contre Odette, h avantage au depart} */
 sugFin=c=>{const L=[],l=lvOf(P.xp),mq=l<SETS.length?need(l+1)-P.xp:99;
  if(c.r=='l'&&!c.od&&(!c.h||c.h=='e')){const o=sgOuv(c.M,c.me);if(o)L.push({k:'ouv',t:'Partie courte ? Revois le début.',b:`${o.o.name} : ${o.v.name}`,go:()=>{if(P.rv)P.rv.s=o.h;save();A.next='learn';go(o.h)}})}
