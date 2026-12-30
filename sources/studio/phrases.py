@@ -111,4 +111,7 @@ r("${ha(gr.d[0])} et ${ha(gr.d[1])} sont attaqu","${csDeux(h,...gr.d)} sont atta
 r("attaque ${at(T[0],1)} et ${at(T[1],1)} en même temps.`","attaque ${g.get(T[0]).type==g.get(T[1]).type?`${my?'ses':'tes'} deux ${PN[g.get(T[0]).type].split(' ')[1]}s`:at(T[0],1)+' et '+at(T[1],1)} en même temps.`")
 # le sujet n'est pas repete
 r("o.push(`${up(own(v.piece))} était attaqué","o.push(`${o.length&&/^(Ton|Ta|Son|Sa) /.test(o[0])?(/[rq]/.test(v.piece)?'Elle':'Il'):up(own(v.piece))} était attaqué")
+# la note d'une reflexion courte bouge de presque deux pions d'une fois a l'autre : « avantage » demande des pieces en plus, ou une grosse marge
+r("b.s>300?'tu gardais un gros avantage':b.s>(o.large?200:120)?'tu gardais l\\'avantage':","b.s>300?'tu gardais un gros avantage':b.s>200&&pqMat(g,me)>0?'tu gardais l\\'avantage':b.s>120?'tu gardais une bonne position':")
+r("b&&b.s>(o.large?200:150)&&b.s-v>=120?","b&&(b.s>300||b.s>200&&pqMat(g,me)>0)&&b.s-v>=120?")
 open('studio/app.html','w').write(h)

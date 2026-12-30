@@ -495,7 +495,7 @@ def p320():
     def film(g,nom,ms=3500):
         try:g.wait_for_selector('.pnv',timeout=20000)
         except Exception:pass
-        g.wait_for_timeout(ms);t=re.sub(r'\s+',' ',g.locator('#panel').inner_text());ok(nom,('Il répond' in t or 'Il commence par' in t or 'Tu mates' in t) and 'Je regarde' not in t and g.locator('.pnv').count()==1,t[:220]);return t
+        g.wait_for_timeout(ms);t=re.sub(r'\s+',' ',g.locator('#panel').inner_text());ok(nom,('l répond' in t or 'Il commence par' in t or 'Tu mates' in t) and 'Je regarde' not in t and g.locator('.pnv').count()==1,t[:220]);return t
     # rien de vide, sur des problemes au hasard
     g=ouvre();g.wait_for_function("X.ev('ready')")
     R=g.evaluate("""async()=>{const pn=X.ev('pourquoiNon'),nul=X.ev('pbNul'),mk=X.ev('mk'),L=X.ev('PUZZLES').filter(p=>p.c!='pion'),O=[];for(let i=0;i<24;i++){const p=L[(i*389+17)%L.length],g=new X.Chess(p.start),s=mk(new X.Chess(p.start),p.mv[0][0]),M=g.moves({verbose:true}).filter(m=>m.san!=s.san&&!/#/.test(m.san)),T=M.filter(m=>/[+x]/.test(m.san)),m=(i%4?T[0]:0)||M[(i*7)%M.length];if(!m)continue;const r=await pn(g,m,p.mv[0][0],{nul:nul(p)});const h=new X.Chess(p.start);h.move(m);O.push({k:p.k,w:m.san,t:r.t,e:r.egal||0,mv:r.mv,ok:r.mv.every(x=>h.move(x))})}return O}""")
@@ -515,7 +515,7 @@ def p320():
     g=ouvre();g.wait_for_function("X.ev('ready')");g.evaluate("X.A.rlk=1");p=g.evaluate(TENTE,'Fourchette');va(g,f'p-{p["i"]}',900);joue(g,*p['l']);film(g,'sans Stockfish : le petit moteur explique');ok('  sans erreur',not g.er,g.er[:2]);g.close()
     g=ouvre(sb=1);g.wait_for_function("X.ev('ready')");p=g.evaluate(TENTE,'Fourchette');va(g,f'p-{p["i"]}',900);joue(g,*p['l']);film(g,'animations réduites : pareil');ok('  sans erreur',not g.er,g.er[:2]);g.close()
     # position celebre
-    g=ouvre();g.wait_for_function("X.ev('ready')");p=g.evaluate("(()=>{const p=X.ev('PUZZLES').find(p=>p.soft);return{i:p.i,k:p.k,...("+PB+")(p.k)}})()");va(g,f'p-{p["i"]}',900);faux(g,p);g.wait_for_timeout(6000);t=g.locator('#panel').inner_text();ok('position célèbre : expliqué aussi','position célèbre' in t and ('Il répond' in t or 'marche aussi' in t or 'Il commence' in t),t[:200]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
+    g=ouvre();g.wait_for_function("X.ev('ready')");p=g.evaluate("(()=>{const p=X.ev('PUZZLES').find(p=>p.soft);return{i:p.i,k:p.k,...("+PB+")(p.k)}})()");va(g,f'p-{p["i"]}',900);faux(g,p);g.wait_for_timeout(6000);t=g.locator('#panel').inner_text();ok('position célèbre : expliqué aussi','position célèbre' in t and ('l répond' in t or 'marche aussi' in t or 'Il commence' in t),t[:200]);ok('  sans erreur',not g.er,g.er[:2]);g.close()
     # au doigt : sans fin, serie de 10
     g=ouvre();g.wait_for_function("X.ev('ready')");k=g.evaluate("X.ev('PUZZLES').find(p=>p.r&&p.c=='fourchettes'&&p.mv.length==3&&!p.alt).k");g.evaluate("k=>{X.P.ns={d:X.ev('jJour')(),l:[],x:0,e:X.ev('EL')(),m:0,k}}",k);va(g,'nonstop',1500);faux(g,g.evaluate(PB,k));film(g,'sans fin');ok('  les deux boutons, une seule fois',g.locator('.rfb').count()==1 and g.locator('.pnr').count()==1)
     if CAP:g.screenshot(path=f'{CAP}/pn-ns.png')
@@ -531,7 +531,7 @@ def p320():
 def p321():
     """Partout ailleurs aussi : lecons, premiers pas, ouvertures, bilan, pieces en danger, finales, mats. Et les mots expliques au toucher."""
     CAP=os.environ.get('CAP')
-    def film(g,nom,re_="Il répond|empêcher le mat|C'est pat|mate aussi",ms=3000):
+    def film(g,nom,re_="[Ii]l répond|empêcher le mat|C'est pat|mate aussi",ms=3000):
         try:g.wait_for_selector('.pnv',timeout=20000)
         except Exception:pass
         g.wait_for_timeout(ms);t=re.sub(r'\s+',' ',g.locator('#panel').inner_text());ok(nom,bool(re.search(re_,t)) and 'Je regarde' not in t and g.locator('.pnv').count()==1,t[:260]);ok('  sans erreur',not g.er,g.er[:2]);return t
@@ -540,7 +540,7 @@ def p321():
     g=ouvre();g.wait_for_function("X.ev('ready')");q=g.evaluate("""()=>{const L=X.ev('LESS');for(let i=0;i<L.length;i++)for(let j=0;j<L[i].s.length;j++){const s=L[i].s[j];if(s.q&&s.f&&!L[i].jeu)return{i,j,f:s.f,q:s.q,no:s.no}}}""")
     va(g,f'l-{q["i"]}',700);g.evaluate("([i,j])=>X.ev('playL')(i,j)",[q['i'],q['j']]);g.wait_for_timeout(500);m=g.evaluate(FAUX,[q['f'],q['q']]) if 0 else g.evaluate("([f,b])=>("+FAUX+")(f,b)",[q['f'],q['q']]);joue(g,m[0],m[1]);t=film(g,'leçon : un vrai mauvais coup');ok('  la phrase de la leçon reste',q['no'][:20] in t);g.locator('#ctl .pri').click();g.wait_for_timeout(400);ok('  Réessayer',g.locator('.pnr').count()==0);mm=g.evaluate("([f,s])=>{const m=new X.Chess(f).move(s);return[m.from,m.to]}",[q['f'],q['q'][0]]);joue(g,*mm);g.wait_for_timeout(700);ok('  puis le bon coup passe',not g.locator('#ctl .pri').is_disabled());g.close()
     # ouverture, de memoire
-    g=ouvre();g.wait_for_function("X.ev('ready')");va(g,'o-italienne-0',900);g.locator('#ctl button',has_text='De mémoire').click();g.wait_for_timeout(600);joue(g,'g2','g4');film(g,'ouverture : un mauvais coup',"Il répond");g.locator('#ctl .pri').click();g.wait_for_timeout(500);joue(g,'e2','e4');g.wait_for_timeout(1500);ok('  puis le bon coup passe','e5' in g.locator('#moves').inner_text() or g.evaluate("X.B.g.fen()").startswith('rnbqkbnr/pppp1ppp/8/4p3'));g.close()
+    g=ouvre();g.wait_for_function("X.ev('ready')");va(g,'o-italienne-0',900);g.locator('#ctl button',has_text='De mémoire').click();g.wait_for_timeout(600);joue(g,'g2','g4');film(g,'ouverture : un mauvais coup',"[Ii]l répond");g.locator('#ctl .pri').click();g.wait_for_timeout(500);joue(g,'e2','e4');g.wait_for_timeout(1500);ok('  puis le bon coup passe','e5' in g.locator('#moves').inner_text() or g.evaluate("X.B.g.fen()").startswith('rnbqkbnr/pppp1ppp/8/4p3'));g.close()
     # premiers pas : la piece donnee se fait prendre
     g=ouvre();va(g,'pas-tour',900);n=0
     for _ in range(14):
@@ -782,7 +782,7 @@ def p420():
     x=N('8/1p6/p7/4B3/1n2p1k1/PP2P3/5KP1/8 b - - 0 45','Na2','Nd3+');ok('cavalier enfermé : dit',"n'a plus aucune case" in x or 'perds un cavalier' in x,x);ok('  sans erreur',not g.er,g.er[:1])
     x=g.evaluate("async()=>{const f='r1b1kbnr/pp3ppp/1qn1p3/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R w KQkq - 0 6',J=await X.ev('coJuge')(f,new X.Chess(f).move('Rg1'));return X.ev('cause')(f,'Rg1',J.ck.m,J.ck.s,J.c0.m.san,{grave:1,l:J.c0.s+J.ck.s,pv:[J.ck.m.san,...(J.ck.pv||[]).slice(1)],pv0:J.c0.pv}).t}");ok('occasion manquée : ce qu\'on pouvait gagner est dit','Cb5' in x and ('gagner' in x or 'Cc7+' in x),x)
     x=g.evaluate("()=>X.ev('biCourt')({g:[{l:800,f:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',y:'Qg4',b:'Nf3',x:'d6'},{l:900,f:'rnbqkbnr/ppp2ppp/3p4/4p3/4P1Q1/8/PPPP1PPP/RNB1KBNR w KQkq - 0 3',y:'Qe6+',b:'Qd1',x:'Bxe6'}]})");ok('partie arrêtée tôt : la dame donnée et quoi retenir','dame' in x and 'À retenir' in x,x);g.close()
-    g=ouvre(lvl=1,el=700);g.set_viewport_size({'width':320,'height':568});va(g,'p-598',1200);joue(g,'b4','a2');attend(g,'Il répond',15000);g.wait_for_timeout(1500);d=g.evaluate("()=>{const r=document.querySelector('#panel .bul').getBoundingClientRect(),c=document.querySelector('#ctl').getBoundingClientRect();return[r.bottom,c.top,c.bottom,innerHeight]}");ok('petit écran : toute l\'explication est visible',d[0]<=d[3] and (d[0]<=d[1] or d[2]<=d[0]),d);g.close()
+    g=ouvre(lvl=1,el=700);g.set_viewport_size({'width':320,'height':568});va(g,'p-598',1200);joue(g,'b4','a2');attend(g,'[Ii]l répond',15000);g.wait_for_timeout(1500);d=g.evaluate("()=>{const r=document.querySelector('#panel .bul').getBoundingClientRect(),c=document.querySelector('#ctl').getBoundingClientRect();return[r.bottom,c.top,c.bottom,innerHeight]}");ok('petit écran : toute l\'explication est visible',d[0]<=d[3] and (d[0]<=d[1] or d[2]<=d[0]),d);g.close()
 
 @point(421)
 def p421():
@@ -936,7 +936,7 @@ def p433():
     g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);sp=lambda t:re.sub('<[^>]*>','',t)
     N=lambda f,w,b,o={}:sp(g.evaluate("async([f,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(w),b,o);return R.t||''}",[f,w,b,o]))
     E=lambda f,a,b,my=True:g.evaluate("([f,a,b,my])=>X.ev('expl')(f,{from:a,to:b,promotion:'q'},my)",[f,a,b,my])
-    F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';L=[N(F,'Nxe5','c3',{'large':60}) for _ in range(4)];ok('jamais « tu gagnais un pion » dans une position égale',all('gagnais' not in x and 'égale' in x for x in L),L)
+    F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';L=[N(F,'Nxe5','c3',{'large':60}) for _ in range(4)];ok('jamais « tu gagnais un pion » dans une position égale',all('gagnais' not in x and 'avantage' not in x and ('égale' in x or 'bonne position' in x) for x in L),L)
     x=L[0];ok('  une seule phrase pour le coup tentant','est tentant, mais il répond Cxe5' in x and 'reprend et prend' not in x,x)
     x=N('r1bqk2r/pp1pnppp/2n1p3/1Bb3N1/4P3/2N5/PP3PPP/R1BQ1RK1 b kq - 5 8','Bxf2+','Ng6');ok('la pièce perdue est celle qu\'on voit partir','perds ton fou' in x and 'cavalier' not in x.split('Avec')[0],x)
     t=g.evaluate("X.ev('perduTxt')({p:['q','b'],c:['p','q']})+X.ev('perduTxt')({p:['q'],c:['p','p']})");ok('les pièces égales s\'annulent, les pions se comptent',t=='Tu perds finalement ton fou contre un pion.Tu perds ta dame contre deux pions.',t)
