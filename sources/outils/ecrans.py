@@ -634,5 +634,16 @@ def p322():
     # une partie contre un bot : rien ne se balaye
     g=ouvre(360,736);partie(g,'pepin',['e4','e5']);f=g.evaluate('X.P.game.m.length');doigt(g);ok('partie en cours : rien ne bouge',H(g)=='#partie' and g.evaluate('X.P.game.m.length')==f and net(g));g.close()
 
+@point(406)
+def p406():
+    D=dict(lvl=0,el=800,o={});haut=lambda g:g.evaluate("(document.querySelector('.hl>.act')||{}).innerText")
+    for n,rv,mot in(('défaite',{'b':'dia','c':'b','r':'l'},'Dia'),('victoire',{'b':'roque','c':'b','r':'w'},'Prochain adversaire')):
+        g=ouvre(**D,rv=rv,bw={'pepin':1,'roque':1});x=haut(g);ok(f'débutant après une {n} : en gros',x and mot in x,x);y=g.locator('.hl>.act').first.bounding_box()['y'];ok('  visible sans défiler',y<700,y);ok('  le plan reste en une ligne',g.locator('.pjl #sea').count()==1)
+        va(g,'nonstop',1500);g.evaluate("X.P.ns={...X.P.ns,d:X.ev('jJour')(),k:(X.P.ns||{}).k||1,n:2,t:3,z:0};X.save()");va(g,'ouvertures');x=haut(g);ok('  toujours après un Non-stop',x and mot in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre(lvl=1,el=1100,rv={'b':'dia','c':'b','r':'l'});ok('joueur régulier : le plan en carte',g.locator('section.pj').count()==1);g.close()
+    g=ouvre(lvl=1,el=1100);va(g,'profil');va(g,'ouvertures');g.locator('#sea').click();g.wait_for_timeout(1500);a=g.evaluate('location.hash');g.evaluate("X.ev('seSuite')()");g.wait_for_timeout(900);b=g.evaluate('location.hash');ok('plan : les étapes s\'enchaînent',a!=b and a!='#seance',(a,b))
+    g.go_back();g.wait_for_timeout(900);c=g.evaluate('location.hash');ok('plan : un retour ramène à l\'accueil',c=='#ouvertures' and g.locator('.home, .hl').count()>0,c)
+    r=g.evaluate("f=>{const x=X.ev('cpErr')(['a8=Q','Bxa3'],'w',f);return x&&x.d}",'2B2k1r/P5p1/3p4/1Pp2p2/7p/R6P/1b1B1PP1/1N1Q2K1 w - - 0 24');ok('dame faite, tour perdue : pas de reproche',not r,r);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
