@@ -118,7 +118,7 @@ def p8():
 
 @point(9)
 def p9():
-    g=ouvre(bc='w',txt='l');va(g,'jouer');g.locator('#sfc button',has_text='Oui').click();ok('sans pendule choisie : 10 minutes','10 minutes' in g.locator('#sfd').inner_text());g.locator('[data-bot=roque]').click();g.wait_for_timeout(1500);G=g.evaluate('X.P.game');ok('partie sans filet, avec pendule',G.get('sf')==1 and G['pd']['b']==600000,G.get('pd'))
+    g=ouvre(bc='w',txt='l');va(g,'jouer');g.locator('#sfc button',has_text='Oui').click();ok('sans pendule choisie : 10 minutes','10 minutes' in g.locator('#sfd').inner_text());g.locator('[data-bot=roque]:not(.aje *)').click();g.wait_for_timeout(1500);G=g.evaluate('X.P.game');ok('partie sans filet, avec pendule',G.get('sf')==1 and G['pd']['b']==600000,G.get('pd'))
     ok('seulement Abandonner',g.locator('#ctl button').all_inner_texts()==['Abandonner']);ok('la pendule est là',g.locator('.pdb').count()==1)
     vu=[]
     for a,b in(('e2','e4'),('d1','h5'),('h5','f7')):
@@ -210,7 +210,7 @@ def p107():
                 x=g.evaluate("()=>{const a=document.querySelector('.bar p'),t=document.querySelector('.bar h1');return[t.innerText,a.innerText,a.scrollWidth<=a.clientWidth+1&&t.scrollWidth<=t.clientWidth+1]}")
                 if not x[2] or not re.search(r'[Vv]ers \d{3,4}',x[1]):M.append(x)
         ok(f'{w} x {h} : nom et Elo entiers pour les {len(bots)} bots',not M,M[:4])
-        va(g,'jouer');t=g.evaluate("[...document.querySelectorAll('.bl')].map(l=>[...l.querySelectorAll('[data-bot]')].map(b=>+/(\\d{3,4})/.exec(b.querySelector('em').innerText)[1]))");ok('  liste triée par Elo',all(l==sorted(l) for l in t),t);k=g.locator('[data-bot=kavi]').inner_text();ok('  fiche de Kavi','Il te signale tes erreurs, avec le meilleur coup.' in k and 'chaque coup' not in k);ok('  identifiants et niveaux inchangés',g.evaluate("X.ev('BOTS').map(b=>b.id+b.l).join()")=='pepin0,roque1,dia2,zorg4,kavi3,muraille5,ivoire6,onyx7,volta8,quartz9,obsi10,odette11,stockfish12');ok('  sans erreur',not g.er,g.er[:1]);g.close()
+        va(g,'jouer');t=g.evaluate("[...document.querySelectorAll('.bl')].map(l=>[...l.querySelectorAll('[data-bot]')].map(b=>+/(\\d{3,4})/.exec(b.querySelector('em').innerText)[1]))");ok('  liste triée par Elo',all(l==sorted(l) for l in t),t);k=g.locator('[data-bot=kavi]:not(.aje *)').inner_text();ok('  fiche de Kavi','Il te signale tes erreurs, avec le meilleur coup.' in k and 'chaque coup' not in k);ok('  identifiants et niveaux inchangés',g.evaluate("X.ev('BOTS').map(b=>b.id+b.l).join()")=='pepin0,roque1,dia2,zorg4,kavi3,muraille5,ivoire6,onyx7,volta8,quartz9,obsi10,odette11,stockfish12');ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 @point(108)
 def p108():
@@ -897,6 +897,30 @@ def p430():
     E=[{'f':'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1','y':'a3','b':'Qxf7#','x':'d6','c':'Occasion manquée','o':'Roque','i':'abc12345'},{'f':'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1','y':'a3','b':'Qxf7#','x':'d6','c':'Mat non vu','o':'Roque','i':'abc12346'}]
     g=ouvre(err=E);va(g,'reviser');g.locator('#ajoc').click();g.wait_for_timeout(900);ok('occasions manquées : seulement elles',g.evaluate("X.A.rvn")==1 and 'abc12345' in g.evaluate('location.hash'),g.evaluate('location.hash'));ok('  sans erreur',not g.er,g.er[:1])
     m=g.evaluate("()=>{const f='r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1',j=new X.Chess(f).move('Nh3');return[X.ev('ajMieux')(f,j,'Nc3',10),X.ev('ajMieux')(f,j,'Nc3',80),X.ev('ajMieux')(f,j,'Nh3',80)]}");ok('bon, mais il y a mieux','se valent' in m[0] and 'encore mieux' in m[1] and m[2]=='',m);g.close()
+
+GROS="""([np,nv,ne])=>{const P=X.P,Z=X.ev('PUZZLES'),j=X.ev('jJour')();P.p={};P.o={};P.sr={};P.err=[];const now=Date.now();Z.slice(0,np).forEach((p,i)=>{P.p[p.k]=1;if(i%4==0)P.sr['p:'+p.k]={b:i%5,d:now+i*977131}});let n=0;for(const o of X.ev('OPENINGS'))o.vars.forEach((v,i)=>{if(n++<nv){P.o[o.id+'-'+i]=2;P.sr['o:'+o.id+'-'+i]={b:n%5,d:now+n*1871131}}});
+const E=X.ev('EPR');for(let i=0;i<ne;i++){const f=E[i%E.length][0]+' - 0 1',c=new X.Chess(f),m=c.moves();if(m.length<3)continue;P.err.push({f,y:m[0],b:m[1],x:'a6',o:'Tonton Roque',c:'Pièce laissée en prise',i:(now-i*1e7).toString(36)+'ab'})}P.xp=4000+np*8;P.lvl=1;P.ps='Tom';P.game={b:'dia',me:'w',m:['e4','e5']};P.fi=[];for(let i=0;i<8;i++)P.fi.push({m:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Bf6 Re1 Ne7 Rxe4 d6',o:'Roque',r:'w',me:'w',d:j,p:80});X.save();return JSON.stringify(P).length}"""
+
+@point(431)
+def p431():
+    """changer d'appareil par lien"""
+    def neuf(h,**k):
+        c=BR.new_context(viewport={'width':390,'height':844},has_touch=True,service_workers='block',**k);g=c.new_page();g.er=[];g.on('pageerror',lambda e:g.er.append(str(e)));g.route(re.compile('^'+re.escape(U)+r'(index\.html)?(#.*)?$'),lambda r:r.fulfill(body=PAGE,content_type='text/html'));g.goto(U+h);g.wait_for_timeout(2500);return g
+    ET="()=>{const P=X.P,sr={};for(const k in P.sr)sr[k]=[P.sr[k].b,Math.floor(P.sr[k].d/36e5)];return JSON.stringify([P.xp,P.lvl,Object.keys(P.p).sort(),Object.entries(P.o).sort(),Object.entries(sr).sort()])}"
+    a=ouvre();a.wait_for_function("X.ev('ready')")
+    for t in([300,40,25],[2500,250,60]):
+        a.evaluate(GROS,t);a.evaluate("()=>{X.P.su={};for(const i of X.ev('suTous')())X.P.su[i]='';X.save()}");va(a,'jour',300);va(a,'sauvegarde');u=lien(a,'#bl');ok(f'{t[0]} problèmes résolus : le lien se fait',u.startswith('reprise-') and 'Lien copié' in TX(a),[len(u),TX(a)[-200:-120]])
+        b=neuf('#'+u);x=TX(b);ok('  appareil neuf : tout revient sans rien demander','Te revoilà' in x and b.evaluate('location.hash')=='#retrouve',x[:120]);ok('  niveau, problèmes, variantes et révisions identiques',b.evaluate(ET)==a.evaluate(ET));ok('  les gaffes récentes sont là',b.evaluate("X.P.err.length")==min(30,a.evaluate("X.P.err.length")),b.evaluate("X.P.err.length"))
+        if t[0]==300:
+            b.locator('#rc').click();b.wait_for_timeout(700);ok('  Continuer mène à l\'accueil, sans présentation',b.locator('#ob').count()==0 and b.evaluate("location.hash")=='#ouvertures');ok('  sans erreur',not b.er,b.er[:1])
+        b.close()
+    old=a.evaluate("async()=>{const{imp,em,cx,dp,ps,...Q}=X.P;return X.ev('b64')(await X.ev('zip')(new TextEncoder().encode(JSON.stringify({v:1,p:Q})),1)).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}");b=neuf('#reprise-'+old);ok('un lien d\'avant marche encore','Te revoilà' in TX(b) and b.evaluate(ET)==a.evaluate(ET));b.locator('#ra').click();b.wait_for_timeout(300);ok('  annuler remet à zéro',b.evaluate("Object.keys(X.P.p).length")==0);b.close()
+    b=neuf('');b.locator('#obj').wait_for(timeout=9000);b.locator('#obj').click();b.wait_for_timeout(800);ok('nouveau : « J\'ai déjà une progression »','ancien appareil' in TX(b) and b.locator('#ob').count()==0,TX(b)[:80])
+    b.evaluate("t=>{Object.defineProperty(navigator,'clipboard',{value:{readText:async()=>t},configurable:true})}",'Ma progression : '+U+'#'+u+' à plus');b.locator('#cpc').click();b.wait_for_timeout(1500);ok('  un appui sur « Coller » suffit, même avec du texte autour','Te revoilà' in TX(b) and b.evaluate(ET)==a.evaluate(ET),TX(b)[:80]);ok('  sans erreur',not b.er,b.er[:1]);b.close()
+    b=neuf('');b.locator('#obj').click();b.wait_for_timeout(600);b.locator('#cpr').click();b.wait_for_timeout(700);ok('  Retour : la présentation revient',b.locator('#ob').count()==1);b.close()
+    b=ouvre();va(b,'sauvegarde');b.evaluate("()=>Object.defineProperty(navigator,'clipboard',{value:{readText:async()=>{throw 1}},configurable:true})");b.locator('#cpc').click();b.wait_for_timeout(200);b.locator('#cpt').fill('#'+u[:900]);b.wait_for_timeout(500);ok('lien coupé : dit clairement','coupé' in TX(b) and b.evaluate("X.P.xp")==900,TX(b)[-160:])
+    b.locator('#cpt').fill('#'+u[:3000]+'\n'+u[3000:]);b.wait_for_timeout(1200);ok('  collé avec un retour à la ligne : lu tout seul, et il demande avant de mélanger','Tout réunir' in TX(b),TX(b)[:120]);b.locator('#ry').click();b.wait_for_timeout(500);ok('  réuni','problèmes résolus' in TX(b) and b.evaluate("X.P.o['italienne-0']")>=1);b.locator('#ra').click();b.wait_for_timeout(200);ok('  annuler rend l\'ancienne',b.evaluate("X.P.xp")==900);ok('  sans erreur',not b.er,b.er[:1])
+    x=b.evaluate("async()=>{const z=async p=>X.ev('b64')(await X.ev('zip')(new TextEncoder().encode(JSON.stringify({v:2,p})),1));const R=[];for(const p of[{xp:50,zp:'<img<abcde',zs:[1,'zzzz.9.9']},{xp:5,zp:7,sr:3},{zp:'__proto__x',zs:'x',p:[]}])try{R.push(await X.ev('lireRep')(await z(p)))}catch(e){R.push('refus')}return JSON.stringify(R)}");ok('lien trafiqué : rien d\'inattendu n\'entre','<' not in x and '__proto__' not in x,x[:200]);b.close();a.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

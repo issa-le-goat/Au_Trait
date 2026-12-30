@@ -139,6 +139,7 @@ python3 studio/lexique.py
 python3 studio/enchainer.py
 python3 studio/tour2.py
 python3 studio/ajouts.py
+python3 studio/compte.py
 python3 studio/doublons.py
 python3 studio/build.py
 echo ok
