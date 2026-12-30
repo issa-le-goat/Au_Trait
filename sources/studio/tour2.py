@@ -96,6 +96,9 @@ r("${bon?'Tu les as toutes vues.'","${bon?ok.some(x=>epPerd(g,x.s))?'Tu les as t
 r("<summary>C'est quoi, en danger ?</summary><div><p class=\"say\">Une pièce attaquée, ou que rien ne défend. Les pions et les rois ne comptent pas.</p></div></details>","<summary>C'est quoi, en danger ?</summary><div><p class=\"say\">Une pièce que l'autre pourrait prendre en y gagnant : elle est attaquée, et pas assez défendue. Les pions et les rois ne comptent pas.</p></div></details>")
 r("const bt=()=>ctl([['Valider',vu,'pri',!pris.size]]);","const bt=()=>ctl([[pris.size?'Valider':'Aucune en danger',vu,'pri']]);")
 r("return fin(v,0);miss=1;C.m[i]=0;const t1=T;ctl([]);pnAttend(c,v);const R=await pourquoiNon(new Chess(g.fen()),v,S[0]?pnUci(S[0]):null).catch(()=>null);if(!vif()||t1!=T)return;C.m.length=i;","return fin(v,0);const t1=T;ctl([]);pnAttend(c,v);const R=await pourquoiNon(new Chess(g.fen()),v,S[0]?pnUci(S[0]):null,{sur:1}).catch(()=>null);if(!vif()||t1!=T)return;/* la liste n'est pas complete : Stockfish peut donner raison au joueur */if(R&&R.egal&&S[0])return fin(v,0);miss=1;C.m.length=i;")
+# Pourquoi ? : la suite part du coup qu'il a vraiment joue, et l'occasion manquee est gardee
+r("cj={f:f0,san:ls.san,pv:","cj={f:f0,san:ls.san,pv0:c0.pv,pv:")
+r("if(cj)cj.dit=n.replace(/<[^>]*>/g,'')}czR=null;","if(cj){cj.dit=n.replace(/<[^>]*>/g,'');cj.pv=[ls.san]}}czR=null;")
 # deux defaites : la revanche reste possible ; la fleche en haut suffit pour partir
 r("['Terminer',()=>{n('terminer');go('jouer')}]]}","['Revanche',()=>{n('revanche');if(x){xNeuf(b.id);if(location.hash=='#express-duel'){T++;playX()}else go('express-duel')}else{P.game={b:b.id,me,m:[]};save();T++;playB()}}]]}")
 # Jouer : le meme prochain adversaire qu'a l'accueil, en premier

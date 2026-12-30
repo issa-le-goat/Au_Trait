@@ -805,5 +805,15 @@ def p423():
     g.locator('#ctl .pri').click();g.wait_for_timeout(500);joue(g,'b7','c6');attend(g,'Coup sûr\\.|pas un coup sûr',15000);t=g.locator('#panel').inner_text();ok('  un coup qui sauve la pièce est accepté','Coup sûr.' in t,t[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
     g,i=ep(F);g.locator('#ctl .pri').click();g.wait_for_timeout(600);t=g.locator('#panel').inner_text();ok('  la vraie pièce en danger est demandée','Oubliée' in t and 'b7' in t,t[:160]);g.locator('#ctl .pri').click();g.wait_for_timeout(500);joue(g,'a2','a3');attend(g,'Coup sûr\\.|pas un coup sûr',15000);t=g.locator('#panel').inner_text();ok('  un coup qui la laisse prendre est refusé','pas un coup sûr' in t,t[:250]);g.close()
 
+@point(424)
+def p424():
+    g=ouvre(lvl=1,el=700);g.wait_for_timeout(1000)
+    N=lambda F,w,b,o={}:re.sub('<.*?>','',g.evaluate("async([F,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(F),new X.Chess(F).move(w),b,o);return R.egal?'EGAL':R.t}",[F,w,b,o]));O={'large':60,'ouv':1}
+    L=[N('rn1qkbnr/pp2pppp/2p5/5b2/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5','e6','Bg6',O) for _ in range(6)];ok('Caro-Kann : le fou laissé en prise n\'est jamais « jouable »','EGAL' not in L,L);ok('  et la raison est dite',all('avec un pion' in x or 'avec ton pion' in x or 'perds' in x for x in L),L[:2])
+    x=N('rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6','Nf6','h6',O);ok('  fou menacé : dit, sans « rien gagner »','ton fou' in x and 'rien gagner' not in x,x)
+    x=N('r2qk2r/ppp2ppp/8/8/8/8/PPPB1PPP/R2QK2R b KQkq - 0 10','Qxd2+','O-O');ok('  dame contre fou : la perte est dite','perds une dame' in x or 'prend ta dame' in x,x)
+    x=N('r3k2r/pppq1ppp/8/8/8/8/PPPQ1PPP/R3K2R b KQkq - 0 10','Qxd2+','Qe6+');ok('  échange de dames : dit comme un échange','échangé vos dames' in x or x=='EGAL',x)
+    x=g.evaluate("()=>{const p=X.ev('pqBot')({f:'r1b1kbnr/pp3ppp/1qn1p3/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R w KQkq - 0 6',san:'Ng5',pv:['a6'],pv0:['Nb5','cxd4','Nc7+','Kd8','Nxa8'],z:{k:'rate',t:'x'},dit:''});return JSON.stringify([p.mv.map(m=>m[0]),p.sc.map(s=>s.x)])}");ok('Pourquoi ? : l\'occasion manquée est jouée','Nxa8' in x and 'occasion' in x and 'undefined' not in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
