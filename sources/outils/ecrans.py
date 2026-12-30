@@ -793,5 +793,17 @@ def p422():
     g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);L=[re.sub('<.*?>','',g.evaluate("async w=>{const F='8/8/8/1P3k2/8/8/8/6K1 w - - 0 1',R=await X.ev('pourquoiNon')(new X.Chess(F),new X.Chess(F).move(w),'b6',{large:90,nul:true});return R.t}",w)) for w in('Kf2','Kg2','Kh1','Kf2')];ok('carré du pion : un gain n\'est pas appelé une nulle',all('sauvais' not in x and 'Avec le bon coup' in x for x in L),L);g.close()
     g=ouvre();g.evaluate("()=>{const J=X.ev('LESS[FIN0+13].jeu');let z=0;window.apres=()=>z=1;const d='8/R4pk1/6p1/7p/7P/6P1/r4PK1/8 w - - 0 1';Object.defineProperty(J,'f',{get:()=>z?d:'8/2R5/5pp1/8/7P/8/pk3PK1/r7 w - - 0 1'});J.n=1;const k='f:'+(X.ev('FIN0')+13);X.ev('SR')()['f:13']={b:0,d:Date.now()-1e6}}");va(g,'finale-13',900);g.evaluate('apres()');x0=g.evaluate('X.P.xp');joue(g,'c7','b7');attend(g,'Réussi|Pas cette|tenus',25000);t=g.locator('#panel').inner_text();ok('objectif atteint : il compte',('tenus' in t or 'Réussi' in t) and g.evaluate("!!(X.P.fle||{})[13]&&X.ev('SR')()['f:13'].d>Date.now()") and g.evaluate('X.P.xp')>x0,[t[:80],x0,g.evaluate("[X.P.xp,X.P.fle,X.ev('SR')()]")]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(423)
+def p423():
+    def ep(F,sel=None):
+        g=ouvre(lvl=1,el=1000);i=g.evaluate("F=>X.ev('EPR').findIndex(e=>e[0]==F)",F)
+        g.evaluate("i=>{X.P.epz={n:1,d:0,v:[],c:{l:Array(10).fill(i),p:[],m:[]}};X.save()}",i);va(g,'enprise',1200);return g,i
+    F='1r2k2r/1Bp2p1p/p6p/2b1Pb2/8/3P4/PP3PPP/2KR2NR w - -'
+    g,i=ep(F)
+    if i<0:F=g.evaluate("X.ev('EPR').find(e=>e[0].startsWith('1r2k2r/1Bp2p1p')||0)[0]");g.close();g,i=ep(F)
+    b0=g.locator('#ctl .pri').inner_text();ok('en prise : on peut dire « aucune »',b0=='Aucune en danger',b0);tape(g,'b7');g.wait_for_timeout(300);g.locator('#ctl .pri').click();g.wait_for_timeout(700);t=g.locator('#panel').inner_text();ok('  une pièce qui tient n\'est pas « oubliée »','Oubliée' not in t and 'toutes vues' in t,t[:300]);g.screenshot(path='/tmp/ep.png') if 0 else None
+    g.locator('#ctl .pri').click();g.wait_for_timeout(500);joue(g,'b7','c6');attend(g,'Coup sûr\\.|pas un coup sûr',15000);t=g.locator('#panel').inner_text();ok('  un coup qui sauve la pièce est accepté','Coup sûr.' in t,t[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g,i=ep(F);g.locator('#ctl .pri').click();g.wait_for_timeout(600);t=g.locator('#panel').inner_text();ok('  la vraie pièce en danger est demandée','Oubliée' in t and 'b7' in t,t[:160]);g.locator('#ctl .pri').click();g.wait_for_timeout(500);joue(g,'a2','a3');attend(g,'Coup sûr\\.|pas un coup sûr',15000);t=g.locator('#panel').inner_text();ok('  un coup qui la laisse prendre est refusé','pas un coup sûr' in t,t[:250]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

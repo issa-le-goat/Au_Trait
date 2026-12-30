@@ -88,6 +88,14 @@ r("else if(g.in_threefold_repetition())return'r';return n>=60?'r':''","else if(g
 # quinze coups tenus : l'objectif est atteint, et il compte
 r("if(ls)B.bits(ls.to,16);journal('finale_jouee',{id:i,resultat:r});return draw()}","if(ls)B.bits(ls.to,16);if(lim==J.n){const F1=P.fle=P.fle||{},neuf=!F1[i];F1[i]=1;if(SR()['f:'+i])aide?srKo('f:'+i):srOk('f:'+i);gain(neuf?aide?15:30:5,'m');save()}journal('finale_jouee',{id:i,resultat:r});return draw()}")
 r("'Quinze coups tenus !'","`${lim==15?'Quinze':lim==30?'Trente':lim} coups tenus !`")
+# En prise ? : on cherche ce que l'autre peut vraiment gagner. Une piece attaquee mais tenue, ou seule dans son coin, se montre sans compter
+r("const ok=X.filter(x=>x.ok),rat=ok.filter(x=>!pris.has(x.s)),trop=","const ok=X.filter(x=>x.ok),oub=ok.filter(x=>!pris.has(x.s)),rat=oub.filter(x=>epPerd(g,x.s)),voir=oub.filter(x=>!epPerd(g,x.s)),trop=")
+r("rond([...ok.map(x=>[x.s,null,pris.has(x.s)?'var(--zw)':'#c22a1c']),...trop","rond([...ok.filter(x=>!voir.includes(x)).map(x=>[x.s,null,pris.has(x.s)?'var(--zw)':'#c22a1c']),...trop")
+r("<div class=\"epl\">${ok.filter(x=>pris.has(x.s)).map(x=>`<p>${epTxt(g,x)}</p>`).join('')}</div>`;pan","<div class=\"epl\">${ok.filter(x=>pris.has(x.s)).map(x=>`<p>${epTxt(g,x)}</p>`).join('')}</div>${voir.length?`<details class=\"pq1\"><summary>À surveiller aussi</summary><div class=\"epl\">${voir.map(x=>`<p>${epTxt(g,x)}</p>`).join('')}</div></details>`:''}`;pan")
+r("${bon?'Tu les as toutes vues.'","${bon?ok.some(x=>epPerd(g,x.s))?'Tu les as toutes vues.':'Bien vu : rien n\\'est en danger.'")
+r("<summary>C'est quoi, en danger ?</summary><div><p class=\"say\">Une pièce attaquée, ou que rien ne défend. Les pions et les rois ne comptent pas.</p></div></details>","<summary>C'est quoi, en danger ?</summary><div><p class=\"say\">Une pièce que l'autre pourrait prendre en y gagnant : elle est attaquée, et pas assez défendue. Les pions et les rois ne comptent pas.</p></div></details>")
+r("const bt=()=>ctl([['Valider',vu,'pri',!pris.size]]);","const bt=()=>ctl([[pris.size?'Valider':'Aucune en danger',vu,'pri']]);")
+r("return fin(v,0);miss=1;C.m[i]=0;const t1=T;ctl([]);pnAttend(c,v);const R=await pourquoiNon(new Chess(g.fen()),v,S[0]?pnUci(S[0]):null).catch(()=>null);if(!vif()||t1!=T)return;C.m.length=i;","return fin(v,0);const t1=T;ctl([]);pnAttend(c,v);const R=await pourquoiNon(new Chess(g.fen()),v,S[0]?pnUci(S[0]):null,{sur:1}).catch(()=>null);if(!vif()||t1!=T)return;/* la liste n'est pas complete : Stockfish peut donner raison au joueur */if(R&&R.egal&&S[0])return fin(v,0);miss=1;C.m.length=i;")
 # deux defaites : la revanche reste possible ; la fleche en haut suffit pour partir
 r("['Terminer',()=>{n('terminer');go('jouer')}]]}","['Revanche',()=>{n('revanche');if(x){xNeuf(b.id);if(location.hash=='#express-duel'){T++;playX()}else go('express-duel')}else{P.game={b:b.id,me,m:[]};save();T++;playB()}}]]}")
 # Jouer : le meme prochain adversaire qu'a l'accueil, en premier
