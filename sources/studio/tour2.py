@@ -63,9 +63,17 @@ r("fr,biPiece,r=='l'?biHab(E,bas):'')","fr,biPiece,r!='w'?biHab(E,bas):'')")
 r("fr,biPiece,r=='l'?biHab(E,bascule(E,G.me)):'')","fr,biPiece,r!='w'?biHab(E,bascule(E,G.me)):'')")
 # quinze coups tenus : « nulle » seulement si c'est sur, et un coup coupable seulement si la note tombe d'un coup
 r("function verif(){busy=1;draw();const moi=g.turn()==me;rlAsk(g.fen(),1800).then(a=>{if(T==T1)finit((moi?a.s:-a.s)<-300?'q':'w')},()=>{if(T==T1)finit('w')})}","function verif(){busy=1;draw();pnTenu(J.f,g.fen(),me).then(r=>{if(T==T1)finit(r)},()=>{if(T==T1)finit('h')})}")
-r("q:'Ta position est perdue : l\\'autre peut gagner maintenant.'","q:'Ta position est perdue : l\\'autre peut gagner maintenant.',h:'L\\'autre a pris l\\'avantage, et je ne peux pas te dire si ta position tient encore.'")
-r("${bon()?'Réussi !':'Pas cette fois.'}</h2>","${bon()?'Réussi !':fini=='h'?'Quinze coups tenus, mais rien n\\'est sûr.':'Pas cette fois.'}</h2>")
-r("if(!bon()&&r!='r'){const t=T,vit","if(!bon()&&r!='r'&&r!='h'){const t=T,vit")
+r("q:'Ta position est perdue : l\\'autre peut gagner maintenant.'","q:'Ta position est perdue : l\\'autre peut gagner maintenant.',h:'L\\'objectif est atteint. Est-ce que ta position tient pour de bon ? Le moteur de l\\'appli ne sait pas le dire ici, mais l\\'échiquier, si : continue jusqu\\'à la nulle.'")
+r("${bon()?'Réussi !':'Pas cette fois.'}</h2><p class=\"say\">${DIT[fini]}</p>${bon()?'':","${bon()?'Réussi !':fini=='h'?'Quinze coups tenus !':'Pas cette fois.'}</h2><p class=\"say\">${DIT[fini]}</p>${bon()||fini=='h'?'':")
+r("<h2 class=\"${bon()?'good':''}\" role=\"status\">","<h2 class=\"${bon()||fini=='h'?'good':''}\" role=\"status\">")
+r("ctl(fini&&A.rev?[...(bon()?[]:","ctl(fini=='h'?[A.rev?[A.rev.length?'Révision suivante':'Terminer',nextRev]:['Terminer',()=>go('l-'+(FIN0+i))],['Continuer',()=>{fini='';lim=n+15;draw()},'pri']]:fini&&A.rev?[...(bon()?[]:")
+r("let g=new Chess(J.f),ls=null,busy=0,fini='',n=0,","let g=new Chess(J.f),ls=null,busy=0,fini='',n=0,lim=J.n,")
+r("||!moi&&n>=J.n)return'v'}","||!moi&&n>=lim)return'v'}")
+r("Coup ${Math.min(J.n,n+1)} sur ${J.n}.","Coup ${Math.min(lim,n+1)} sur ${lim}.")
+r("function finit(r){fini=r;busy=0;ht=null;if(!bon())","function finit(r){fini=r;busy=0;ht=null;if(r=='h'){snd('ok',.1);if(ls)B.bits(ls.to,16);journal('finale_jouee',{id:i,resultat:r});return draw()}if(!bon())")
+# il fait dame, mais ma reponse tient peut-etre : on verifie avant de dire « perdu »
+r("if(q=='v')return verif();q?finit(q):draw()}","if(q=='v')return verif();if(q=='l'&&ls.promotion&&!g.in_checkmate()){busy=1;draw();return void pnTenu(J.f,g.fen(),me).then(r=>{if(T!=T1)return;if(r=='q')return finit('l');busy=0;draw()},()=>{if(T==T1)finit('l')})}q?finit(q):draw()}")
+r("if(!bon()&&r!='r'){const t=T,vit","if(!bon()&&r!='r'){const t=T,vit")
 r("e.textContent='Aucun coup ne ressort à lui seul : la position a glissé petit à petit. Rejoue-la en gardant la règle de la leçon en tête.';return}","e.textContent='Je n\\'ai pas trouvé un coup précis à te montrer. Rejoue la position en gardant la règle de la leçon en tête.';return}if(!P1.sur){const c=new Chess(P1.f),w=c.move(P1.m.san);e.innerHTML=`Ta position a craqué petit à petit. Après ton coup ${P1.n}, <b>${fr(w.san)}</b>, ${nul?'elle était perdue':'elle ne gagnait plus'}. L'erreur peut venir d'un coup plus tôt : rejoue-la en gardant la règle de la leçon en tête.`;return}")
 # les exercices tires d'une partie : un coup presque aussi fort est accepte, meme a egalite
 r("{large:70}","{large:70,jeu:1}",4)
@@ -82,6 +90,8 @@ r("const jeuCarte=()=>`","const jeuCarte=()=>{const R=rvO();if(R&&R.b)return`<di
 r("<p class=\"foot\">${jeuTxt()}</p></div>`;\nfunction jeuBind","<p class=\"foot\">${jeuTxt()}</p></div>`};\nfunction jeuBind")
 r("${f?'':P.lvl===0||P.pg&&P.pg.g?`<button class=\"xca\" data-go=\"premiere\">","${!f&&(rvO()||{}).b?jeuCarte():''}${f?'':P.lvl===0||P.pg&&P.pg.g?`<button class=\"xca\" data-go=\"premiere\">")
 r("${f?'':jeuCarte()}","${f||(rvO()||{}).b?'':jeuCarte()}")
+# deux pieces du meme nom : « tes deux tours », pas « ta tour et ta tour »
+r("attaque ${N[0]} et ${N[1]} en même temps, et tu","attaque ${N[0]==N[1]?'tes deux '+N[0].split(' ')[1]+'s':N[0]+' et '+N[1]} en même temps, et tu")
 # petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
 i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
 '''+h[i:]

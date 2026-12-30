@@ -11,5 +11,5 @@ pnTenu=async(f0,f,me)=>{const v=async(x,ms)=>{const a=await pnRace(sfPv(x,ms),ms
 /* dans une finale perdue : lequel de mes coups a tout change ? On relit depuis la fin, le moteur garde ce qu'il a deja vu.
    sur : la note tombe d'un coup, et la position tenait encore juste avant. Sinon la position a glisse, et on ne designe pas de coupable. but < 0 : il fallait tenir la nulle */
 pnTournant=async(f0,san,me,but,vif)=>{const P=[],g=new Chess(f0),nul=but<0;for(const s of san){const f=g.fen(),m=g.move(s);if(!m)break;if(m.color==me)P.push({f,m,n:P.length+1})}
- const N=[],note=async f=>{const a=await pnRace(sfPv(f,450),4e3);return a&&a.s},mort=s=>nul?s<=-500:s<200,L=P.length,bas=Math.max(0,L-20);N[L]=nul?-1e4:-1e3;
- for(let i=L-1;i>=bas;i--){N[i]=await note(P[i].f);if(!vif()||N[i]===null)return null;if(!mort(N[i])){const d=i?await note(P[0].f):N[0];if(!vif()||d===null)return null;return{...P[i],sur:nul?N[i]>=d-60&&N[i]-N[i+1]>=350:N[i]>=300}}}return null};
+ const N=[],note=async(f,ms=450)=>{const a=await pnRace(sfPv(f,ms),ms+4e3);return a&&a.s},mort=s=>nul?s<=-500:s<200,L=P.length,bas=Math.max(0,L-20);N[L]=nul?-1e4:-1e3;
+ for(let i=L-1;i>=bas;i--){N[i]=await note(P[i].f);if(!vif()||N[i]===null)return null;if(!mort(N[i])){/* avant de designer un coup, on relit plus longtemps */const z=await note(P[i].f,1600);if(!vif()||z===null)return null;N[i]=z;if(mort(z))continue;const d=i?await note(P[0].f):N[0];if(!vif()||d===null)return null;return{...P[i],sur:nul?N[i]>=d-60&&N[i]-N[i+1]>=350:N[i]>=300}}}return null};

@@ -750,7 +750,7 @@ def p417():
     N=lambda f,m,s:g.evaluate("""async([f,m,s])=>{const z=await X.ev('pnTournant')(f,s.split(' '),m,-200,()=>true);return z&&[z.n,z.m.san,z.sur]}""",[f,m,s])
     x=N(FO,'w','Kb5 Ke5 Kc6 Bg1 Kb5 Kd4 Ka4 Kc3 Be2 Bd4 Kb5 Be3 Bc4 b3');ok('le coup fautif : le bon',x==[2,'Kc6',True],x);x=N(V,'b','Kf7 a7 Rg6+ Kf1 Rf6+ Ke2 Re6+');ok('  Vancura : le bon',x==[1,'Kf7',True],x)
     x=N(T,'w','Kf1 Kf6 Ke1 Ra1+ Kd2 a2 Kc3 Rc1+ Kb2 Rf1 Kxa2 Rxf2+ Kb3 Rf3+ Kc2 Rxg3 Kd2 Rg4 Ra6+ Kg7 Ke3 Rxh4 Rc6 g5');ok('  une position qui glisse : aucun coupable désigné',x is None or x[2] is False,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
-    g=ouvre();g.evaluate("()=>{const J=X.ev('LESS[FIN0+13].jeu'),d=J.f;let z=0;window.apres=()=>z=1;Object.defineProperty(J,'f',{get:()=>z?d:'R7/8/5p2/2k2p1p/7P/3K2P1/pr6/8 w - - 0 1'});J.n=1}");va(g,'finale-13',900);g.evaluate('apres()');joue(g,'a8','a5');t=re.sub(r'\s+',' ',attend(g,'Réussi|Pas cette fois|rien n',25000) or '');ok('  à l\'écran : ni « réussi », ni coupable inventé',('rien n' in t or 'Pas cette fois' in t) and 'Réussi' not in t,t[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();g.evaluate("()=>{const J=X.ev('LESS[FIN0+13].jeu'),d=J.f;let z=0;window.apres=()=>z=1;Object.defineProperty(J,'f',{get:()=>z?d:'R7/8/5p2/2k2p1p/7P/3K2P1/pr6/8 w - - 0 1'});J.n=1}");va(g,'finale-13',900);g.evaluate('apres()');joue(g,'a8','a5');t=re.sub(r'\s+',' ',attend(g,'Réussi|Pas cette fois|tenus',25000) or '');ok('  à l\'écran : ni « réussi », ni coupable inventé',('tenus' in t or 'Pas cette fois' in t) and 'Réussi' not in t,t[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 @point(418)
 def p418():
@@ -760,6 +760,17 @@ def p418():
     A='rnbq1rk1/ppp2ppp/5n2/3p4/1b1P1B2/P1N2N2/1P2PPPP/R2QKB1R b KQ - 0 7';L=[N(A,w,'Bxc3+') for w in('Bd6','Be7','Ba5')];ok('trouve mieux, partie égale : sauver son fou est accepté',L==['EGAL']*3,L);x=N(A,'Nc6','Bxc3+');ok('  laisser le fou, non',x!='EGAL',x)
     L=[N('rnbqkb1r/pp1ppppp/2p2n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3','Nc3','e5') for _ in range(4)];ok('  même réponse à chaque fois',L==['EGAL']*4,L);ok('  sans erreur',not g.er,g.er[:1]);g.close()
     g=ouvre(xp=0,lvl=1,el=1000);va(g,'seance',300);g.evaluate("()=>{location.hash='seance';const l=X.ev('lvOf')(X.P.xp);X.P.cof=l;let n=0;while(X.ev('lvOf')(X.P.xp+n)==l)n++;X.ev('gain')(n,'p')}");g.wait_for_timeout(3500);ok('plan : le coffret ne couvre pas',g.locator('.unl').count()==0);g.close()
+
+@point(419)
+def p419():
+    def pose(f,n=1,d0=''):
+        g=ouvre();g.evaluate("([f,n,d0])=>{const J=X.ev('LESS[FIN0+13].jeu'),d=d0||J.f;let z=0;window.apres=()=>z=1;Object.defineProperty(J,'f',{get:()=>z?d:f});J.n=n}",[f,n,d0]);va(g,'finale-13',900);g.evaluate('apres()');return g
+    L=lambda g:re.sub(r'\s+',' ',g.locator('#panel').inner_text())
+    g=pose('8/2R5/5pp1/8/7P/8/pk3PK1/r7 w - - 0 1',1,'8/R4pk1/6p1/7p/7P/6P1/r4PK1/8 w - - 0 1');joue(g,'c7','b7');attend(g,'Réussi|Pas cette|tenus',25000);t=L(g);ok('nulle que le moteur ne sait pas juger : ni refus, ni « l\'autre a pris l\'avantage »','Pas cette' not in t and "pris l'avantage" not in t,t[:230]);B=g.locator('#ctl button').all_inner_texts()
+    if 1:
+        ok('  continuer est proposé','tenus' in t and 'Continuer' in B and 'Relis' not in t,B);g.locator('#ctl button',has_text='Continuer').click();g.wait_for_timeout(500);ok('  et la partie reprend','sur 16' in L(g) or 'sur 17' in L(g),L(g)[:120])
+    ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=pose('k7/5p2/6P1/8/7P/5P2/p4K2/6r1 w - - 0 1',15);joue(g,'g6','f7');g.wait_for_timeout(9000);t=L(g);ok('il fait dame, moi aussi ensuite : la partie continue','Pas cette' not in t,[g.evaluate("X.B.g.fen()"),t[:120]]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
