@@ -67,6 +67,21 @@ r("q:'Ta position est perdue : l\\'autre peut gagner maintenant.'","q:'Ta positi
 r("${bon()?'Réussi !':'Pas cette fois.'}</h2>","${bon()?'Réussi !':fini=='h'?'Quinze coups tenus, mais rien n\\'est sûr.':'Pas cette fois.'}</h2>")
 r("if(!bon()&&r!='r'){const t=T,vit","if(!bon()&&r!='r'&&r!='h'){const t=T,vit")
 r("e.textContent='Aucun coup ne ressort à lui seul : la position a glissé petit à petit. Rejoue-la en gardant la règle de la leçon en tête.';return}","e.textContent='Je n\\'ai pas trouvé un coup précis à te montrer. Rejoue la position en gardant la règle de la leçon en tête.';return}if(!P1.sur){const c=new Chess(P1.f),w=c.move(P1.m.san);e.innerHTML=`Ta position a craqué petit à petit. Après ton coup ${P1.n}, <b>${fr(w.san)}</b>, ${nul?'elle était perdue':'elle ne gagnait plus'}. L'erreur peut venir d'un coup plus tôt : rejoue-la en gardant la règle de la leçon en tête.`;return}")
+# les exercices tires d'une partie : un coup presque aussi fort est accepte, meme a egalite
+r("{large:70}","{large:70,jeu:1}",4)
+# une occasion manquee n'est pas une menace : le lendemain, on le dit aussi
+r("o:'Contre '+b.n,c:kind(f,z.san,ls)}","o:'Contre '+b.n,c:cz&&cz.k=='rate'?'Occasion manquée':kind(f,z.san,ls)}")
+r("tu avais joué <b>${fr(e.y)}</b> (en rouge), et <b>${fr(e.x)}</b> pouvait te punir. ${e.c}.</p>`","tu avais joué <b>${fr(e.y)}</b> (en rouge)${e.c=='Occasion manquée'?'. Il y avait beaucoup mieux : une occasion à saisir.':`, et <b>${fr(e.x)}</b> pouvait te punir. ${e.c}.`}</p>`")
+r("<b>${fr(e.y)}</b> perdait à cause de ${fr(e.x)}.","${e.c=='Occasion manquée'?`Avec <b>${fr(e.y)}</b>, tu laissais passer l'occasion.`:`<b>${fr(e.y)}</b> perdait à cause de ${fr(e.x)}.`}")
+# le coffret : jamais sur le bilan du plan, qui n'est pas un onglet
+r("if(!$('#play').hidden||rythme()","if(!$('#play').hidden||!isMain()||rythme()")
+# deux defaites : la revanche reste possible ; la fleche en haut suffit pour partir
+r("['Terminer',()=>{n('terminer');go('jouer')}]]}","['Revanche',()=>{n('revanche');if(x){xNeuf(b.id);if(location.hash=='#express-duel'){T++;playX()}else go('express-duel')}else{P.game={b:b.id,me,m:[]};save();T++;playB()}}]]}")
+# Jouer : le meme prochain adversaire qu'a l'accueil, en premier
+r("const jeuCarte=()=>`","const jeuCarte=()=>{const R=rvO();if(R&&R.b)return`<div id=\"jt\"><div class=\"jtc\">${face(R.b)}<div><h3>${esc(R.b.n)}</h3><small>${R.s}</small><p>${R.s=='Revanche'?'Vous avez un compte à régler.':'Tu as battu le précédent. Voici le suivant.'}</p><button class=\"act\" data-bot=\"${R.b.id}\">Jouer</button></div></div></div>`;return`")
+r("<p class=\"foot\">${jeuTxt()}</p></div>`;\nfunction jeuBind","<p class=\"foot\">${jeuTxt()}</p></div>`};\nfunction jeuBind")
+r("${f?'':P.lvl===0||P.pg&&P.pg.g?`<button class=\"xca\" data-go=\"premiere\">","${!f&&(rvO()||{}).b?jeuCarte():''}${f?'':P.lvl===0||P.pg&&P.pg.g?`<button class=\"xca\" data-go=\"premiere\">")
+r("${f?'':jeuCarte()}","${f||(rvO()||{}).b?'':jeuCarte()}")
 # petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
 i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
 '''+h[i:]
