@@ -42,6 +42,7 @@ V('dame prise avec la mauvaise pièce','r2k1b1r/pp2pppp/8/2p1Nb2/4n3/3q4/PP1PBP1
 V('dame prise avec la mauvaise pièce, petite faute','r2k1b1r/pp2pppp/8/2p1Nb2/4n3/3q4/PP1PBP1P/RNB1K2R w KQ - 0 12|Nxd3','Bg4',/Bonne prise, mais avec la mauvaise pièce : Bxd3/,-300,'Bxd3',{l:120,pv:'Bg4'});
 V('cavalier deja enferme : mon coup n\'y est pour rien','3qkb1r/rpp2pp1/3p3p/n2Pp3/1P2Q3/5NP1/P1P2P1P/R3KB1R b KQk - 0 12|f5','Qxf5',/^(?!.*piège)/,650,'Be7',{grave:1,l:220,pv:'Qxf5 g6'});
 V('un pion qui file vaut plus qu\'un pion a prendre','r1bk1b1r/p4ppp/qp1P4/2P3P1/2n1NB1P/P7/1PP1QP2/R4K1R b - - 1 26|g6','c6',/^(?!.*pion en b2)/,480,'Nxb2',{grave:1,l:640,pv:'c6 Qb5 c7+'});
+V('le bon coup preparait une fourchette : dit','r1b1kbnr/pp3ppp/1qn1p3/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R w KQkq - 0 6|Rg1','c4',/Nb5.*Nc7\+.*roi et sa tour/,110,'Nb5',{grave:1,l:430,pv:'c4',pv0:'Nb5 cxd4'});
 V('fourchette sans gain : pas dite','6r1/1pb1k1pp/r7/8/1KNBn2P/2N5/PP6/R7 b - - 4 35|Ng3','Nd5+',/^(?!.*ourchette)/,300,'Nxc3',{grave:1,l:300,pv:'Nd5+ Kd7 Nxc7 Kxc7 Be5+ Kc6 Bxg3'});
 V('promotion avec prise','4r1kr/1pp2pp1/2n1b3/7p/1q2PP2/2N1B3/Pp3QPN/R3K2R w KQ - 0 20|Kd2','bxa1=Q',/tu perds ta tour contre un pion/,900,'Rb1',{grave:1,l:600,pv:'bxa1=Q Rxa1 Bxc4'});
 process.exit(ko?1:0);
