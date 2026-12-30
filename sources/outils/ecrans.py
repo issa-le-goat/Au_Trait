@@ -922,5 +922,13 @@ def p431():
     b.locator('#cpt').fill('#'+u[:3000]+'\n'+u[3000:]);b.wait_for_timeout(1200);ok('  collé avec un retour à la ligne : lu tout seul, et il demande avant de mélanger','Tout réunir' in TX(b),TX(b)[:120]);b.locator('#ry').click();b.wait_for_timeout(500);ok('  réuni','problèmes résolus' in TX(b) and b.evaluate("X.P.o['italienne-0']")>=1);b.locator('#ra').click();b.wait_for_timeout(200);ok('  annuler rend l\'ancienne',b.evaluate("X.P.xp")==900);ok('  sans erreur',not b.er,b.er[:1])
     x=b.evaluate("async()=>{const z=async p=>X.ev('b64')(await X.ev('zip')(new TextEncoder().encode(JSON.stringify({v:2,p})),1));const R=[];for(const p of[{xp:50,zp:'<img<abcde',zs:[1,'zzzz.9.9']},{xp:5,zp:7,sr:3},{zp:'__proto__x',zs:'x',p:[]}])try{R.push(await X.ev('lireRep')(await z(p)))}catch(e){R.push('refus')}return JSON.stringify(R)}");ok('lien trafiqué : rien d\'inattendu n\'entre','<' not in x and '__proto__' not in x,x[:200]);b.close();a.close()
 
+@point(432)
+def p432():
+    """fluidite : pieces par la carte graphique, son pret, lexique toujours la"""
+    g=ouvre();g.evaluate("localStorage.anim='1'");g.reload();g.wait_for_timeout(5500);partie(g,'dia','e4 e5 Nf3 Nc6'.split());x=g.evaluate("()=>{const e=X.B.ps?X.B.ps.f1.e:null;return[e.style.translate,e.style.left]}");ok('une pièce est placée par translate',x[0]=='500% 700%',x)
+    t=g.evaluate("()=>{const e=X.B.ps.f1.e;e.getBoundingClientRect();X.B.put(e,'c4');return e.getAnimations().map(a=>a.transitionProperty)}");ok('  elle glisse sans refaire la mise en page',t==['translate'],t);g.evaluate("X.B.put(X.B.ps.f1.e,'f1')");g.wait_for_timeout(400)
+    b=g.locator('#board').bounding_box();q=b['width']/8;g.mouse.move(b['x']+5.5*q,b['y']+7.5*q);g.mouse.down();g.mouse.move(b['x']+2.5*q,b['y']+4.5*q,steps=5);r=g.evaluate("()=>{const e=document.querySelector('.pc.drag').getBoundingClientRect(),b=document.querySelector('#board').getBoundingClientRect();return[(e.x+e.width/2-b.x)/b.width*8,(e.y+e.height/2-b.y)/b.height*8]}");ok('  elle suit le doigt',abs(r[0]-2.5)<.1 and abs(r[1]-4.5)<.1,r);g.mouse.up();g.wait_for_timeout(1500);ok('  et le coup est joué',g.evaluate("X.P.game.m[4]")=='Bc4')
+    ok('le son est prêt après un geste',g.evaluate("()=>!!X.ev('SE')"));ok('  les mots restent soulignés',g.locator('#panel .mot').count()>0);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
