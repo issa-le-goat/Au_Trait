@@ -720,5 +720,10 @@ def p413():
     L=[J('r2qkbnr/p1p1ppp1/2n1b3/1B1N3p/3pP3/5N2/PPPP1PPP/R1BQ1RK1 b kq - 0 7','Bxd5') for _ in range(4)];ok('une vraie faute garde la même étiquette',all(x>=330 for x in L),L)
     x=g.evaluate("""()=>{const g=new X.Chess('7k/8/8/8/2n5/8/8/K4Q2 w - - 0 1'),w=g.move('Qf4'),h=new X.Chess(g.fen()),r=h.move('Nd2');return X.ev('pnRep')(g,w,r,h)}""");ok('une pièce ne protège pas la case qu\'elle quitte','protège son cavalier en c4' not in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(414)
+def p414():
+    g=ouvre(lvl=1,el=1000,cch='t',qm=0);partie(g,'kavi','e4 e5 Qh5 Nc6 Bc4 Nf6'.split(' '));joue(g,'h5','f7');g.wait_for_timeout(1500);g.evaluate("()=>{const l=X.ev('lvOf')(X.P.xp);X.P.cof=l;let n=0;while(X.ev('lvOf')(X.P.xp+n)==l)n++;X.ev('gain')(n,'p')}");g.wait_for_timeout(4500)
+    t=re.sub(r'\s+',' ',g.locator('#panel').inner_text());ok('fin de partie : le coffret ne couvre rien',g.locator('.unl').count()==0 and len(t)>40,t[:120]);g.evaluate("location.hash='jouer'");g.wait_for_timeout(4500);ok('  il s\'ouvre au retour',g.locator('.unl').count()==1);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
