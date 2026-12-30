@@ -676,7 +676,7 @@ def p409():
     g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);N=lambda f,w,b,o:g.evaluate("async([f,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(w),b,o);return R.t||''}",[f,w,b,o])
     F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';L=[N(F,w,'c3',{'large':60}) for w in('Bd5','Nd4','Nxe5','Nd4')]
     ok('italienne : aucun gain inventé pour le bon coup',not any(re.search('avantage|tu gagnais',x.split('Avec le bon coup')[-1]) for x in L),L);ok('  la perte est dite','prend ton cavalier' in L[1] and 'Tu perds un cavalier' in L[2])
-    x=N('6k1/5ppp/8/3n4/8/8/3R1PPP/6K1 w - - 0 30','h3','Rxd5',{});ok('un vrai gain est toujours dit','tu gagnais un cavalier' in x,x)
+    x=N('6k1/2p2pp1/7p/1p1n4/8/7P/P2R1PP1/6K1 w - - 0 30','a3','Rxd5',{});ok('un vrai gain est toujours dit','tu gagnais un cavalier' in x,x)
     x=N('r1bqkb1r/pp1np3/2p1p2p/3p4/3P2p1/2PBP3/PP1N2PP/R1BQK2R w KQkq - 0 11','Qxg4','Bg6+',{});ok('mat raté mais position gagnée : pas « ça ne suffit pas »','ne suffit pas' not in x and 'mater' in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()

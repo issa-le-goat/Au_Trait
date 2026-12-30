@@ -31,4 +31,7 @@ r("c:kind(c.fen(),x.san)","c:kind(c.fen(),x.san,c.history({verbose:true}).pop())
 r("&&!echange(H,r.to)[0])t=`${P} s'en va","&&!h.moves({verbose:true}).some(y=>y.to==r.to&&y.captured))t=`${P} s'en va")
 # le film d'une erreur : un pion a une case de la dame, c'est cela qu'il faut voir
 r("if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil","if(!x&&!moi&&m.piece=='p'&&!m.promotion&&/[27]/.test(m.to[1])&&(m.color=='w')==(m.to[1]=='7')&&!g.moves({verbose:true}).some(y=>y.to==m.to&&y.captured))x='Son pion est à une case de devenir une dame.';if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil")
+# petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
+i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
+'''+h[i:]
 open('studio/app.html','w').write(h)
