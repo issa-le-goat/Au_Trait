@@ -12,6 +12,8 @@ csListe=L=>enSuite(L),
 csDes=L=>{const n={};L.forEach(k=>n[k]=(n[k]||0)+1);return enSuite(Object.keys(n).map(k=>n[k]>1?`${['','','deux','trois','quatre'][n[k]]||n[k]} ${PUNE[k].slice(PUNE[k].indexOf(' ')+1)}s`.replace('chevals','chevaux'):PUNE[k]))},
 csPer=x=>{const n=x.p.filter(k=>k=='p').length,d=x.p.filter(k=>k!='p').map(k=>PM[k]);if(n)d.push(n>1?csDes(Array(n).fill('p')):x.p.length>1?PUNE.p:'un pion');return`Tu perds ${enSuite(d)}${x.c.length?` contre ${csDes(x.c)}`:''}.`},
 /* si c'etait a e de jouer, combien gagnerait-il au mieux par des prises sur une case ? les pieces visees d'abord */
+/* une prise qui gagne vraiment : apres elle, il ne me reprend pas autant ailleurs, et ne me mate pas. Rend [le coup, le gain] */
+csGagne=g=>{let b=[null,0];for(const m of g.moves({verbose:true})){if(!m.captured)continue;const h=new Chess(g.fen());h.move(m);if(h.moves({verbose:true}).some(y=>{const z=new Chess(h.fen());z.move(y);return z.in_checkmate()}))continue;const q=csPrend(h,h.turn())[0],n=PVV[m.captured]-q;if(q>PVV[m.captured]/2)continue;if(n>b[1]||n==b[1]&&b[0]&&PVV[m.piece]<PVV[b[0].piece])b=[m,n]}return b},
 csPrend=(g,e)=>{const h=csTour(g,e);if(!h||h.in_check()&&g.turn()!=e)return[0,''];let b=[0,''];for(const s of new Set(h.moves({verbose:true}).filter(m=>m.captured).map(m=>m.to))){const v=echange(h,s)[0];if(v>b[0])b=[v,s]}return b},
 /* h : c'est a moi, et certaines de mes pieces sont attaquees. On essaie tous mes coups, et l'echec qui attaque encore la piece.
    {p : case} si une piece n'a plus de sortie, {d : [case, case]} si je ne peux pas en sauver deux, sinon null */

@@ -34,11 +34,13 @@ r("if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil","if(!x&&!moi&&m.piece=='p'
 # un duel express n'efface pas le prochain adversaire d'un debutant
 r("mode:'express'});P.rv=0;","mode:'express'});if(!debutant())P.rv=0;")
 # premiere partie : mon fou est attaque, mais je peux prendre mieux tout de suite
-r("if(d&&L.includes('d'))return`Attention,","const[pv,ps]=d&&L.includes('d')?csPrend(g,g.turn()):[0];if(pv&&pv>=prVal[D[d]])return`Tu peux prendre ${PN[g.get(ps).type]} en ${ps}, et tu y gagnes.`;if(d&&L.includes('d'))return`Attention,")
+r("if(d&&L.includes('d'))return`Attention,","const[pm,pv]=d&&L.includes('d')?csGagne(g):[null,0];if(pm&&pv>=1&&pv>=prVal[D[d]]-csPrend(g,g.turn()=='w'?'b':'w')[0])return`Tu peux prendre ${PN[pm.captured]} en ${pm.to}, et tu y gagnes.`;if(d&&L.includes('d'))return`Attention,")
 # le bilan : l'avantage date du premier coup adverse a partir duquel je l'ai garde, pas de sa plus grosse erreur
 r("if(basA&&biTient(E,basA.i+1,v,100))return`L'erreur de ${nom} au coup ${biN(basA.i)} t'a","let k0=L;while(k0>0&&E[k0-1].s*v>=100)k0--;if(basA&&k0>0&&k0<L&&E[k0-1].c!=me&&biB(E[k0].s*v)-biB(E[k0-1].s*v)>=80&&biTient(E,basA.i+1,v,100))return`L'erreur de ${nom} au coup ${biN(k0-1)} t'a")
 # le tournant d'une partie : ce qui change le plus les chances de gagner, pas une piece de plus dans une partie deja perdue
 r("const l=Math.min(3e3,av)-Math.max(-3e3,ap);if(!r||l>r.l)r={...x,l,k,x:y.b}}","const l=Math.min(3e3,av)-Math.max(-3e3,ap),W=z=>1/(1+Math.exp(-z/270)),d=W(av)-W(ap);if(!r&&l>=120||r&&l>=120&&d>r.d)r={...x,l,k,x:y.b,d}}")
+# le coffret s'ouvre sur un onglet, jamais sur un bilan ou une liste d'exercices
+r("A.ult=0;const u=A.ul,l=lvOf(P.xp);","A.ult=0;if(!isMain())return;const u=A.ul,l=lvOf(P.xp);")
 # « ton coup tient » : rien a feliciter dans une position deja perdue
 r("pr<50&&c0.s+ck.s<50)","pr<50&&c0.s+ck.s<50&&ck.s<400)")
 # sa reponse : une reprise se dit « il reprend », et la phrase suit le coup vraiment joue

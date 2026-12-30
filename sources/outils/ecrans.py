@@ -725,5 +725,12 @@ def p414():
     g=ouvre(lvl=1,el=1000,cch='t',qm=0);partie(g,'kavi','e4 e5 Qh5 Nc6 Bc4 Nf6'.split(' '));joue(g,'h5','f7');g.wait_for_timeout(1500);g.evaluate("()=>{const l=X.ev('lvOf')(X.P.xp);X.P.cof=l;let n=0;while(X.ev('lvOf')(X.P.xp+n)==l)n++;X.ev('gain')(n,'p')}");g.wait_for_timeout(4500)
     t=re.sub(r'\s+',' ',g.locator('#panel').inner_text());ok('fin de partie : le coffret ne couvre rien',g.locator('.unl').count()==0 and len(t)>40,t[:120]);g.evaluate("location.hash='jouer'");g.wait_for_timeout(4500);ok('  il s\'ouvre au retour',g.locator('.unl').count()==1);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(415)
+def p415():
+    g=ouvre(lvl=1,el=1000,cch='t',qm=0);g.wait_for_timeout(1000);G=lambda f:g.evaluate("f=>{const[m,v]=X.ev('csGagne')(new X.Chess(f));return[m&&m.san,v]}",f)
+    x=G('rn1q1bnr/2B1p3/2P2k1p/p7/P7/1P1P1b2/R4P1P/1N1QK1N1 w - - 1 18');ok('prendre la dame en perdant la mienne : pas conseillé',x[0]!='Bxd8',x);x=G('rnb1kbnr/pppp1ppp/8/4p3/4P2q/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3');ok('  une dame vraiment gratuite, si',x==['Nxh4',9],x)
+    F='r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/1QPB4/PP3PPP/RN2K1NR b KQkq - 4 7';L=[g.evaluate("""async F=>{X.ev('cjM').clear();const z=await X.ev('coJuge')(F,new X.Chess(F).move('e6'));return z?X.ev('coPerte')(z.c0.s,-z.ck.s):-1}""",F) for _ in range(4)];ok('pion laissé en prise : toujours signalé',all(x>=80 for x in L),L)
+    F='2kr1b1r/pp2pp1p/2P2n1p/1B2Q2b/8/5p1P/PPP5/2KN2NR w - - 1 17';L=[g.evaluate("""async([F,w])=>{const c=new X.Chess(F),R=await X.ev('pourquoiNon')(new X.Chess(F),c.move(w),'Qc5',{large:70});return R.egal?'EGAL':R.t}""",[F,w]) for w in('Nc3','Qe3','Nxf3','Qxe7')];ok('trouve mieux : un coup aussi fort est accepté',L[:3]==['EGAL']*3,L);ok('  une vraie perte, non',L[3]!='EGAL');ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

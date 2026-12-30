@@ -24,6 +24,6 @@ sgCours=(M,me,dep,quit)=>{if(P.lvl!==0)return null;const e=cpErr(M,me,dep,quit),
 PRG=[['e2','e4','Commence par avancer le pion devant ton roi, de deux cases. Il prend le milieu de l\'échiquier.'],['g1','f3','Sors un cavalier vers le milieu.'],['f1','c4','Sors ton fou, il a la route libre.'],['e1','g1','Mets ton roi à l\'abri : c\'est le roque. Avance ton roi de deux cases vers la tour.'],['d2','d3','Avance ce pion d\'une case : il ouvre la route à ton autre fou.'],['b1','c3','Sors ton autre cavalier.']],
 prGuide=(g,n)=>{if(n>10)return null;const L=g.moves({verbose:true});
  /* il vient de laisser quelque chose : on le prend avant de suivre la liste */
- const[v,s]=csPrend(g,g.turn());if(v>=1){const m=L.filter(m=>m.to==s&&m.captured).sort((a,b)=>PVV[a.piece]-PVV[b.piece])[0];if(m)return{a:m.from,b:m.to,t:`Tu peux prendre ${PN[m.captured]} en ${s}, et tu y gagnes.`,f:n<4?2:1}}
+ const[m,v]=csGagne(g);if(v>=1)return{a:m.from,b:m.to,t:`Tu peux prendre ${PN[m.captured]} en ${m.to}, et tu y gagnes.`,f:n<4?2:1}
 for(const[a,b,t]of PRG){const m=L.find(m=>m.from==a&&m.to==b);if(!m)continue;const c=new Chess(g.fen());c.move(m);const q=c.fen().split(' ');q[1]='w';q[3]='-';if(c.in_check()||csPrend(c,c.turn())[0]>=1||Object.keys(prDanger(new Chess(q.join(' ')))).length)continue;return{a,b,t,f:n<4?2:1}}return null},
 bnm=b=>`<b class="bnm">${esc(b.n)} :</b>`,knm='<b class="bnm">Kavi :</b>';
