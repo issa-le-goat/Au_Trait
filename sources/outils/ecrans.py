@@ -788,5 +788,10 @@ def p421():
     g=ouvre(lvl=0,el=400);x=g.evaluate("()=>{const c=new X.Chess();'e4 e5 Bc4 Nc6 Bxf7+ Kxf7 Nf3 Nf6 O-O d6'.split(' ').forEach(m=>c.move(m));return X.ev('cpErr')(c.history(),'w').d}");ok('le roi qui reprend est nommé','son roi a repris ton fou' in x and 'undefined' not in x,x)
     g.evaluate("()=>{X.P.rv={b:'pepin',p:1,r:'w',j:0,d:Date.now(),t:Date.now()};X.P.pg={n:1};X.save()}");va(g,'jouer',900);t=g.locator('#list').inner_text();ok('Pépin battu avec aides : on ne saute pas à un autre','Trouver un adversaire' not in t and 'Pépin' in t,t[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(422)
+def p422():
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);L=[re.sub('<.*?>','',g.evaluate("async w=>{const F='8/8/8/1P3k2/8/8/8/6K1 w - - 0 1',R=await X.ev('pourquoiNon')(new X.Chess(F),new X.Chess(F).move(w),'b6',{large:90,nul:true});return R.t}",w)) for w in('Kf2','Kg2','Kh1','Kf2')];ok('carré du pion : un gain n\'est pas appelé une nulle',all('sauvais' not in x and 'Avec le bon coup' in x for x in L),L);g.close()
+    g=ouvre();g.evaluate("()=>{const J=X.ev('LESS[FIN0+13].jeu');let z=0;window.apres=()=>z=1;const d='8/R4pk1/6p1/7p/7P/6P1/r4PK1/8 w - - 0 1';Object.defineProperty(J,'f',{get:()=>z?d:'8/2R5/5pp1/8/7P/8/pk3PK1/r7 w - - 0 1'});J.n=1;const k='f:'+(X.ev('FIN0')+13);X.ev('SR')()['f:13']={b:0,d:Date.now()-1e6}}");va(g,'finale-13',900);g.evaluate('apres()');x0=g.evaluate('X.P.xp');joue(g,'c7','b7');attend(g,'Réussi|Pas cette|tenus',25000);t=g.locator('#panel').inner_text();ok('objectif atteint : il compte',('tenus' in t or 'Réussi' in t) and g.evaluate("!!(X.P.fle||{})[13]&&X.ev('SR')()['f:13'].d>Date.now()") and g.evaluate('X.P.xp')>x0,[t[:80],x0,g.evaluate("[X.P.xp,X.P.fle,X.ev('SR')()]")]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

@@ -83,6 +83,11 @@ r("tu avais joué <b>${fr(e.y)}</b> (en rouge), et <b>${fr(e.x)}</b> pouvait te 
 r("<b>${fr(e.y)}</b> perdait à cause de ${fr(e.x)}.","${e.c=='Occasion manquée'?`Avec <b>${fr(e.y)}</b>, tu laissais passer l'occasion.`:`<b>${fr(e.y)}</b> perdait à cause de ${fr(e.x)}.`}")
 # le coffret : jamais sur le bilan du plan, qui n'est pas un onglet
 r("if(!$('#play').hidden||rythme()","if(!$('#play').hidden||!isMain()||rythme()")
+# finale a tenir : la vraie fin est l'echiquier (repetition, cinquante coups sans prise ni pion), jamais une limite cachee
+r("else if(g.in_threefold_repetition())return'r';return n>=60?'r':''","else if(g.in_threefold_repetition())return'r';if(J.b=='tient')return+g.fen().split(' ')[4]>=100?'w':'';return n>=60?'r':''")
+# quinze coups tenus : l'objectif est atteint, et il compte
+r("if(ls)B.bits(ls.to,16);journal('finale_jouee',{id:i,resultat:r});return draw()}","if(ls)B.bits(ls.to,16);if(lim==J.n){const F1=P.fle=P.fle||{},neuf=!F1[i];F1[i]=1;if(SR()['f:'+i])aide?srKo('f:'+i):srOk('f:'+i);gain(neuf?aide?15:30:5,'m');save()}journal('finale_jouee',{id:i,resultat:r});return draw()}")
+r("'Quinze coups tenus !'","`${lim==15?'Quinze':lim==30?'Trente':lim} coups tenus !`")
 # deux defaites : la revanche reste possible ; la fleche en haut suffit pour partir
 r("['Terminer',()=>{n('terminer');go('jouer')}]]}","['Revanche',()=>{n('revanche');if(x){xNeuf(b.id);if(location.hash=='#express-duel'){T++;playX()}else go('express-duel')}else{P.game={b:b.id,me,m:[]};save();T++;playB()}}]]}")
 # Jouer : le meme prochain adversaire qu'a l'accueil, en premier
