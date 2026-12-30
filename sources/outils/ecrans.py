@@ -676,8 +676,8 @@ def p408():
 def p409():
     g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);N=lambda f,w,b,o:g.evaluate("async([f,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(w),b,o);return R.t||''}",[f,w,b,o])
     F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';L=[N(F,w,'c3',{'large':60}) for w in('Bd5','Nd4','Nxe5','Nd4')]
-    ok('italienne : aucun gain inventé pour le bon coup',not any(re.search('avantage|tu gagnais',x.split('Avec le bon coup')[-1]) for x in L),L);ok('  la perte est dite','prend ton cavalier' in L[1] and 'Tu perds un cavalier' in L[2])
-    x=N('6k1/2p2pp1/7p/1p1n4/8/7P/P2R1PP1/6K1 w - - 0 30','a3','Rxd5',{});ok('un vrai gain est toujours dit','tu gagnais un cavalier' in x,x)
+    ok('italienne : aucun gain inventé pour le bon coup',not any(re.search('avantage|tu gagnais',x.split('Avec le bon coup')[-1]) for x in L),L);ok('  la perte est dite','prend ton cavalier' in L[1] and 'Tu perds ton cavalier' in L[2])
+    x=N('6k1/2p2pp1/7p/1p1n4/8/7P/P2R1PP1/6K1 w - - 0 30','a3','Rxd5',{});ok('un vrai gain est toujours dit',('tu gagnais son cavalier' in x or 'tu prenais son cavalier' in x),x)
     x=N('r1bqkb1r/pp1np3/2p1p2p/3p4/3P2p1/2PBP3/PP1N2PP/R1BQK2R w KQkq - 0 11','Qxg4','Bg6+',{});ok('mat raté mais position gagnée : pas « ça ne suffit pas »','ne suffit pas' not in x and 'mater' in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 @point(410)
@@ -812,7 +812,7 @@ def p424():
     N=lambda F,w,b,o={}:re.sub('<.*?>','',g.evaluate("async([F,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(F),new X.Chess(F).move(w),b,o);return R.egal?'EGAL':R.t}",[F,w,b,o]));O={'large':60,'ouv':1}
     L=[N('rn1qkbnr/pp2pppp/2p5/5b2/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5','e6','Bg6',O) for _ in range(6)];ok('Caro-Kann : le fou laissé en prise n\'est jamais « jouable »','EGAL' not in L,L);ok('  et la raison est dite',all('avec un pion' in x or 'avec ton pion' in x or 'perds' in x for x in L),L[:2])
     x=N('rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6','Nf6','h6',O);ok('  fou menacé : dit, sans « rien gagner »','ton fou' in x and 'rien gagner' not in x,x)
-    x=N('r2qk2r/ppp2ppp/8/8/8/8/PPPB1PPP/R2QK2R b KQkq - 0 10','Qxd2+','O-O');ok('  dame contre fou : la perte est dite','perds une dame' in x or 'prend ta dame' in x,x)
+    x=N('r2qk2r/ppp2ppp/8/8/8/8/PPPB1PPP/R2QK2R b KQkq - 0 10','Qxd2+','O-O');ok('  dame contre fou : la perte est dite','perds ta dame' in x or 'prend ta dame' in x,x)
     x=N('r3k2r/pppq1ppp/8/8/8/8/PPPQ1PPP/R3K2R b KQkq - 0 10','Qxd2+','Qe6+');ok('  échange de dames : dit comme un échange','échangé vos dames' in x or x=='EGAL',x)
     x=g.evaluate("()=>{const p=X.ev('pqBot')({f:'r1b1kbnr/pp3ppp/1qn1p3/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R w KQkq - 0 6',san:'Ng5',pv:['a6'],pv0:['Nb5','cxd4','Nc7+','Kd8','Nxa8'],z:{k:'rate',t:'x'},dit:''});return JSON.stringify([p.mv.map(m=>m[0]),p.sc.map(s=>s.x)])}");ok('Pourquoi ? : l\'occasion manquée est jouée','Nxa8' in x and 'occasion' in x and 'undefined' not in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
@@ -929,6 +929,19 @@ def p432():
     t=g.evaluate("()=>{const e=X.B.ps.f1.e;e.getBoundingClientRect();X.B.put(e,'c4');return e.getAnimations().map(a=>a.transitionProperty)}");ok('  elle glisse sans refaire la mise en page',t==['translate'],t);g.evaluate("X.B.put(X.B.ps.f1.e,'f1')");g.wait_for_timeout(400)
     b=g.locator('#board').bounding_box();q=b['width']/8;g.mouse.move(b['x']+5.5*q,b['y']+7.5*q);g.mouse.down();g.mouse.move(b['x']+2.5*q,b['y']+4.5*q,steps=5);r=g.evaluate("()=>{const e=document.querySelector('.pc.drag').getBoundingClientRect(),b=document.querySelector('#board').getBoundingClientRect();return[(e.x+e.width/2-b.x)/b.width*8,(e.y+e.height/2-b.y)/b.height*8]}");ok('  elle suit le doigt',abs(r[0]-2.5)<.1 and abs(r[1]-4.5)<.1,r);g.mouse.up();g.wait_for_timeout(1500);ok('  et le coup est joué',g.evaluate("X.P.game.m[4]")=='Bc4')
     ok('le son est prêt après un geste',g.evaluate("()=>!!X.ev('SE')"));ok('  les mots restent soulignés',g.locator('#panel .mot').count()>0);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(433)
+def p433():
+    """phrases : claires, et vraies"""
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);sp=lambda t:re.sub('<[^>]*>','',t)
+    N=lambda f,w,b,o={}:sp(g.evaluate("async([f,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(w),b,o);return R.t||''}",[f,w,b,o]))
+    E=lambda f,a,b,my=True:g.evaluate("([f,a,b,my])=>X.ev('expl')(f,{from:a,to:b,promotion:'q'},my)",[f,a,b,my])
+    F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';L=[N(F,'Nxe5','c3',{'large':60}) for _ in range(4)];ok('jamais « tu gagnais un pion » dans une position égale',all('gagnais' not in x and 'égale' in x for x in L),L)
+    x=L[0];ok('  une seule phrase pour le coup tentant','est tentant, mais il répond Cxe5' in x and 'reprend et prend' not in x,x)
+    x=N('r1bqk2r/pp1pnppp/2n1p3/1Bb3N1/4P3/2N5/PP3PPP/R1BQ1RK1 b kq - 5 8','Bxf2+','Ng6');ok('la pièce perdue est celle qu\'on voit partir','perds ton fou' in x and 'cavalier' not in x.split('Avec')[0],x)
+    t=g.evaluate("X.ev('perduTxt')({p:['q','b'],c:['p','q']})+X.ev('perduTxt')({p:['q'],c:['p','p']})");ok('les pièces égales s\'annulent, les pions se comptent',t=='Tu perds finalement ton fou contre un pion.Tu perds ta dame contre deux pions.',t)
+    t=E('rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2','e4','d5');ok('on sait à qui est la pièce','Tu prends son pion' in t and 'il peut reprendre' in t,t);t=E('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2','b8','c6',False);ok('  la sienne aussi','son pion' in t and ' le pion' not in t,t)
+    ok('aucune phrase ne dit « l\'autre » pour l\'adversaire',not re.search("[Ll].?'autre (peut|pouvait|menace|te |prend |le prend)",g.evaluate("''+X.ev('cause')+X.ev('expl')+X.ev('pourquoiNon')")));ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
