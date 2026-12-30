@@ -713,5 +713,12 @@ def p411():
 def p412():
     g=ouvre(lvl=1);g.wait_for_timeout(1500);x=g.evaluate("""()=>{const z=X.ev('MEN').filter(x=>x[1]=='r1bqkb1r/1p1p1ppp/p1n1p3/6B1/2BQP3/2N5/PPP2PPP/R3K2R w KQkq - 4 9')[0];return z&&X.ev('mnTxt')(z)}""");ok('deux menaces : les deux sont dites',x and 'fou g5' in x and 'aussi de prendre ta dame d4' in x,x);g.close()
 
+@point(413)
+def p413():
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);J=lambda F,w:g.evaluate("""async([F,w])=>{X.ev('cjM').clear();const z=await X.ev('coJuge')(F,new X.Chess(F).move(w));return z?z.c0.m.san==w?0:X.ev('coPerte')(z.c0.s,-z.ck.s):-1}""",[F,w])
+    L=[J('r1bqkb1r/pp1npp1p/7p/2ppP3/3P4/3B1N2/PPP2PPP/RN1QK2R w KQkq - 0 7','O-O') for _ in range(4)];ok('un roque correct n\'est jamais reproché',all(0<=x<80 for x in L),L)
+    L=[J('r2qkbnr/p1p1ppp1/2n1b3/1B1N3p/3pP3/5N2/PPPP1PPP/R1BQ1RK1 b kq - 0 7','Bxd5') for _ in range(4)];ok('une vraie faute garde la même étiquette',all(x>=330 for x in L),L)
+    x=g.evaluate("""()=>{const g=new X.Chess('7k/8/8/8/2n5/8/8/K4Q2 w - - 0 1'),w=g.move('Qf4'),h=new X.Chess(g.fen()),r=h.move('Nd2');return X.ev('pnRep')(g,w,r,h)}""");ok('une pièce ne protège pas la case qu\'elle quitte','protège son cavalier en c4' not in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

@@ -23,7 +23,7 @@ pnRep=(x,w,r,h)=>{const me=w.color,e=r.color,z=csTour(x,me),P=pnS[r.piece],q=pnF
  else if(z){const H=new Chess(h.fen()),M=pnMat(z);if(M&&!pnMat(H))t=`${P} va en ${r.to} et empêche ton mat`;
   else if(/[nbrq]/.test(r.piece)&&echange(z,r.from)[0]>1&&!echange(H,r.to)[0])t=`${P} s'en va en ${r.to}, et tu ne peux plus ${q?'la':'le'} prendre`;
   else if((()=>{const y=pnFourche(z,me);if(!y||pnFourche(H,me))return false;t=`${P} va en ${r.to} et évite ta fourchette en ${y.to}`;return true})());
-  else{const v=csPrend(x,me);if(v[0]>1&&x.get(v[1])&&!echange(H,v[1])[0]&&by(h,v[1],e).length>by(x,v[1],e).length)t=`${P} va en ${r.to} et protège ${pnS[x.get(v[1]).type]} en ${v[1]}`}}
+  else{const v=csPrend(x,me);if(v[0]>1&&v[1]!=r.from&&x.get(v[1])&&!echange(H,v[1])[0]&&by(h,v[1],e).length>by(x,v[1],e).length)t=`${P} va en ${r.to} et protège ${pnS[x.get(v[1]).type]} en ${v[1]}`}}
  if(!t)t=`${P} va en ${r.to}`;if(!r.captured){const m=h.in_check()?null:qnMenace(h.fen());t+=h.in_check()?'. Ton roi est en échec':m?m.m?'. Au prochain coup, il menace de te mater':`. Au prochain coup, il menace de prendre ${PM[h.get(m.s[0]).type]} en ${m.s[0]}`:''}
  return`Il répond <b>${fr(r.san)}</b>\u00a0: ${t}.`},
 pnGagne=x=>`${csDes(x.c)}${x.p.length?`, en donnant ${csDes(x.p)}`:''}`;

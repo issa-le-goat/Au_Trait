@@ -49,6 +49,10 @@ r("cj=null,film=0,over=''","cj=null,czR=null,film=0,over=''")
 # « a valeur egale » : pas si reprendre me fait mater
 r("const d=by(g0,v.to,e).length||","const mt=(R=>R.length&&R.every(y=>{const z=new Chess(g.fen());z.move(y);return z.moves({verbose:true}).some(k=>{const q=new Chess(z.fen());q.move(k);return q.in_checkmate()})}))(g.moves({verbose:true}).filter(y=>y.to==v.to&&y.captured)),d=by(g0,v.to,e).length||")
 r("(!d?`, que rien ne protégeait.`:","(!d?`, que rien ne protégeait.`:mt?`. ${my?\"S'il reprend, tu peux le mater\":'Si tu reprends, il peut te mater'} au coup suivant.`:")
+# le meme avis pour Kavi, le bilan et Mes parties : deja perdue, une petite difference ne compte pas ; encore gagnee largement, ce n'est pas une gaffe
+r(",biN=k=>(k>>1)+1,",",biPer=(d,a,b)=>a<=-700&&d<170?0:b>=450&&b<28e3?Math.min(d,90):d,biN=k=>(k>>1)+1,")
+r("matNote(Math.max(0,biB(E[k].s*v)-biB(E[k+1].s*v)),biMat(E,k))","matNote(biPer(Math.max(0,biB(E[k].s*v)-biB(E[k+1].s*v)),E[k].s*v,E[k+1].s*v),biMat(E,k))")
+r("matNote(Math.max(0,rlB(E[k].s*v)-rlB(E[k+1].s*v)),biMat(E,k))","matNote(biPer(Math.max(0,rlB(E[k].s*v)-rlB(E[k+1].s*v)),E[k].s*v,E[k+1].s*v),biMat(E,k))")
 # petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
 i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
 '''+h[i:]
