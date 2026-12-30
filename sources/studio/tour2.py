@@ -19,4 +19,16 @@ r("qg=(me0||pr<50)&&!bad","qg=(me0||pr<50&&c0.s+ck.s<50)&&!bad")
 # une piece reprise juste apres etait protegee, meme de derriere ; et l'echec que je donne, c'est lui qui y repond
 r("const d=by(g0,v.to,e).length,L=PVV[v.captured]","const d=by(g0,v.to,e).length||g.moves({verbose:true}).some(x=>x.to==v.to&&x.captured),L=PVV[v.captured]")
 r('''o.push("C'est échec : il faut répondre tout de suite.")''','''o.push(my?"C'est échec : il doit répondre tout de suite.":"C'est échec : il faut répondre tout de suite.")''')
+# « tu as assez en échange » : la phrase du joueur, jamais celle de l'adversaire
+r("q!='perd')o.splice(1,0,q=='sac'?","q!='perd')o.splice(1,0,q=='sac'&&my?")
+r("q!='perd')o.splice(0,0,q=='sac'?","q!='perd')o.splice(0,0,q=='sac'&&my?")
+# un echange a egalite n'est pas une piece laissee en prise
+r("const kind=(f,r)=>{const g=new Chess(f),m=g.move(r);","const kind=(f,r,d)=>{const g=new Chess(f),m=g.move(r);")
+r("return m.captured?'Pièce laissée en prise':'Menace non vue'}","return m.captured&&!(d&&d.captured&&d.to==m.to&&PVV[d.captured]>=PVV[m.captured])?'Pièce laissée en prise':'Menace non vue'}")
+r("c:kind(f,z.san)","c:kind(f,z.san,ls)")
+r("c:kind(c.fen(),x.san)","c:kind(c.fen(),x.san,c.history({verbose:true}).pop())")
+# « tu ne peux plus le prendre » : seulement si aucune piece ne peut le prendre
+r("&&!echange(H,r.to)[0])t=`${P} s'en va","&&!h.moves({verbose:true}).some(y=>y.to==r.to&&y.captured))t=`${P} s'en va")
+# le film d'une erreur : un pion a une case de la dame, c'est cela qu'il faut voir
+r("if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil","if(!x&&!moi&&m.piece=='p'&&!m.promotion&&/[27]/.test(m.to[1])&&(m.color=='w')==(m.to[1]=='7')&&!g.moves({verbose:true}).some(y=>y.to==m.to&&y.captured))x='Son pion est à une case de devenir une dame.';if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil")
 open('studio/app.html','w').write(h)

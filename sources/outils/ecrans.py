@@ -662,5 +662,22 @@ def p407():
     t=e('4r1k1/8/8/4b3/8/8/4R3/4RK2 w - - 0 1','e2','e5',True);ok('reprise possible : pas « rien ne protégeait »','rien ne' not in t,t)
     t=e('q3k3/8/8/4b3/8/8/4R3/4K3 w - - 0 1','e2','e5',True);ok('échec donné : « il doit répondre »','il doit répondre' in t and 'rien ne protégeait' in t,t);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(408)
+def p408():
+    g=ouvre();E=lambda x,a:g.evaluate("([x,a])=>X.ev(x)(...a)",[x,a])
+    A='4Rk2/p5p1/2P2pq1/3p4/P2p2P1/3N1P2/R1PK4/8 b - - 0 1'
+    x=E('kind',[A,'Qxe8',{'captured':'r','to':'e8'}]);ok('échange à égalité : pas « laissée en prise »',x=='Menace non vue',x);x=E('kind',[A,'Qxe8',{'to':'e8'}]);ok('  tour donnée : si',x=='Pièce laissée en prise',x)
+    x=E('expl',['3qk3/8/8/3B4/8/8/8/3RK3 b - - 0 1',{'from':'d8','to':'d5'},False,'sac']);ok('sa dame donnée : pas de « sacrifice » pour toi','sacrifice' not in x and 'peut être reprise' in x,x)
+    x=g.evaluate("()=>{const x=new X.Chess('6k1/8/8/8/2n3Q1/8/3R4/7K b - - 0 1'),a=new X.Chess('6k1/8/8/8/2n3Q1/8/3R4/7K b - - 0 1'),r=a.move('Nxd2');return r?1:0}")
+    x=g.evaluate("""()=>{const f0='7k/8/8/8/4n3/8/2R5/K4Q2 w - - 0 1',g=new X.Chess(f0),w=g.move('Qe1'),h=new X.Chess(g.fen()),r=h.move('Nd2');return X.ev('pnRep')(g,w,r,h)}""");ok('un cavalier qu\'on peut prendre : pas « tu ne peux plus »','ne peux plus' not in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(409)
+def p409():
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);N=lambda f,w,b,o:g.evaluate("async([f,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(w),b,o);return R.t||''}",[f,w,b,o])
+    F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';L=[N(F,w,'c3',{'large':60}) for w in('Bd5','Nd4','Nxe5','Nd4')]
+    ok('italienne : aucun gain inventé pour le bon coup',not any(re.search('avantage|tu gagnais',x.split('Avec le bon coup')[-1]) for x in L),L);ok('  la perte est dite','prend ton cavalier' in L[1] and 'Tu perds un cavalier' in L[2])
+    x=N('6k1/5ppp/8/3n4/8/8/3R1PPP/6K1 w - - 0 30','h3','Rxd5',{});ok('un vrai gain est toujours dit','tu gagnais un cavalier' in x,x)
+    x=N('r1bqkb1r/pp1np3/2p1p2p/3p4/3P2p1/2PBP3/PP1N2PP/R1BQK2R w KQkq - 0 11','Qxg4','Bg6+',{});ok('mat raté mais position gagnée : pas « ça ne suffit pas »','ne suffit pas' not in x and 'mater' in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

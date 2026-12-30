@@ -10,7 +10,7 @@ ok('cas B, 3.g4 et 3...d5','e4 e5 Ke2 Nf6 g4','d5',/pion en e4 est attaqué, et 
 ok('pièce en prise','e4 e5 Nf3 Nc6 Ng5','Qxg5',/tu perds ton cavalier/);
 ok('fourchette royale','4k3/8/8/8/1n6/8/6P1/R3K3 w - - 0 30|g3','Nc2+',/Fourchette après Nc2\+ : le cavalier attaque ton roi et ta tour/,300);
 ok('mat','f3 e5 g4','Qh4#',/te mate tout de suite avec Qh4#/,29999);
-ok('fou enfermé','e4 e5 Bb5 c6 Bf1 Nf6 g3 d5 d3','Bg4',/L'autre répond|enferme|attaqué/,90);
+ok('fou enfermé','e4 e5 Bb5 c6 Bf1 Nf6 g3 d5 d3','Bg4',/L'autre peut répondre|enferme|attaqué/,90);
 ok('pion donné devant le roi','r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7|g4','Bxg4',/pas (assez )?protégé|attaqué/);
 ok('roi exposé 2','r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7|g3','Bh3',/protégeait ton roi/);
 ok('retard','e4 e5 Qh5 Nc6 Bc4 Nf6 Qh4','d5',/cavaliers et fous n'ont pas encore bougé/);
@@ -35,5 +35,8 @@ V('mat en deux, pas tout de suite','rnbqkb1r/pppp1ppp/8/4P3/8/4n2P/PPPNPPP1/R1BQ
 V('le roi exposé est nommé','r1bqk2r/pppp1ppp/8/4n3/1b2n3/1B6/PPPP1PPP/RNBQ1RK1 w kq - 2 7|g4','h5',/protégeait ton roi/,790,'Qe2',{grave:1,l:750,pv:'h5 Qe2 d5 d4 hxg4'});
 V('le roi exposé, et des pions perdus','r1bqk2r/pppp1ppp/8/4n3/1b2n3/1B6/PPPP1PPP/RNBQ1RK1 w kq - 2 7|g4','Bc5',/protégeait ton roi, qui est maintenant exposé/,790,'Qe2',{grave:1,l:750,pv:'Bc5 Qe2 Bxf2+ Rxf2 Nxf2 Qxf2 d5'});
 V('échange de dames : pas « tu perds ta dame »','r3k2r/1pp1qp1p/p1p5/5bb1/7P/2p5/PPP1QPP1/R3KRN1 w Qkq - 0 14|Qxe7+','Bxe7',/gagner un fou/,250,'hxg5',{grave:1,l:350,pv:'Bxe7 bxc3 Bf6 Rd1 O-O',pv0:'hxg5 Qxe2+ Nxe2 cxb2 Rb1 O-O'});
+V('échange de tours à égalité : pas « ta tour, rien ne la défend »','4rk2/p5p1/2P2pq1/3p4/P2p2P1/3N1P2/R1PK4/4R3 w - - 0 1|Rxe8+','Qxe8',/^Après Qxe8, tu perds un pion\.$/,256,'c7',{grave:1,l:150,pv:'Qxe8 Kd1 Qxc6 Ra3 Kg8 Nc1 Qc5 Rd3 Qb4 Ne2'});
+V('fourchette que le moteur ne joue pas : pas dite','5k2/p1P3p1/5p2/3p4/P2p1NP1/5q2/R1P5/3K4 w - - 0 1|Ke1','Qg3+',/^(?!.*ourchette)/,554,'Ne2',{grave:1,l:554,pv:'Qg3+ Kd1 Qxg4+ Ne2 Ke8 Rb2 Kd7 Rb4 Kxc7 Rxd4'});
+V('échange de dames, suite du moteur sans gain net : pas « rien ne la défend »','r3k2r/1pp1qp1p/p1p5/5bb1/7P/2p5/PPP1QPP1/R3KRN1 w Qkq - 0 14|Qxe7+','Bxe7',/prendre le fou en g5/,250,'hxg5',{grave:1,l:350,pv:'Bxe7 bxc3 Bf6 Rd1 O-O',pv0:'hxg5'});
 V('promotion avec prise','4r1kr/1pp2pp1/2n1b3/7p/1q2PP2/2N1B3/Pp3QPN/R3K2R w KQ - 0 20|Kd2','bxa1=Q',/tu perds ta tour contre un pion/,900,'Rb1',{grave:1,l:600,pv:'bxa1=Q Rxa1 Bxc4'});
 process.exit(ko?1:0);
