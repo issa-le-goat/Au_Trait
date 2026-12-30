@@ -1,7 +1,7 @@
 /* ==== apres une partie de debutant : la lecon qui repond a l'erreur la plus couteuse ====
    Tout se lit dans les coups joues, sans moteur. Une seule lecon, celle du concept qui a manque.
    cpErr rend {k: lecon, f: position juste avant, m: coups a rejouer, d: ce qui s'est passe, n: numero du coup} ou null */
-const CPN={p:'un pion',n:'un cavalier',b:'un fou',r:'une tour',q:'une dame'},
+const CPN={p:'un pion',n:'un cavalier',b:'un fou',r:'une tour',q:'une dame',k:'son roi'},
 cpErr=(M,me,dep,quit)=>{const V=prVal,g=dep?new Chess(dep):new Chess(),H=[];for(const s of M){const f=g.fen(),m=g.move(s);if(!m)return null;H.push({f,m})}
  const F=g.fen(),num=i=>Math.floor(i/2)+1,ma=q=>PM[q],L=[],lui=me=='w'?'b':'w';
  /* pat alors que je gagnais */

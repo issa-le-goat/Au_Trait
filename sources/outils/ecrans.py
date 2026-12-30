@@ -783,5 +783,10 @@ def p420():
     x=g.evaluate("()=>X.ev('biCourt')({g:[{l:800,f:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',y:'Qg4',b:'Nf3',x:'d6'},{l:900,f:'rnbqkbnr/ppp2ppp/3p4/4p3/4P1Q1/8/PPPP1PPP/RNB1KBNR w KQkq - 0 3',y:'Qe6+',b:'Qd1',x:'Bxe6'}]})");ok('partie arrêtée tôt : la dame donnée et quoi retenir','dame' in x and 'À retenir' in x,x);g.close()
     g=ouvre(lvl=1,el=700);g.set_viewport_size({'width':320,'height':568});va(g,'p-598',1200);joue(g,'b4','a2');attend(g,'Il répond',15000);g.wait_for_timeout(1500);d=g.evaluate("()=>{const r=document.querySelector('#panel .bul').getBoundingClientRect(),c=document.querySelector('#ctl').getBoundingClientRect();return[r.bottom,c.top,c.bottom,innerHeight]}");ok('petit écran : toute l\'explication est visible',d[0]<=d[3] and (d[0]<=d[1] or d[2]<=d[0]),d);g.close()
 
+@point(421)
+def p421():
+    g=ouvre(lvl=0,el=400);x=g.evaluate("()=>{const c=new X.Chess();'e4 e5 Bc4 Nc6 Bxf7+ Kxf7 Nf3 Nf6 O-O d6'.split(' ').forEach(m=>c.move(m));return X.ev('cpErr')(c.history(),'w').d}");ok('le roi qui reprend est nommé','son roi a repris ton fou' in x and 'undefined' not in x,x)
+    g.evaluate("()=>{X.P.rv={b:'pepin',p:1,r:'w',j:0,d:Date.now(),t:Date.now()};X.P.pg={n:1};X.save()}");va(g,'jouer',900);t=g.locator('#list').inner_text();ok('Pépin battu avec aides : on ne saute pas à un autre','Trouver un adversaire' not in t and 'Pépin' in t,t[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

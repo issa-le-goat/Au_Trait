@@ -86,7 +86,7 @@ r("if(!$('#play').hidden||rythme()","if(!$('#play').hidden||!isMain()||rythme()"
 # deux defaites : la revanche reste possible ; la fleche en haut suffit pour partir
 r("['Terminer',()=>{n('terminer');go('jouer')}]]}","['Revanche',()=>{n('revanche');if(x){xNeuf(b.id);if(location.hash=='#express-duel'){T++;playX()}else go('express-duel')}else{P.game={b:b.id,me,m:[]};save();T++;playB()}}]]}")
 # Jouer : le meme prochain adversaire qu'a l'accueil, en premier
-r("const jeuCarte=()=>`","const jeuCarte=()=>{const R=rvO();if(R&&R.b)return`<div id=\"jt\"><div class=\"jtc\">${face(R.b)}<div><h3>${esc(R.b.n)}</h3><small>${R.s}</small><p>${R.s=='Revanche'?'Vous avez un compte à régler.':'Tu as battu le précédent. Voici le suivant.'}</p><button class=\"act\" data-bot=\"${R.b.id}\">Jouer</button></div></div></div>`;return`")
+r("const jeuCarte=()=>`","const jeuCarte=()=>{const R=rvO();/* le premier bot, battu avec des pieces en moins : la suite est la carte de Pepin, pas un autre */if(R&&!R.b&&R.s=='La suite')return'';if(R&&R.b)return`<div id=\"jt\"><div class=\"jtc\">${face(R.b)}<div><h3>${esc(R.b.n)}</h3><small>${R.s}</small><p>${R.s=='Revanche'?'Vous avez un compte à régler.':'Tu as battu le précédent. Voici le suivant.'}</p><button class=\"act\" data-bot=\"${R.b.id}\">Jouer</button></div></div></div>`;return`")
 r("<p class=\"foot\">${jeuTxt()}</p></div>`;\nfunction jeuBind","<p class=\"foot\">${jeuTxt()}</p></div>`};\nfunction jeuBind")
 r("${f?'':P.lvl===0||P.pg&&P.pg.g?`<button class=\"xca\" data-go=\"premiere\">","${!f&&(rvO()||{}).b?jeuCarte():''}${f?'':P.lvl===0||P.pg&&P.pg.g?`<button class=\"xca\" data-go=\"premiere\">")
 r("${f?'':jeuCarte()}","${f||(rvO()||{}).b?'':jeuCarte()}")
