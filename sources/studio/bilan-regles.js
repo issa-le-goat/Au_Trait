@@ -21,7 +21,7 @@ function biPhrase(E,me,r,fin,fort,bas,basA,nom,fr,piece,hab){const v=me=='w'?1:-
  const S=E.map(x=>x.s*v),a=Math.max(...S),b=Math.min(...S),ap=hab?` Ce que cette partie apprend : ${hab}`:'';
  /* le pat : le mot, ce qu'il veut dire, et quoi faire la prochaine fois */
  if(E[L].f&&typeof Chess!='undefined'&&new Chess(E[L].f).in_stalemate())return der.c==me&&S[L-1]>=300?`Après ${fr(der.m)}, son roi n'est pas en échec mais il n'a plus aucun coup : c'est un pat, donc partie nulle. Quand tu gagnes, laisse-lui toujours une case, ou donne échec.`:`Pat : celui qui doit jouer n'a plus aucun coup, et son roi n'est pas en échec. La partie est nulle.${S[L-1]<=-300?' Tu étais perdu, tu as sauvé la partie.':''}`;
- const dv=S[L]||S[L-1];if(dv>=300)return`Tu gagnais encore quand la partie s'est arrêtée à égalité. La prochaine fois, continue : cherche l'échec et mat ou une dame de plus.${ap}`;
+ const dv=S[L]||S[L-1];if(dv>=300)return`Tu gagnais encore quand la partie s'est arrêtée à égalité. La prochaine fois, continue : cherche le mat, ou une dame de plus.${ap}`;
  if(a>=300)return`Tu étais devant au coup ${biN(S.indexOf(a))}, puis la partie s'est équilibrée.${ap}`;if(b<=-300)return`Tu étais en difficulté au coup ${biN(S.indexOf(b))}, et tu as tenu la nulle.`;return a<200&&b>-200?'Personne n\'a pris l\'avantage : partie très équilibrée.':'Une partie disputée, qui finit à égalité.'}
 /* trois moments au plus. Apres une defaite : une seule erreur */
 function biMoments(E,me,r,fort,bas,basA){const v=me=='w'?1:-1,o=[],pris=k=>o.some(x=>Math.abs(x.k-k)<1);if(fort)o.push({k:fort.k,t:fort.beau?'beau':'meilleur'});const t=r=='l'?bas:[bas,basA].filter(Boolean).sort((a,b)=>b.l-a.l)[0];if(t&&!pris(t.i))o.push({k:t.i,t:'tournant'});

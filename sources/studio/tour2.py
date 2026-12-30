@@ -42,7 +42,7 @@ r("const l=Math.min(3e3,av)-Math.max(-3e3,ap);if(!r||l>r.l)r={...x,l,k,x:y.b}}",
 # le coffret s'ouvre sur un onglet, jamais sur un bilan ou une liste d'exercices
 r("A.ult=0;const u=A.ul,l=lvOf(P.xp);","A.ult=0;if(!isMain())return;const u=A.ul,l=lvOf(P.xp);")
 # « ton coup tient » : rien a feliciter dans une position deja perdue
-r("pr<50&&c0.s+ck.s<50)","pr<50&&c0.s+ck.s<50&&ck.s<400)")
+r("pr<50&&c0.s+ck.s<50)","pr<65&&c0.s+ck.s<65&&ck.s<400)")
 # sa reponse : une reprise se dit « il reprend », et la phrase suit le coup vraiment joue
 r("cj.dit=cs.replace(/<[^>]*>/g,'')}","cj.dit=cs.replace(/<[^>]*>/g,'')}czR=cz&&cz.t?{x:new Chess(f).move({...ck.m,promotion:ck.m.promotion||'q'}),f0,san:ls.san,ap:ck.s,l:loss,k:cz.k,s:cz.s,t:cz.t}:null;")
 r("const go2=()=>{const fb=g.fen();ls=g.move(mv);his=`<p class=\"say o\"><b>${fr(ls.san)}</b> ${expl(fb,ls,false)}</p>`+his0;","const go2=()=>{const fb=g.fen(),av=ls;ls=g.move(mv);let hx=expl(fb,ls,false);if(av&&av.captured&&av.to==ls.to&&ls.captured)hx=hx.replace(/^Il prend (.*?) en ([a-h][1-8])(?:, que rien ne protégeait| : c'est un échange à valeur égale)?\\./,'Il reprend $1 en $2.');his=`<p class=\"say o\"><b>${fr(ls.san)}</b> ${hx}</p>`+his0;if(czR&&czR.x&&czR.x.san!=ls.san){let n='';if(ls.captured){const z=cause(czR.f0,czR.san,ls,czR.ap,'',{grave:1,l:czR.l});if(/^(prise|menace|perte|piege|double|fourchette|mat)$/.test(z.k))n=z.t}n=n||csAutre(czR.t,fr(czR.x.san));cn=cn.split(czR.t).join(n);note=note.split(czR.t).join(n);if(cj)cj.dit=n.replace(/<[^>]*>/g,'')}czR=null;")
