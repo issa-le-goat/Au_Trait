@@ -24,7 +24,8 @@ def joue(g,a,b):
         c,l=ord(k[0])-97,int(k[1])-1;g.mouse.click(x['x']+((7-c if f else c)+.5)*q,x['y']+((l if f else 7-l)+.5)*q);g.wait_for_timeout(120)
 def tape(g,k):
     x=g.locator('#board').bounding_box();q=x['width']/8;f=g.evaluate('X.B.flip');c,l=ord(k[0])-97,int(k[1])-1;g.mouse.click(x['x']+((7-c if f else c)+.5)*q,x['y']+((l if f else 7-l)+.5)*q);g.wait_for_timeout(120)
-def partie(g,b,m,**k):
+def partie(g,b,m,G=None,**k):
+    if G is not None:k['g']=G
     g.evaluate("([b,m,k])=>{X.P.game={b,me:'w',m,...k};X.save();location.hash='jouer'}",[b,m,k]);g.wait_for_timeout(300);va(g,'partie',1500)
 def attend(g,re_,t=15000):
     try:g.wait_for_function("r=>new RegExp(r,'i').test(document.querySelector('#panel').innerText)",arg=re_,timeout=t)
@@ -814,6 +815,88 @@ def p424():
     x=N('r2qk2r/ppp2ppp/8/8/8/8/PPPB1PPP/R2QK2R b KQkq - 0 10','Qxd2+','O-O');ok('  dame contre fou : la perte est dite','perds une dame' in x or 'prend ta dame' in x,x)
     x=N('r3k2r/pppq1ppp/8/8/8/8/PPPQ1PPP/R3K2R b KQkq - 0 10','Qxd2+','Qe6+');ok('  échange de dames : dit comme un échange','échangé vos dames' in x or x=='EGAL',x)
     x=g.evaluate("()=>{const p=X.ev('pqBot')({f:'r1b1kbnr/pp3ppp/1qn1p3/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R w KQkq - 0 6',san:'Ng5',pv:['a6'],pv0:['Nb5','cxd4','Nc7+','Kd8','Nxa8'],z:{k:'rate',t:'x'},dit:''});return JSON.stringify([p.mv.map(m=>m[0]),p.sc.map(s=>s.x)])}");ok('Pourquoi ? : l\'occasion manquée est jouée','Nxa8' in x and 'occasion' in x and 'undefined' not in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+def lien(g,sel):
+    g.evaluate("()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'clipboard',{value:{writeText:async u=>{window.LIEN=u}},configurable:true});window.LIEN=''}")
+    g.locator(sel).click();g.wait_for_timeout(500);u=g.evaluate('LIEN');return u[u.index('#')+1:] if '#' in u else ''
+TX=lambda g,s='#list':re.sub(r'\s+',' ',g.locator(s).inner_text())
+OKPB="()=>{const p=X.ev('PUZZLES').find(p=>'p-'+p.i==location.hash.slice(1));return p}"
+
+@point(425)
+def p425():
+    """le bot suivant, la premiere victoire, la lecon rappelee, les pieces donnees"""
+    g=ouvre();partie(g,'pepin','e4 e5 Bc4 Nc6 Qh5 a6'.split());joue(g,'h5','f7');t=attend(g,'Gagné');ok('victoire : Roque provoque','Roque t\'attend' in t and 'échauffement' in t,t[:200])
+    ok('  succès de la première victoire',g.evaluate("X.ev('suEtat')('victoire')[0]")==1 and g.evaluate("X.P.su&&X.P.su.victoire!==undefined"),g.evaluate("JSON.stringify(X.P.su||0)"))
+    g.wait_for_timeout(5000)
+    for _ in range(4):
+        if not g.locator('#sua').count():break
+        print('    ',TX(g,'#sua')[:80]);g.locator('#sua button').last.click();g.wait_for_timeout(1500)
+    g.evaluate("location.hash='jouer'");g.wait_for_timeout(300);g.evaluate("()=>{X.P.bw={};X.P.game={b:'pepin',me:'w',m:'e4 e5 Bc4 Nc6 Qh5 a6'.split(' ')};X.save();location.hash='partie'}");g.wait_for_timeout(1500);joue(g,'h5','f7');attend(g,'Gagné');g.wait_for_timeout(800);B=g.locator('#ctl button').all_inner_texts();ok('  le bouton porte son nom','Contre Roque' in B or 'Trouve mieux' in B,B)
+    while g.locator('#sua').count():g.locator('#sua button').last.click();g.wait_for_timeout(1500)
+    g.locator('#ajn').click();g.wait_for_timeout(700);ok('  la partie contre Roque démarre',g.evaluate("X.P.game.b")=='roque' and g.evaluate("X.P.game.m.length")<2);ok('  sans erreur',not g.er,g.er[:1])
+    va(g,'jouer');ok('échelle : Pépin coché, Roque ensuite',g.locator('.aje .ok').count()==1 and 'Roque' in g.locator('.aje .nx').inner_text(),TX(g,'.aje'));g.close()
+    g=ouvre(bw={'pepin':1});ok('déjà une victoire : succès donné en silence',g.evaluate("X.P.su===undefined||X.P.su.victoire===''"));g.close()
+    g=ouvre(lc={'t':'Avant de bouger ta dame, vérifie.','b':'roque','j':'2026-12-30'});partie(g,'dia',[]);t=TX(g,'#panel');ok('la leçon est rappelée au début','La dernière fois : avant de bouger ta dame' in t,t[:150]);joue(g,'e2','e4');g.wait_for_timeout(3500);ok('  puis elle disparaît','La dernière fois' not in TX(g,'#panel'));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();M='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5 Bb6 Qa3 Nc2+ Ke2 Nxa3 Nxa3 e4 Nd4 Bg4+'.split();G=[{'l':900,'f':'r1bqk2r/ppp2ppp/5n2/2bP4/2Bn4/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 8','y':'Qa4+','b':'cxd4','x':'Bd7','n':12,'t':2,'d':1}]
+    partie(g,'roque',M,G=G,tp=[[8,9],[10,12],[12,2],[14,11],[16,10],[18,9]]);g.locator('#ctl button',has_text='Abandonner').click();g.wait_for_timeout(200);g.locator('#ctl button',has_text='Sûr').click();t=attend(g,'Pièces données',40000);ok('bilan : trop vite, avec les temps','Tu as joué trop vite : ta grosse faute en 2 s, tes autres coups en 10 s' in t,t[-420:]);ok('  pièces données comptées','Pièces données : 1.' in t and g.evaluate("X.P.pz.length")==1);ok('  la leçon est gardée',bool(g.evaluate("X.P.lc&&X.P.lc.t")),g.evaluate("X.P.lc"));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(426)
+def p426():
+    """sa menace, les cinquante coups, une position a moi, prouve-le"""
+    g=ouvre();m=g.evaluate("()=>[['mat','rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 1'],['mat','r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3'],['prise','r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 1'],['fourchette','r3k2r/ppp2ppp/8/3N4/8/8/PPP2PPP/4K3 b - - 0 1'],['','rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1']].map(([k,f])=>{const m=X.ev('ajMenace')(f);return[k,m&&m.k,m&&m.t,m&&m.a]})")
+    ok('mat du berger annoncé',m[1][1]=='mat' and 'Dxf7' in m[1][2],m[1]);ok('fourchette annoncée',m[3][1]=='fourchette' and 'Cxc7' in m[3][2],m[3]);ok('au départ, rien',m[4][1] is None,m[4])
+    partie(g,'roque','e4 e5 Nf3 Nc6 Bc4 Nd4 a3 Nxf3+ Qxf3 Qh4'.split());b=g.locator('#mna');ok('bouton de menace',b.count()==1);b.click();g.wait_for_timeout(200);t1=TX(g,'#mna');b.click();g.wait_for_timeout(200);t2=TX(g,'#mna');ok('  premier appui : où regarder ; second : la réponse',('Regarde' in t1 and 'menace' in t2 or 'peut prendre' in t2) or 'Rien de direct' in t1,[t1,t2]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    F=lambda x:g.evaluate("x=>X.ev('ajFen')(x)",x)
+    g=ouvre();ok('position : deux rois, camp en échec, texte faux',F('8/8/8/8/8/8/8/K7 w')[0] is None and 'échec' in F('4k3/8/8/8/8/8/8/K3R3 w - - 0 1')[1] and F('bonjour')[0] is None and F('4k3/8/8/8/8/8/P7/4K3 w KQkq - 0 1')[0]=='4k3/8/8/8/8/8/P7/4K3 w - - 0 1',F('4k3/8/8/8/8/8/8/K3R3 w - - 0 1'))
+    va(g,'poser');g.locator('#ctl button',has_text='Coller').click();g.locator('#pof').fill('4k3/8/8/8/8/8/P7/4K3 b - - 60 80');g.locator('#ctl .pri').click();g.wait_for_timeout(300);g.locator('#pom [data-c=b]').click();g.locator('#pob').select_option('roque');g.locator('#ctl .pri').click();g.wait_for_timeout(900);t=TX(g,'#panel');ok('je commence avec les noirs, et le compteur est là','30 sur 50' in t,t[:200])
+    joue(g,'e8','e7');g.wait_for_timeout(5000);n=g.evaluate("X.P.game.m.length");ok('  le bot répond',n==2,n);g.evaluate("location.hash='jouer'");g.wait_for_timeout(500);va(g,'partie',900);ok('  la partie reprend après un détour',g.evaluate("X.P.game.m.length")==2 and g.evaluate("X.B.g.get('e7')&&X.B.g.get('e7').type")=='k');ok('  rechargée, la sauvegarde est valide',bool(g.evaluate("()=>{const R=JSON.parse(JSON.stringify(X.P));X.ev('propre')(R);return R.game&&R.game.f0}")))
+    g.locator('#ctl button',has_text='Reprendre').click();g.wait_for_timeout(500);ok('  reprendre rend mon coup',g.evaluate("X.P.game.m.length")==0);g.locator('#ctl button',has_text='Abandonner').click();g.wait_for_timeout(200);g.locator('#ctl button',has_text='Sûr').click();g.wait_for_timeout(1500);B=g.locator('#ctl button').all_inner_texts();ok('  à la fin : rejouer ou autre position',B==['Terminer','Autre position','Rejouer'],B);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre();g.evaluate("()=>{X.P.game={b:'roque',me:'w',m:['e4','e5','Nf3','Nc6']};X.save();X.ev('ajJoue')('8/8/8/8/4k3/8/3QK3/8 w - - 0 1','w','stockfish',{pr:1})}");g.wait_for_timeout(900);ok('prouve-le : consigne et partie d\'avant gardée','Prouve-le' in TX(g,'#panel') and 'mise de côté' in TX(g,'body'),TX(g,'#panel')[:120]);g.get_by_text('Annuler').last.click();g.wait_for_timeout(700);ok('  elle revient',g.evaluate("X.P.game.b")=='roque' and g.evaluate("X.P.game.m.length")==4);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(427)
+def p427():
+    """la course par lien"""
+    g=ouvre();g.wait_for_function("X.ev('ready')");L=g.evaluate("()=>{const s=()=>X.ev('coSuite')('abc123',400,X.ev('PUZZLES').filter(X.ev('coBon')));const a=s(),b=s();return[[0,1,2,3,4,5].map(i=>a(i).k),[0,1,2,3,4,5].map(i=>b(i).k)]}");ok('même graine, mêmes problèmes',L[0]==L[1] and len(set(L[0]))==6,L[0])
+    u=g.evaluate("()=>X.ev('coLien')(['abc123','s',4,400],'Lea')");u=u[u.index('#')+1:];va(g,u);t=TX(g);ok('le défi annonce le score','Lea a fait 4' in t,t[:160]);g.locator('#cob1').click();g.wait_for_timeout(1500)
+    k=lambda:g.evaluate("()=>{const f=X.B.g.fen().split(' ')[0];const p=X.ev('PUZZLES').find(p=>p.k&&p.start&&p.start.split(' ')[0]==f);return p&&p.k}");k1=k();ok('  mêmes problèmes que lui',k1==L[0][0],[k1,L[0][0]])
+    for _ in range(3):
+        p=g.evaluate("()=>{const c=X.B.g,f=c.fen().split(' ')[0],p=X.ev('PUZZLES').find(p=>p.start&&p.start.split(' ')[0]==f),b=X.ev('mk')(new X.Chess(p.start),p.mv[0][0]);const s=c.moves({verbose:true}).find(m=>m.san!=b.san&&!/[#=]/.test(m.san)&&m.piece!='k'&&!(p.alt||[]).includes(m.san));return[s.from,s.to]}");joue(g,*p);g.wait_for_timeout(1600)
+        if g.locator('#ctl .pri').count():g.locator('#ctl .pri').click();g.wait_for_timeout(900)
+    g.wait_for_timeout(800);t=TX(g);ok('  la fin compare','garde la main' in t or 'Tu bats' in t or 'Égalité' in t,t[:200]);ok('  un seul essai compte',g.evaluate("X.P.co.df[0][0]")=='abc123',g.evaluate("X.P.co"));va(g,'jour');va(g,u);ok('  le lien rouvert compare, sans rejouer',g.locator('#cob1').count()==0 and 'contre' in TX(g),TX(g)[:120]);ok('  sauvegarde valide',bool(g.evaluate("()=>{const R=JSON.parse(JSON.stringify(X.P));X.ev('propre')(R);return R.co&&R.co.df}")));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre()
+    for h in('bats-xx','coup-eyJ2IjoxfQ','faire-eyJ2IjoxfQ','note-zzzz','bilan-eyJ2IjoxfQ','pote-zz','devoir-zz'):
+        va(g,h,400);ok('lien abîmé : '+h,not g.er and len(TX(g,'body'))>40,g.er[:1])
+    g.close()
+
+@point(428)
+def p428():
+    """un coup par lien, entre deux telephones ; a deux sur le meme"""
+    a=ouvre();b=ouvre();va(a,'pote');a.locator('#pon').click();a.wait_for_timeout(700);joue(a,'e2','e4');a.wait_for_timeout(300);a.locator('#ajn1').fill('Tom');u=lien(a,'#ctl .pri');ok('le lien est fait',u.startswith('coup-'),u[:20]);t=TX(a,'#panel');ok('  j\'attends sa réponse','C\'est à lui' in t,t[:120])
+    va(b,u,900);t=TX(b,'#panel');ok('il reçoit la partie, avec les noirs','Tom a joué e4' in t and b.evaluate('X.B.flip'),t[:120]);joue(b,'e7','e5');b.wait_for_timeout(300);u2=lien(b,'#ctl .pri');va(a,u2,900);t=TX(a,'#panel');ok('sa réponse arrive dans ma partie','a joué e5' in t and len(a.evaluate("Object.keys(X.P.pot)"))==1,t[:120])
+    joue(a,'g1','f3');a.wait_for_timeout(200);a.locator('#ctl button',has_text='Changer').click();a.wait_for_timeout(200);joue(a,'f1','c4');a.wait_for_timeout(200);lien(a,'#ctl .pri');ok('  on peut changer avant d\'envoyer',list(a.evaluate("X.P.pot").values())[0]['m']=='e4 e5 Bc4');va(a,'jour');va(a,u2,700);ok('  un vieux lien ne fait pas reculer la partie',list(a.evaluate("X.P.pot").values())[0]['m']=='e4 e5 Bc4')
+    i=list(a.evaluate("X.P.pot"))[0];x=a.evaluate("i=>X.ev('ajU')('coup',{v:1,i,m:'d4 d5'})",i);va(a,x[x.index('#')+1:],700);ok('  un lien qui ne suit pas : on choisit','ne suit pas' in TX(a),TX(a)[:120]);ok('  sauvegarde valide',a.evaluate("()=>{const R=JSON.parse(JSON.stringify(X.P));X.ev('propre')(R);return Object.keys(R.pot||{}).length}")==1);ok('  sans erreur',not a.er and not b.er,(a.er+b.er)[:1]);b.close();a.close()
+    g=ouvre();va(g,'duo');joue(g,'f2','f3');g.wait_for_timeout(200);joue(g,'e7','e5');g.wait_for_timeout(200);va(g,'jour');va(g,'duo');ok('à deux : la partie reste là',g.evaluate("X.P.duo.m.join(' ')")=='f3 e5');joue(g,'g2','g4');g.wait_for_timeout(200);joue(g,'d8','h4');g.wait_for_timeout(300);t=TX(g,'#panel');ok('  mat, les noirs gagnent','Les noirs gagnent' in t,t);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(429)
+def p429():
+    """le devoir : le coach envoie, l'eleve repond, le score revient ; et le bilan de la semaine"""
+    c=ouvre();c.wait_for_function("X.ev('ready')");va(c,'devoirs');c.locator('#dvg').click();c.wait_for_timeout(900);u=c.evaluate('location.hash')[8:];D=c.evaluate("X.P.dv")[u];ok('dix positions préparées',len(D['l'])==10 and len(set(D['l']))==10,D['t'])
+    va(c,'devoirs');c.locator('#dvs [data-s=p]').click();c.locator('#dvx').fill('6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1 ; Te8\n6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1');c.locator('#dvg').click();c.wait_for_timeout(4000);h=c.evaluate('location.hash')[1:];ok('mes positions, bon coup donné ou cherché',h.startswith('devoir-') and [x[1] for x in c.evaluate("X.P.dv")[h[7:]]['l']]==['Re8#','Rd8#'],TX(c)[:200]);l=lien(c,'#dvl')
+    e=ouvre();e.wait_for_function("X.ev('ready')");va(e,l,900);ok('l\'élève voit le devoir','2 positions' in TX(e),TX(e)[:120]);e.locator('#dvd').click();e.wait_for_timeout(800);joue(e,'e1','e8');e.wait_for_timeout(900);ok('  bon coup',e.evaluate("Object.values(X.P.dve)[0].r")==[1],TX(e,'#panel'));e.locator('#ctl .pri').click();e.wait_for_timeout(700);joue(e,'g1','f1');e.wait_for_timeout(900);ok('  mauvais coup : compté raté',e.evaluate("Object.values(X.P.dve)[0].r")==[1,0],TX(e,'#panel'))
+    va(e,'jour');va(e,l,900);ok('  à la fin, le score','1 sur 2' in TX(e),TX(e)[:120]);e.locator('#ajn1').fill('Lea');n=lien(e,'#dvr');va(c,n,900);t=TX(c);ok('le coach reçoit le score','Lea : 1 sur 2' in t and 'Position 2' in t,t[:200]);va(c,'jour');va(c,n,600);ok('  rangé une seule fois',len(c.evaluate("X.P.dv")[h[7:]]['res'])==1);ok('  sauvegardes valides',c.evaluate("()=>{const R=JSON.parse(JSON.stringify(X.P));X.ev('propre')(R);return Object.keys(R.dv||{}).length}")==2 and bool(e.evaluate("()=>{const R=JSON.parse(JSON.stringify(X.P));X.ev('propre')(R);return R.dve}")));ok('  sans erreur',not c.er and not e.er,(c.er+e.er)[:1]);e.close()
+    c.evaluate("()=>{const j=X.ev('jJour')();X.P.pz=[[j,'roque',2],[j,'dia',1]];X.save();for(let i=0;i<3;i++)X.ev('journal')('partie_finie',{resultat:'gagne'})}");va(c,'bilan',800);t=TX(c);ok('bilan de la semaine','1,5 par partie' in t and '3 gagnées' in t,t[:300]);k=lien(c,'#bils');va(c,k,700);ok('  le lien montre les mêmes chiffres','1,5 par partie' in TX(c) and 'Sa semaine' in TX(c),TX(c)[:200]);ok('  sans erreur',not c.er,c.er[:1]);c.close()
+
+@point(430)
+def p430():
+    """une seule partie collee ; occasions manquees ; mais il y a mieux"""
+    g=ouvre();N=lambda t:g.evaluate("t=>X.ev('ajPgn')(t)",t);x=N('[White "A"]\n[Black "B"]\n[Result "0-1"]\n\n1. e4 {bien} e5 2. Nf3 (2. f4 exf4 (2... d5)) 2... Nc6 3. Bc4! $1 Bc5 4. O-O Nf6 5. d3 d6 0-1');ok('PGN avec commentaires et variantes',x[0] and x[0]['m']=='e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6' and x[0]['r']=='0-1' and x[0]['b']=='B',x);x=N('1. e4 e5 2. Cf3 Cc6 3. Fc4 Fc5 4. 0-0 Cf6 5. d3 d6');ok('  notation française',bool(x[0]),x);ok('  texte faux : dit où',"coup 3" in N('1. e4 e5 2. Nf3 Nc6 3. Qh8 a6')[1] and 'Je ne trouve pas' in N('salut')[1])
+    va(g,'importer');g.locator('#pgn').fill('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6 6. Nxe5 dxe5 7. a3 O-O 8. Qg4 Nxg4 0-1');g.locator('#pga').click()
+    try:g.locator('text=Partie lue').wait_for(timeout=40000)
+    except Exception:pass
+    t=TX(g);ok('partie analysée sans pseudo','Partie lue : ' in t and 'à rejouer' in t,t[:120]);g.locator('#ip .act').first.click();g.wait_for_timeout(1200);ok('  mes erreurs se rejouent',g.evaluate('location.hash').startswith('#derniere') and len(TX(g,'body'))>60,g.evaluate('location.hash'));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    E=[{'f':'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1','y':'a3','b':'Qxf7#','x':'d6','c':'Occasion manquée','o':'Roque','i':'abc12345'},{'f':'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1','y':'a3','b':'Qxf7#','x':'d6','c':'Mat non vu','o':'Roque','i':'abc12346'}]
+    g=ouvre(err=E);va(g,'reviser');g.locator('#ajoc').click();g.wait_for_timeout(900);ok('occasions manquées : seulement elles',g.evaluate("X.A.rvn")==1 and 'abc12345' in g.evaluate('location.hash'),g.evaluate('location.hash'));ok('  sans erreur',not g.er,g.er[:1])
+    m=g.evaluate("()=>{const f='r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1',j=new X.Chess(f).move('Nh3');return[X.ev('ajMieux')(f,j,'Nc3',10),X.ev('ajMieux')(f,j,'Nc3',80),X.ev('ajMieux')(f,j,'Nh3',80)]}");ok('bon, mais il y a mieux','se valent' in m[0] and 'encore mieux' in m[1] and m[2]=='',m);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
