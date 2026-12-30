@@ -2,7 +2,7 @@
 const fs=require('fs'),h=fs.readFileSync('studio/app.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('chess.js')),k=require('../../stockfish.asm.js')();
 const L=(a,b)=>{const i=h.indexOf(a);if(i<0)throw a;return h.slice(i,h.indexOf(b,i)+b.length)},hook={f:()=>{}};k.onmessage=m=>hook.f(String(m&&m.data!=null?m.data:m));
 const sfLoad=async()=>({post:c=>k.postMessage(c),hook:f=>hook.f=f});
-const{coJuge,coPerte,QL,biBON}=eval('(()=>{'+L('const biB=','biOUV=10;')+L('const QL=','\n')+L('let sfQ=','return a<=-700&&d<170?0:d};')+';return{coJuge,coPerte,QL,biBON}})()');
+const{coJuge,coPerte,QL,biBON}=eval('(()=>{'+L('const biB=','biOUV=10;')+L('const QL=','\n')+L('let sfQ=','Math.min(d,90):d};')+';return{coJuge,coPerte,QL,biBON}})()');
 /* les regles du materiel, dont le bilan a besoin */
 const REG="const F='abcdefgh';const fr=x=>x;"+L('const xy=','\n')+L('const PN={','k:100};')+L('function hits(','return o}')+L('const ALL=','\n')+L('const by=','\n')+L('/* ==== ce qu\'un coup perd','/*FIN*/');
 let ko=0;const ok=(n,c,x='')=>{if(!c)ko++;console.log(c?'OK  ':'RATE',n,x)};

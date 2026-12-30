@@ -694,5 +694,24 @@ def p410():
     E=[{'c':'w','m':'a','s':0},{'c':'b','m':'b','s':20},{'c':'w','m':'c','s':500},{'c':'b','m':'d','s':480},{'c':'w','m':'e','s':900},{'c':'b','m':'f','s':900}]
     g=ouvre();x=g.evaluate("E=>X.ev('biPhrase')(E,'w','w','abandon',null,null,{i:3},'Roque',x=>x,x=>x,'')",E);ok("bilan : l'avantage date du bon coup",'au coup 1 ' in x,x);g.close()
 
+@point(411)
+def p411():
+    g=ouvre(lvl=1,el=1000,cch='t',qm=0);g.wait_for_timeout(800);N=lambda f,w,b,o:g.evaluate("async([f,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(w),b,o);return R.egal?'EGAL':R.t||''}",[f,w,b,o]);E=lambda f,a,b,m:g.evaluate("([f,a,b,m])=>X.ev('expl')(f,{from:a,to:b},m)",[f,a,b,m])
+    F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';o={'large':60,'ouv':1};L=[N(F,w,'c3',o) for w in('d3','h3','Nc3','Qe2','d3')];ok('italienne : les coups jouables sont acceptés',all(x=='EGAL' for x in L),L)
+    L=[N(F,w,'c3',o) for w in('Ng5','Nxe5','Bxf7+')];ok('  les vraies gaffes, non',all(x!='EGAL' and 'cavalier' in x or 'fou' in x for x in L),L)
+    x=N('r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5','Nc3','Be3',o);ok('écossaise : reprendre avec la dame la perd, dit','Si tu reprends avec ta dame, il la prend à son tour' in x,x)
+    x=N('r1r4k/4q1p1/n3p2p/1pppP2P/2nP1N2/P2R2P1/2Q2P2/R5K1 w - - 0 32','dxc5','Ng6+',{});ok('fourchette évitée par le roi : dit','évite ta fourchette' in x or 'Kg8' not in x and 'Rg8' not in x,x)
+    x=E('2kr3r/pp3p1p/2n1b3/2bp4/4P3/2N5/PPP2qPP/1K1R1BNR b - - 0 12','d5','e4',False);ok('reprendre fait mater : pas « valeur égale »','te mater' in x and 'valeur égale' not in x,x)
+    x=g.evaluate("X.ev('csAutre')('<b>fxe6</b>, et tu perds ta dame.','fxe6')+' / '+X.ev('csAutre')('Après <b>c6</b>, tu perds un pion.','c6')");ok('coup prévu mais pas joué : la phrase le dit',x=="Il pouvait jouer <b>fxe6</b> : tu perds ta dame. / S'il joue <b>c6</b>, tu perds un pion.",x)
+    W=[60,130,-660,-640,-750,-750,-970,-970];x=g.evaluate("W=>{const E=W.map((s,i)=>({s,c:i%2?'b':'w',b:'a',m:'b',i}));return X.ev('bascule')(E,'b')&&0||X.ev('bascule')([{s:130,c:'w',b:'a',m:'b',i:0},{s:-660,c:'b',b:'a',m:'a',i:1},{s:-640,c:'w',b:'a',m:'b',i:2},{s:-1900,c:'b',b:'a',m:'a',i:3}],'w').i}",W);ok('tournant : la première grosse gaffe, pas une perte de plus',x==0,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre(lvl=1,el=1000,cch='t',qm=0);partie(g,'kavi','e4 c6 c3 d5 e5 Qb6 d4 Bd7'.split(' '));joue(g,'f1','b5')
+    try:g.wait_for_function("X.P.game.m.length>9",timeout=15000)
+    except Exception:pass
+    g.wait_for_timeout(800);x=re.sub(r'\s+',' ',g.locator('#panel').inner_text());m=g.evaluate("X.P.game.m[9]");ok('fou donné : la phrase suit le coup joué ('+m+')','tu perds ton fou' in x and ('Il pouvait jouer' in x or ('cxb5' in x)==(m=='cxb5')),x[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(412)
+def p412():
+    g=ouvre(lvl=1);g.wait_for_timeout(1500);x=g.evaluate("""()=>{const z=X.ev('MEN').filter(x=>x[1]=='r1bqkb1r/1p1p1ppp/p1n1p3/6B1/2BQP3/2N5/PPP2PPP/R3K2R w KQkq - 4 9')[0];return z&&X.ev('mnTxt')(z)}""");ok('deux menaces : les deux sont dites',x and 'fou g5' in x and 'aussi de prendre ta dame d4' in x,x);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

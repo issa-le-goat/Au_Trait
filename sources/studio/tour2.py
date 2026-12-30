@@ -37,6 +37,18 @@ r("mode:'express'});P.rv=0;","mode:'express'});if(!debutant())P.rv=0;")
 r("if(d&&L.includes('d'))return`Attention,","const[pv,ps]=d&&L.includes('d')?csPrend(g,g.turn()):[0];if(pv&&pv>=prVal[D[d]])return`Tu peux prendre ${PN[g.get(ps).type]} en ${ps}, et tu y gagnes.`;if(d&&L.includes('d'))return`Attention,")
 # le bilan : l'avantage date du premier coup adverse a partir duquel je l'ai garde, pas de sa plus grosse erreur
 r("if(basA&&biTient(E,basA.i+1,v,100))return`L'erreur de ${nom} au coup ${biN(basA.i)} t'a","let k0=L;while(k0>0&&E[k0-1].s*v>=100)k0--;if(basA&&k0>0&&k0<L&&E[k0-1].c!=me&&biB(E[k0].s*v)-biB(E[k0-1].s*v)>=80&&biTient(E,basA.i+1,v,100))return`L'erreur de ${nom} au coup ${biN(k0-1)} t'a")
+# le tournant d'une partie : ce qui change le plus les chances de gagner, pas une piece de plus dans une partie deja perdue
+r("const l=Math.min(3e3,av)-Math.max(-3e3,ap);if(!r||l>r.l)r={...x,l,k,x:y.b}}","const l=Math.min(3e3,av)-Math.max(-3e3,ap),W=z=>1/(1+Math.exp(-z/270)),d=W(av)-W(ap);if(!r&&l>=120||r&&l>=120&&d>r.d)r={...x,l,k,x:y.b,d}}")
+# « ton coup tient » : rien a feliciter dans une position deja perdue
+r("pr<50&&c0.s+ck.s<50)","pr<50&&c0.s+ck.s<50&&ck.s<400)")
+# sa reponse : une reprise se dit « il reprend », et la phrase suit le coup vraiment joue
+r("cj.dit=cs.replace(/<[^>]*>/g,'')}","cj.dit=cs.replace(/<[^>]*>/g,'')}czR=cz&&cz.t?{x:new Chess(f).move({...ck.m,promotion:ck.m.promotion||'q'}),f0,san:ls.san,ap:ck.s,l:loss,k:cz.k,s:cz.s,t:cz.t}:null;")
+r("const go2=()=>{const fb=g.fen();ls=g.move(mv);his=`<p class=\"say o\"><b>${fr(ls.san)}</b> ${expl(fb,ls,false)}</p>`+his0;","const go2=()=>{const fb=g.fen(),av=ls;ls=g.move(mv);let hx=expl(fb,ls,false);if(av&&av.captured&&av.to==ls.to&&ls.captured)hx=hx.replace(/^Il prend (.*?) en ([a-h][1-8])(?:, que rien ne protégeait| : c'est un échange à valeur égale)?\\./,'Il reprend $1 en $2.');his=`<p class=\"say o\"><b>${fr(ls.san)}</b> ${hx}</p>`+his0;if(czR&&czR.x&&czR.x.san!=ls.san){let n='';if(czR.k=='prise'&&ls.to==czR.x.to&&ls.captured){const z=cause(czR.f0,czR.san,ls,czR.ap,'',{grave:1,l:czR.l});if(z.k=='prise')n=z.t}n=n||csAutre(czR.t,fr(czR.x.san));cn=cn.split(czR.t).join(n);note=note.split(czR.t).join(n);if(cj)cj.dit=n.replace(/<[^>]*>/g,'')}czR=null;")
+r("cj=null;let w0=expl(f0,ls,true);","cj=null;czR=null;let w0=expl(f0,ls,true);")
+r("cj=null,film=0,over=''","cj=null,czR=null,film=0,over=''")
+# « a valeur egale » : pas si reprendre me fait mater
+r("const d=by(g0,v.to,e).length||","const mt=(R=>R.length&&R.every(y=>{const z=new Chess(g.fen());z.move(y);return z.moves({verbose:true}).some(k=>{const q=new Chess(z.fen());q.move(k);return q.in_checkmate()})}))(g.moves({verbose:true}).filter(y=>y.to==v.to&&y.captured)),d=by(g0,v.to,e).length||")
+r("(!d?`, que rien ne protégeait.`:","(!d?`, que rien ne protégeait.`:mt?`. ${my?\"S'il reprend, tu peux le mater\":'Si tu reprends, il peut te mater'} au coup suivant.`:")
 # petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
 i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
 '''+h[i:]

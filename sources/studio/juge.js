@@ -12,4 +12,4 @@ coJuge=async(f,m)=>{const calc=async()=>{let a=await coPrep(f);if(!a)return null
  if(b!=a){const d=biB(a.s)-biB(b.s);if(d>=60&&d<200){const x=await sfPv(f,500,a.m,13),y=await sfPv(f,500,m,13);if(y.s>=x.s)a={...a,s:y.s,m,pv:y.pv};else a={...a,s:x.s,pv:x.pv};b=y}}let r=b.r;if(!r){const g=new Chess(f);g.move(m.san);r=(await sfPv(g.fen(),150)).m}return{c0:{s:a.s,m:a.m},ck:{s:-Math.min(a.s,b.s),m:r},sf:1}};try{return await Promise.race([calc(),new Promise(y=>setTimeout(()=>y(null),7e3))])}catch(e){return null}},
 /* ce que le coup coute, borne comme dans le bilan */
 /* deja perdu de sept points ou plus : une petite difference n'apprend rien */
-coPerte=(a,b)=>{const d=Math.max(0,biB(a)-biB(b));return a<=-700&&d<170?0:d};
+coPerte=(a,b)=>{const d=Math.max(0,biB(a)-biB(b));return a<=-700&&d<170?0:/* je gagne encore largement : ce n'est pas une gaffe */b>=450&&b<28e3?Math.min(d,90):d};

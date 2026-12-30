@@ -33,6 +33,8 @@ const csCarre=(f,m,mieux)=>{if(m.piece!='k'||!mieux||/[nbrq]/i.test(f.split(' ')
  const s=ALL.find(s=>{const p=g.get(s);return p&&p.type=='p'&&p.color==e&&!ALL.some(t=>{const q=g.get(t);return q&&q.type=='p'&&(q.color==c?Math.abs(X(t)-X(s))<2:X(t)==X(s))&&(e=='w'?t[1]>s[1]:t[1]<s[1])})&&loin(m.to,s)&&!loin(M.to,s)});
  return s?`Ton roi s'éloigne trop du pion ${s} : il ne peut plus le rattraper avant la dernière rangée.`:null};
 const consequence=(...a)=>cause(...a).t;
+/* l'adversaire a joue autre chose que la reponse du moteur : la phrase le dit. x : son coup prevu, ecrit */
+const csAutre=(t,x)=>{const X=`<b>${x}</b>`;return t.split(X+', et tu perds').join(`Il pouvait jouer ${X} : tu perds`).split('Après '+X+',').join(`S'il joue ${X},`).split('après '+X).join('possible avec '+X)};
 function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess(f),g=new Chess(f),m=g.move(san);if(!m||g.game_over())return R0('','');const c=m.color,e=c=='w'?'b':'w',r=rep?new Chess(g.fen()).move({from:rep.from,to:rep.to,promotion:rep.promotion||'q'}):null,R=r?` après <b>${fr(r.san)}</b>`:'',tot=ALL.filter(s=>g.get(s)).length,ply=(+f.split(' ')[5]-1)*2+(c=='b'?1:0),at=s=>PM[g.get(s).type]+' en '+s;
  /* 1. le mat */
  if(ap>=29000){const n=Math.ceil((3e4-ap)/2);const mt=r&&(h=>{h.move(r.san);return h.in_checkmate()})(new Chess(g.fen()));return R0('mat',mt?`L'autre te mate tout de suite avec <b>${fr(r.san)}</b>.`:`L'autre peut te mater en ${Math.max(2,n)} coups${r?`, en commençant par <b>${fr(r.san)}</b>`:''}.`)}
@@ -89,5 +91,6 @@ function cause(f,san,rep,ap,mieux,o={}){const R0=(k,t,s)=>({k,t,s}),g0=new Chess
   if(t&&!gratuit)return R0('rep',`L'autre peut répondre ${R1}. ${t}`);const av=o.l===undefined?null:o.l-ap,seuls=!/[nbrq]/i.test(f.split(' ')[0]);
   /* un pion qui file a dame, et que rien n'arrete : c'est la raison */
   if(o.pv&&(z=>{const L=o.pv.slice(0,10);for(let i=0;i<L.length;i++){const v=z.move(L[i]);if(!v)return 0;if(v.promotion)return v.color==e&&!z.moves({verbose:true}).some(y=>y.to==v.to&&y.captured)}return 0})(new Chess(g.fen())))return R0('perte',`Après ${R1}, son pion avance jusqu'au bout et devient une dame.`);
+  if(-ap>=450)return R0('calme','Tu gardes un gros avantage, mais il y avait encore mieux.');
   return R0('calme',`Après ${R1}, ${o.grave&&av!==null&&av>=150&&-ap<60?'ton avantage disparaît':o.grave&&av!==null&&av>-150&&ap>=250?"c'est lui qui prend l'avantage":`ta position devient ${o.grave?'nettement ':''}moins bonne`}.${seuls&&m.piece=='k'?' En finale de pions, un seul pas du roi peut tout changer.':''}`)}return R0('','')}
 /*FINC*/
