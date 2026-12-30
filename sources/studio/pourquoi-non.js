@@ -14,8 +14,19 @@ pnTente=(g,w,x)=>{if(x.in_check())return'Tu donnes échec, c\'est tentant, mais 
  const T=hits(x,w.to).filter(s=>{const p=x.get(s);return p&&p.color!=w.color&&/[nbrq]/.test(p.type)&&echange(z,s)[0]>1});return T.length?`Tu attaques ${enSuite(T.slice(0,2).map(s=>pnS[x.get(s).type]))}, mais il a le temps de réagir.`:''},
 /* un coup qui attaque le roi et une piece plus chere, sans pouvoir etre pris */
 pnFourche=(z,me)=>{if(z.turn()!=me)return null;for(const y of z.moves({verbose:true})){const d=new Chess(z.fen());d.move(y);if(!d.in_check()||d.moves({verbose:true}).some(k=>k.to==y.to&&k.captured))continue;if(hits(d,y.to).some(s=>{const p=d.get(s);return p&&p.color!=me&&p.type!='k'&&PVV[p.type]>PVV[y.piece]}))return y}return null},
+/* un coup calme : ce qu'il attaque, protege ou empeche. Rien que ce qui se verifie en comparant avant et apres. x : avant sa reponse, z : comme s'il passait son tour, h : apres */
+pnCalme=(x,z,r,h,me,pv)=>{const e=r.color,A=ALL,c=(s,t)=>{const p=h.get(s);return p&&p.color==me&&(!t||t.test(p.type))},rg=s=>me=='w'?+s[1]:9-s[1],libre=s=>{for(let i=+s[1]+(me=='w'?1:-1);i>0&&i<9;i+=me=='w'?1:-1)if(h.get(s[0]+i))return false;return true},men=h.in_check()?null:qnMenace(h.fen()),neuf=hits(h,r.to).filter(s=>!hits(x,r.from).includes(s));
+ if(z&&!h.in_check()){const[a,v]=csGagne(z);if(a&&v>=1&&a.to!=r.from&&echange(new Chess(h.fen()),a.to)[0]<v&&z.get(a.to))return` et t'empêche de gagner ${pnS[a.captured]} en ${a.to}`;
+  const pr=g=>g.moves({verbose:true}).filter(y=>y.promotion=='q'&&(d=>{d.move(y);return!d.moves({verbose:true}).some(k=>k.to==y.to&&k.captured)})(new Chess(g.fen()))),P0=pr(z);if(P0.length&&!pr(new Chess(h.fen())).length)return` et empêche ton pion en ${P0[0].from} de devenir une dame`}
+ if(!men){const pp=neuf.find(s=>c(s,/p/)&&(rg(s)==7||rg(s)>=5&&libre(s)));if(pp)return` et attaque ton pion en ${pp}, qui avançait vers la dame`;
+  const T=neuf.filter(s=>c(s,/[pnbrq]/)&&(!by(h,s,me).length||PVV[h.get(s).type]>PVV[r.piece])).sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]);if(T[0])return` et attaque ${PM[h.get(T[0]).type]} en ${T[0]}${by(h,T[0],me).length?'':', que rien ne protège'}`}
+ const G=neuf.filter(s=>{const p=h.get(s);return p&&p.color==e&&p.type!='k'&&by(h,s,me).length&&by(x,s,e).length<=by(x,s,me).length}).sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type]);if(G[0])return` et protège ${pnS[h.get(G[0]).type]} en ${G[0]}`;
+ const D=(a,b)=>Math.max(Math.abs(a.charCodeAt(0)-b.charCodeAt(0)),Math.abs(a[1]-b[1]));if(r.piece=='k'){const L=A.filter(s=>c(s,/p/)&&libre(s)&&D(r.to,s)<4&&D(r.to,s)<D(r.from,s)).sort((a,b)=>rg(b)-rg(a)||D(r.to,a)-D(r.to,b));if(L[0])return` et se rapproche de ton pion en ${L[0]}`}
+ if(r.piece=='p'){const n=e=='w'?8-r.to[1]:r.to[1]-1;let k=+r.to[1],l=true;const d=e=='w'?1:-1;for(k+=d;k>0&&k<9;k+=d)if(h.get(r.to[0]+k))l=false;if(l&&(n<=2||n<=3&&!/[nbrq]/i.test(h.fen().split(' ')[0])))return`, à ${n} case${n>1?'s':''} de devenir une dame`}
+ const g=new Chess(x.fen());let i=0;for(const u of(pv||[]).slice(0,7)){const m=g.move(u);if(!m)break;if(i>1&&m.captured&&m.color==e&&!echange(g,m.to)[0])return`. Un peu plus tard, il prend ${PM[m.captured]} en ${m.to}`;if(m.captured&&m.color==me)break;i++}
+ return''},
 /* sa reponse, en toutes lettres : quelle piece va ou, et ce que ca change. Tout se lit sur l'echiquier */
-pnRep=(x,w,r,h)=>{const me=w.color,e=r.color,z=csTour(x,me),P=pnS[r.piece],q=pnF(r.piece),T=PM[r.captured];let t='';
+pnRep=(x,w,r,h,pv)=>{const me=w.color,e=r.color,z=csTour(x,me),P=pnS[r.piece],q=pnF(r.piece),T=PM[r.captured];let t='';
  if(r.captured){const nu=!by(h,r.to,me).length;t=(w.captured&&r.to==w.to?`${P} reprend et prend ${T}`:`${P} prend ${T} en ${r.to}`)+(nu?', et tu ne peux pas reprendre':(R=>R&&!(w.captured&&r.to==w.to)&&!echange(new Chess(h.fen()),r.to)[0]?`. Si tu reprends avec ${PM[R.piece]}, il ${pnF(R.piece)?'la':'le'} prend à son tour`:'')(h.moves({verbose:true}).filter(y=>y.to==r.to&&y.captured).sort((a,b)=>PVV[a.piece]-PVV[b.piece])[0]))}
  else if(x.in_check())t=r.piece=='k'?`son roi va en ${r.to} et n'est plus en échec`:`${P} se met en ${r.to}, entre ta pièce et son roi`;
  else if(/[kq]/.test(r.flags))t='son roi roque et se met à l\'abri';
@@ -24,7 +35,7 @@ pnRep=(x,w,r,h)=>{const me=w.color,e=r.color,z=csTour(x,me),P=pnS[r.piece],q=pnF
   else if(/[nbrq]/.test(r.piece)&&echange(z,r.from)[0]>1&&!echange(H,r.to)[0])t=`${P} s'en va en ${r.to}, et tu ne peux plus ${q?'la':'le'} prendre`;
   else if((()=>{const y=pnFourche(z,me);if(!y||pnFourche(H,me))return false;t=`${P} va en ${r.to} et évite ta fourchette en ${y.to}`;return true})());
   else{const v=csPrend(x,me);if(v[0]>1&&v[1]!=r.from&&x.get(v[1])&&!echange(H,v[1])[0]&&by(h,v[1],e).length>by(x,v[1],e).length)t=`${P} va en ${r.to} et protège ${pnS[x.get(v[1]).type]} en ${v[1]}`}}
- if(!t)t=`${P} va en ${r.to}`;if(!r.captured){const m=h.in_check()?null:qnMenace(h.fen());t+=h.in_check()?'. Ton roi est en échec':m?m.m?'. Au prochain coup, il menace de te mater':`. Au prochain coup, il menace de prendre ${PM[h.get(m.s[0]).type]} en ${m.s[0]}`:''}
+ if(!t)t=`${P} va en ${r.to}${pnCalme(x,z,r,h,me,pv)}`;if(!r.captured){const m=h.in_check()?null:qnMenace(h.fen());t+=h.in_check()?'. Ton roi est en échec':m?m.m?'. Au prochain coup, il menace de te mater':`. Au prochain coup, il menace de prendre ${PM[h.get(m.s[0]).type]} en ${m.s[0]}`:''}
  return`Il répond <b>${fr(r.san)}</b>\u00a0: ${t}.`},
 pnGagne=x=>`${csDes(x.c)}${x.p.length?`, en donnant ${csDes(x.p)}`:''}`;
 /* g : la position, w : le coup rate, sol : le bon coup, o {nul : il fallait sauver la nulle}. Rend {t : le texte, mv : la suite a montrer, egal : le coup valait autant} */
@@ -40,7 +51,7 @@ async function pourquoiNon(g0,w,sol,o={}){const f=g0.fen(),g=new Chess(f),x=new 
  const T=[];let n=1;
  const kM=v<-29e3?Math.ceil((3e4+v)/2):0;if(kM&&kM<5){const k=kM;if(k<2)T.push(`Il répond <b>${fr(r.san)}</b>\u00a0: ton roi est échec et mat, la partie est perdue.`);else{T.push(`Il répond <b>${fr(r.san)}</b>, et tu ne peux plus empêcher le mat en ${k} coups.`);const q=new Chess(f1);let i=0;for(;i<pv.length&&!q.in_checkmate();i++)q.move(pv[i]);n=q.in_checkmate()&&i<8?i:Math.min(3,pv.length)}if(b&&b.s>-29e3)T.push(bon||'Il fallait d\'abord penser à ton roi.');return{t:T.join(' '),mv:pv.slice(0,n),r}}
  if(v>29e3){const k=Math.ceil((3e4-v)/2)+1;return{t:`Ce coup mate aussi, mais en ${k} coups. Il y a plus rapide.`,mv:pv.slice(0,1),r}}
- const direct=r.captured&&N.n==2&&N.p.length==1&&!N.c.length,te=direct?'':pnTente(g,w,x),au=N.n>2?'À la fin, tu':'Tu';if(te)T.push(te);T.push(pnRep(x,w,r,h));
+ const direct=r.captured&&N.n==2&&N.p.length==1&&!N.c.length,te=direct?'':pnTente(g,w,x),au=N.n>2?'À la fin, tu':'Tu';if(te)T.push(te);T.push(pnRep(x,w,r,h,pv));
  if(N.pr&&N.pr.c!=me&&N.pr.n<9&&v<-120){if(N.pr.n>2)T.push('Ensuite, son pion arrive au bout et se transforme en dame.'.replace('dame',PUNE[N.pr.t].split(' ')[1]));n=N.pr.n-1}
  else if(N.b<0&&N.p.length){if(!direct)T.push(`${au} perds ${csDes(N.p)}${N.c.length?`, et tu prends seulement ${csDes(N.c)}`:''}.`);if(v>120&&!direct)T[T.length-1]=T[T.length-1].replace(/\.$/,', mais tu gardes l\'avantage.');n=N.n-1}
  else if(N.b>0&&N.c.length&&N.n<6){T.push(v>=150?`Tu gagnes seulement ${pnGagne(N)}.`:`Tu gagnes ${pnGagne(N)}, mais ${v<=-180?'c\'est lui qui a l\'avantage':v<=60?'ça ne suffit pas pour gagner la partie':'il y avait beaucoup mieux'}.`);n=N.n-1}

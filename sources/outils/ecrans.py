@@ -732,5 +732,15 @@ def p415():
     F='r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/1QPB4/PP3PPP/RN2K1NR b KQkq - 4 7';L=[g.evaluate("""async F=>{X.ev('cjM').clear();const z=await X.ev('coJuge')(F,new X.Chess(F).move('e6'));return z?X.ev('coPerte')(z.c0.s,-z.ck.s):-1}""",F) for _ in range(4)];ok('pion laissé en prise : toujours signalé',all(x>=80 for x in L),L)
     F='2kr1b1r/pp2pp1p/2P2n1p/1B2Q2b/8/5p1P/PPP5/2KN2NR w - - 1 17';L=[g.evaluate("""async([F,w])=>{const c=new X.Chess(F),R=await X.ev('pourquoiNon')(new X.Chess(F),c.move(w),'Qc5',{large:70});return R.egal?'EGAL':R.t}""",[F,w]) for w in('Nc3','Qe3','Nxf3','Qxe7')];ok('trouve mieux : un coup aussi fort est accepté',L[:3]==['EGAL']*3,L);ok('  une vraie perte, non',L[3]!='EGAL');ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(416)
+def p416():
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(1000);R=lambda F,w,r:g.evaluate("([F,w,r])=>{const x=new X.Chess(F),m=x.move(w),h=new X.Chess(x.fen()),k=h.move(r);return X.ev('pnRep')(x,m,k,h,[r])}",[F,w,r])
+    x=R('4r2k/4P1p1/1p1p3p/p3pQ2/P3n3/7P/1P3PPK/2r5 w - - 0 30','Qe6','Rc7');ok('réponse calme : on dit ce qu\'elle attaque','attaque ton pion en e7' in x,x)
+    x=R('r1b5/ppr2k1p/5p2/5p2/8/2P3P1/P4PP1/4RK1R w - - 2 24','Ke2','Kg6');ok('  ou ce qu\'elle empêche','empêche de gagner son pion en h7' in x,x)
+    B=lambda F,w,s0:g.evaluate("""([F,w,s0])=>{const c=new X.Chess(F),E=[{i:0,f:F,c:'w',s:s0,b:w,m:w}];c.move(w);E.push({i:1,f:c.fen(),c:'b',s:c.in_stalemate()?0:s0,b:'',m:''});return X.ev('biPhrase')(E,'w','n','nulle',null,null,null,'Kavi',x=>x,x=>x,'')}""",[F,w,s0])
+    x=B('7k/8/8/6Q1/8/8/8/K7 w - - 0 1','Qg6',900);ok('pat : le mot et la leçon sont dits','aucun coup' in x and 'laisse-lui toujours une case' in x,x)
+    x=B('7k/8/8/6R1/8/8/8/K7 w - - 0 1','Rg2',900);ok('nulle en position gagnante : pas « équilibrée »','gagnais encore' in x and 'équilibrée' not in x,x)
+    x=g.evaluate("""()=>{const F='r1bqkb1r/pppp1ppp/2n2n2/8/3pP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5',c=new X.Chess(F);c.move('Nh4');return X.ev('cause')(F,'Nh4',c.move('Nxe4'),270,'e5',{grave:1,l:300}).t}""");ok('pion perdu et pièce visée : les deux sont dits','tu perds un pion, et ton cavalier en h4 est menacé' in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
