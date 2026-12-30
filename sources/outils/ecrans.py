@@ -703,12 +703,12 @@ def p411():
     x=N('r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5','Nc3','Be3',o);ok('écossaise : reprendre avec la dame la perd, dit','Si tu reprends avec ta dame, il la prend à son tour' in x,x)
     x=N('r1r4k/4q1p1/n3p2p/1pppP2P/2nP1N2/P2R2P1/2Q2P2/R5K1 w - - 0 32','dxc5','Ng6+',{});ok('fourchette évitée par le roi : dit','évite ta fourchette' in x or 'Kg8' not in x and 'Rg8' not in x,x)
     x=E('2kr3r/pp3p1p/2n1b3/2bp4/4P3/2N5/PPP2qPP/1K1R1BNR b - - 0 12','d5','e4',False);ok('reprendre fait mater : pas « valeur égale »','te mater' in x and 'valeur égale' not in x,x)
-    x=g.evaluate("X.ev('csAutre')('<b>fxe6</b>, et tu perds ta dame.','fxe6')+' / '+X.ev('csAutre')('Après <b>c6</b>, tu perds un pion.','c6')");ok('coup prévu mais pas joué : la phrase le dit',x=="Il pouvait jouer <b>fxe6</b> : tu perds ta dame. / S'il joue <b>c6</b>, tu perds un pion.",x)
+    x=g.evaluate("X.ev('csAutre')('<b>fxe6</b>, et tu perds ta dame.','fxe6')+' / '+X.ev('csAutre')('Après <b>c6</b>, tu perds un pion.','c6')");ok('coup prévu mais pas joué : la phrase le dit',x=="Il pouvait jouer <b>fxe6</b>, et tu perdais ta dame. / S'il joue <b>c6</b>, tu perds un pion.",x)
     W=[60,130,-660,-640,-750,-750,-970,-970];x=g.evaluate("W=>{const E=W.map((s,i)=>({s,c:i%2?'b':'w',b:'a',m:'b',i}));return X.ev('bascule')(E,'b')&&0||X.ev('bascule')([{s:130,c:'w',b:'a',m:'b',i:0},{s:-660,c:'b',b:'a',m:'a',i:1},{s:-640,c:'w',b:'a',m:'b',i:2},{s:-1900,c:'b',b:'a',m:'a',i:3}],'w').i}",W);ok('tournant : la première grosse gaffe, pas une perte de plus',x==0,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
     g=ouvre(lvl=1,el=1000,cch='t',qm=0);partie(g,'kavi','e4 c6 c3 d5 e5 Qb6 d4 Bd7'.split(' '));joue(g,'f1','b5')
     try:g.wait_for_function("X.P.game.m.length>9",timeout=15000)
     except Exception:pass
-    g.wait_for_timeout(800);x=re.sub(r'\s+',' ',g.locator('#panel').inner_text());m=g.evaluate("X.P.game.m[9]");ok('fou donné : la phrase suit le coup joué ('+m+')','tu perds ton fou' in x and ('Il pouvait jouer' in x or ('cxb5' in x)==(m=='cxb5')),x[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g.wait_for_timeout(800);x=re.sub(r'\s+',' ',g.locator('#panel').inner_text());m=g.evaluate("X.P.game.m[9]");ok('fou donné : la phrase suit le coup joué ('+m+')',re.search('tu perd(s|ais) ton fou',x) and ('Il pouvait jouer' in x or ('cxb5' in x)==(m=='cxb5')),x[:200]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 @point(412)
 def p412():

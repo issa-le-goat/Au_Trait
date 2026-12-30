@@ -57,7 +57,7 @@ const pnNet=(P,C)=>{const o='qrbnp',m=x=>/[nb]/.test(x),p=P.slice(),c=[],t=(a,b)
 csQui=t=>/[rq]/.test(t),""")
 i=h.index("/* mes pertes P et mes prises C, dans l'ordre des coups : ce qui reste");j=h.index("/* mes pieces a moi, comptees",i);h=h[:i]+h[j:]
 r("return R0('prise',`<b>${fr(r.san)}</b>, et t${perduTxt(pe).slice(1)}`,r.to);","return R0('prise',`Il peut jouer <b>${fr(r.san)}</b>, et t${perduTxt(pe).slice(1)}`,r.to);")
-r("t.split(X+', et tu perds').join(`Il pouvait jouer ${X} : tu perds`)","t.split('Il peut jouer '+X+', et tu perds').join(`Il pouvait jouer ${X} : tu perds`).split(X+', et tu perds').join(`Il pouvait jouer ${X} : tu perds`)")
+r("t.split(X+', et tu perds').join(`Il pouvait jouer ${X} : tu perds`)","t.split('Il peut jouer '+X+', et tu perds').join(`Il pouvait jouer ${X}, et tu perdais`).split(X+', et tu perds').join(`Il pouvait jouer ${X}, et tu perdais`)")
 r("`L'autre te mate tout de suite avec","`Il te mate tout de suite avec");r("`L'autre peut te mater en","`Il peut te mater en")
 r("${AP}l'autre menace de te mater","${AP}il menace de te mater");r("`L'autre prend ton pion en passant, avec","`Il prend ton pion en passant, avec")
 r(" : l'autre ${csQui(r.captured)?'la':'le'} prend avec"," : il ${csQui(r.captured)?'la':'le'} prend avec")
