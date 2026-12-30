@@ -31,6 +31,12 @@ r("c:kind(c.fen(),x.san)","c:kind(c.fen(),x.san,c.history({verbose:true}).pop())
 r("&&!echange(H,r.to)[0])t=`${P} s'en va","&&!h.moves({verbose:true}).some(y=>y.to==r.to&&y.captured))t=`${P} s'en va")
 # le film d'une erreur : un pion a une case de la dame, c'est cela qu'il faut voir
 r("if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil","if(!x&&!moi&&m.piece=='p'&&!m.promotion&&/[27]/.test(m.to[1])&&(m.color=='w')==(m.to[1]=='7')&&!g.moves({verbose:true}).some(y=>y.to==m.to&&y.captured))x='Son pion est à une case de devenir une dame.';if(!x){const e=expl(f,m,moi,'sac');x=e&&!pqPareil")
+# un duel express n'efface pas le prochain adversaire d'un debutant
+r("mode:'express'});P.rv=0;","mode:'express'});if(!debutant())P.rv=0;")
+# premiere partie : mon fou est attaque, mais je peux prendre mieux tout de suite
+r("if(d&&L.includes('d'))return`Attention,","const[pv,ps]=d&&L.includes('d')?csPrend(g,g.turn()):[0];if(pv&&pv>=prVal[D[d]])return`Tu peux prendre ${PN[g.get(ps).type]} en ${ps}, et tu y gagnes.`;if(d&&L.includes('d'))return`Attention,")
+# le bilan : l'avantage date du premier coup adverse a partir duquel je l'ai garde, pas de sa plus grosse erreur
+r("if(basA&&biTient(E,basA.i+1,v,100))return`L'erreur de ${nom} au coup ${biN(basA.i)} t'a","let k0=L;while(k0>0&&E[k0-1].s*v>=100)k0--;if(basA&&k0>0&&k0<L&&E[k0-1].c!=me&&biB(E[k0].s*v)-biB(E[k0-1].s*v)>=80&&biTient(E,basA.i+1,v,100))return`L'erreur de ${nom} au coup ${biN(k0-1)} t'a")
 # petit ecran : a la fin d'une partie ou devant une explication, la liste des coups laisse sa place au texte
 i=h.rindex('</style>\n<svg width');h=h[:i]+'''@media(max-height:620px) and (max-aspect-ratio:1/1){#play:has(.prs,.pnt) #moves{display:none}#play:has(.prs,.pnt) #ctl{padding-block:6px}#play:has(.prs,.pnt) #panel{padding-block:8px 4px}.prs{gap:6px}.prs h2{font-size:19px;line-height:1.15}.prs .kv0,#panel:has(.pnt) .kv0{width:38px;height:38px}#panel:has(.pnt) .lxa{display:none}}
 '''+h[i:]

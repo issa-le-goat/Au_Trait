@@ -679,5 +679,20 @@ def p409():
     x=N('6k1/2p2pp1/7p/1p1n4/8/7P/P2R1PP1/6K1 w - - 0 30','a3','Rxd5',{});ok('un vrai gain est toujours dit','tu gagnais un cavalier' in x,x)
     x=N('r1bqkb1r/pp1np3/2p1p2p/3p4/3P2p1/2PBP3/PP1N2PP/R1BQK2R w KQkq - 0 11','Qxg4','Bg6+',{});ok('mat raté mais position gagnée : pas « ça ne suffit pas »','ne suffit pas' not in x and 'mater' in x,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(410)
+def p410():
+    g=ouvre(lvl=0,el=800,o={},rv={'b':'roque','c':'b','r':'w'},bw={'pepin':1,'roque':1});va(g,'express',900)
+    H="(document.querySelector('.hl>.act')||{}).innerText"
+    g.locator('#list .act, #play .pri').first.click();g.wait_for_timeout(2500)
+    if g.evaluate('location.hash')!='#express-duel':va(g,'express-duel',2500)
+    for x in('Abandonner','Sûr'):g.locator('#ctl button',has_text=x).first.click(timeout=8000);g.wait_for_timeout(400)
+    g.wait_for_timeout(1500);fini=g.locator('#panel').inner_text();va(g,'ouvertures');x=g.evaluate(H);ok('duel express : le prochain adversaire reste',x and 'Prochain adversaire' in x,(x,fini[:60]));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre(lvl=0,o={},pp={'z':1,'v':1})
+    for m,mot in(('e4 e5 Bc4 Qh4 Nf3 b5','prendre la dame en h4'),('e4 e5 Bc4 a6 Nf3 b5','en danger')):
+        g.evaluate("m=>{X.ev('PG')().g={h:'tf',m:m.split(' ')};X.save();location.hash='ouvertures'}",m);g.wait_for_timeout(500);va(g,'premiere-jeu',1500);x=g.locator('#panel').inner_text();ok('Kavi : '+mot,mot in x,x[:120])
+    g.close()
+    E=[{'c':'w','m':'a','s':0},{'c':'b','m':'b','s':20},{'c':'w','m':'c','s':500},{'c':'b','m':'d','s':480},{'c':'w','m':'e','s':900},{'c':'b','m':'f','s':900}]
+    g=ouvre();x=g.evaluate("E=>X.ev('biPhrase')(E,'w','w','abandon',null,null,{i:3},'Roque',x=>x,x=>x,'')",E);ok("bilan : l'avantage date du bon coup",'au coup 1 ' in x,x);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
