@@ -645,5 +645,22 @@ def p406():
     g.go_back();g.wait_for_timeout(900);c=g.evaluate('location.hash');ok('plan : un retour ramène à l\'accueil',c=='#ouvertures' and g.locator('.home, .hl').count()>0,c)
     r=g.evaluate("f=>{const x=X.ev('cpErr')(['a8=Q','Bxa3'],'w',f);return x&&x.d}",'2B2k1r/P5p1/3p4/1Pp2p2/7p/R6P/1b1B1PP1/1N1Q2K1 w - - 0 24');ok('dame faite, tour perdue : pas de reproche',not r,r);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(407)
+def p407():
+    F=[]
+    for d in(300,1500,6000):
+        g=ouvre(lvl=1,el=1000,sb=0);g.evaluate("()=>{localStorage.anim='1'}");g.reload();g.wait_for_timeout(1200);va(g,'o-italienne-0');ok('  animations actives',not g.evaluate("X.ev('calm')()"))
+        g.evaluate("()=>{const o=X.ev('OPENINGS').find(o=>o.id=='italienne');X.ev('jouerIdee')('italienne-0',o,o.vars[0],()=>{})}")
+        if d==6000:g.wait_for_timeout(500)
+        for i in range(6):
+            if d==6000:g.wait_for_function("[...document.querySelectorAll('#board')].some(b=>b.classList.contains('idc'))",timeout=15000)
+            else:g.wait_for_timeout(d)
+            g.locator('#ctl button',has_text='Suivant').click()
+        g.wait_for_function("document.querySelector('#board').classList.contains('idc')",timeout=20000);g.wait_for_timeout(900);b=g.locator('#board').bounding_box();F.append(g.evaluate("b=>[...document.querySelectorAll('#board use')].map(e=>{const r=e.getBoundingClientRect(),q=b.width/8;return e.getAttribute('href')+Math.floor((r.x+r.width/2-b.x)/q)+Math.floor((r.y+r.height/2-b.y)/q)}).sort().join(' ')",b));g.close()
+    ok("l'idée en images : même position finale, vite ou lentement",len(F[0])>50 and F[0]==F[1]==F[2],F)
+    g=ouvre();e=lambda f,a,b,m:g.evaluate("([f,a,b,m])=>X.ev('expl')(f,{from:a,to:b},m)",[f,a,b,m])
+    t=e('4r1k1/8/8/4b3/8/8/4R3/4RK2 w - - 0 1','e2','e5',True);ok('reprise possible : pas « rien ne protégeait »','rien ne' not in t,t)
+    t=e('q3k3/8/8/4b3/8/8/4R3/4K3 w - - 0 1','e2','e5',True);ok('échec donné : « il doit répondre »','il doit répondre' in t and 'rien ne protégeait' in t,t);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
