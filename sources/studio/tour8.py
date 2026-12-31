@@ -19,4 +19,8 @@ r("const x=csPerte(g0,[san,...(o.pv||[])],c,2,10),kr=","const x=csTenu(csPerte(g
 r("const z=csPerte(g0,[san,...o.pv],c,1,18);if(z)return","const z=csTenu(csPerte(g0,[san,...o.pv],c,1,18),o.l,[csMat(g0,e),ap]);if(z)return")
 r("l-ap-100*csMat(g0,c)>=80*","l-ap-100*csMat(g0,c)>=115*")
 
+# ---- 3. un mat en un coup rate : c'est la premiere chose a dire
+r(" /* 1. le mat */\n"," /* 0. j'avais le mat sous la main */\n if(mieux){const x=new Chess(f);if(x.move(mieux)&&x.in_checkmate())return R0('rate',`Tu pouvais le mater tout de suite, avec <b>${fr(mieux)}</b>.`)}\n /* 1. le mat */\n")
+r("C.z.k=='rate'&&(C.pv0||[]).length>2","C.z.k=='rate'&&((C.pv0||[]).length>2||/#$/.test((C.pv0||[])[0]))")
+
 open('studio/app.html','w').write(h)
