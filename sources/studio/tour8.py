@@ -51,4 +51,14 @@ r("if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||","if((o.ouv||o.jeu)&&donne&&v<150&
 # ---- 11. un coup joue a la limite : une lecture longue de plus tranche, au lieu d'un avis qui change
 r("if(eg())return{egal:1,e:b?","if((o.jeu||o.ouv)&&!eg()&&b&&-a.s>-170&&b.s+a.s<190&&pnBilan(f,[w.san,...a.pv],me).b>=0){const a3=await lire(f1,2000),b3=await lire(f,1200,sol);if(a3&&b3){a=a3;b=b3}}if(eg())return{egal:1,e:b?")
 
+# ---- 12. « Tres propre » pour une partie perdue : si la lecture rapide n'a rien trouve, Stockfish relit les trois coups les plus douteux
+r("L=leave(g),bl=[];for(let k=0;","L=leave(g),bl=[],dou=[];for(let k=0;")
+r("if(b&&a.s+b.s>230){const A2=","if(b&&g.r=='p'&&a.s+b.s>60)dou.push({f,y:c.history().pop(),k,d:a.s+b.s});if(b&&a.s+b.s>230){const A2=")
+r("  {const z={m:g.m,L};await lgPartie(z)","  if(!bl.length)for(const d of dou.sort((x,y)=>y.d-x.d).slice(0,3)){const c2=new Chess(d.f),v=c2.move(d.y);if(!v||c2.game_over())continue;const a=await sfPv(d.f,500,undefined,12).catch(()=>null),b=a&&await sfPv(c2.fen(),500,undefined,12).catch(()=>null);if(t!=T)return null;if(b&&a.m.san!=d.y&&a.s+b.s>=200)bl.push({f:d.f,y:d.y,b:a.m.san,x:b.m.san,l:Math.min(2000,a.s+b.s),k:d.k,c:kind(c2.fen(),b.m.san,v),ph:d.k<20?0:d.f.split(' ')[0].replace(/[^a-z]/gi,'').length<13?2:1})}\n  {const z={m:g.m,L};await lgPartie(z)")
+r(":'Très propre : aucune grosse gaffe trouvée.'",":I.g.some(g=>g.r=='p')?'Aucune grosse gaffe trouvée. Ouvre un bilan : tes défaites se sont jouées petit à petit.':'Très propre : aucune grosse gaffe trouvée.'")
+r(":'Partie lue : aucune grosse erreur.'}</p>",":x.r=='p'?'Partie lue : pas de grosse gaffe d\\'un coup. Le bilan montre où elle t\\'a échappé.':'Partie lue : aucune grosse erreur.'}</p>")
+
+# apres une victoire, meme regle pour la faute notee pendant la partie
+r("const mk0=G.rp?null:moPlus(G);A.mo=","const mk0=G.rp?null:(e=>e&&(over!='w'||e.l>=300)?e:null)(moPlus(G));A.mo=")
+
 open('studio/app.html','w').write(h)
