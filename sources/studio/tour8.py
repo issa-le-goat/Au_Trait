@@ -49,7 +49,13 @@ r("return false};\n const nu=ALL.filter(","return false};\n if(o.grave&&o.l>=200
 r("if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||","if((o.ouv||o.jeu)&&donne&&v<150&&pnBilan(f,[w.san,...a.pv],me).b<=-2)return false;if(o.sur&&v>=300&&v<28e3&&s-v<.12*v)return true;if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||")
 
 # ---- 11. un coup joue a la limite : une lecture longue de plus tranche, au lieu d'un avis qui change
-r("if(eg())return{egal:1,e:b?","if((o.jeu||o.ouv)&&!eg()&&b&&-a.s>-170&&b.s+a.s<190&&pnBilan(f,[w.san,...a.pv],me).b>=0){const a3=await lire(f1,2000),b3=await lire(f,1200,sol);if(a3&&b3){a=a3;b=b3}}if(eg())return{egal:1,e:b?")
+r("if(eg())return{egal:1,e:b?","if(o.jeu&&!eg()&&b&&-a.s>-170&&b.s+a.s<190&&pnBilan(f,[w.san,...a.pv],me).b>=0){const a3=await lire(f1,2000),b3=await lire(f,1200,sol);if(a3&&b3){a=a3;b=b3}}if(eg())return{egal:1,e:b?")
+
+# dans une ouverture, la troisieme lecture reste reservee aux coups qui ne donnent rien, mais elle dure plus longtemps
+r("const a3=await lire(f1,900),b3=await lire(f,900,sol);","const a3=await lire(f1,1800),b3=await lire(f,1200,sol);")
+
+# la menace est deja dite : « ne te fait rien gagner » la contredirait
+r(" if(bon)T.push(bon);return{t:T.join(' ')"," if(T.length>1&&T[T.length-1]=='Ce coup ne te fait rien gagner.'&&T.some(x=>/il menace de prendre/.test(x)))T.pop();if(bon)T.push(bon);return{t:T.join(' ')")
 
 # ---- 12. « Tres propre » pour une partie perdue : si la lecture rapide n'a rien trouve, Stockfish relit les trois coups les plus douteux
 r("L=leave(g),bl=[];for(let k=0;","L=leave(g),bl=[],dou=[];for(let k=0;")
