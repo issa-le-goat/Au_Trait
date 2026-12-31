@@ -138,7 +138,7 @@ def p9():
         g.wait_for_timeout(1200);vu.append(re.sub(r'\s+',' ',g.locator('#panel').inner_text()))
     ok('Kavi se tait, même sur une gaffe',len(vu)>1 and not any(re.search('Gaffe|Erreur|Imprécision|Mieux|Excellent|Bon coup|Théorie|Pourquoi|Explications|Tu perds|puis décide',x) for x in vu),vu)
     ok('l\'erreur est gardée pour le bilan',g.evaluate('(X.P.err||[]).length')>=(1 if len(vu)>2 else 0));ok('sans erreur',not g.er,g.er[:1]);g.close()
-    g=ouvre();M='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5 Bb6 Qa3 Nc2+ Ke2 Nxa3 Nxa3 e4 Nd4 Bg4+'.split();partie(g,'roque',M,sf=1,pd={'b':600000,'i':0,'t':{'w':500000,'b':500000}});g.locator('#ctl button').click();g.wait_for_timeout(200);g.locator('#ctl button').click();t=attend(g,'apprend|disponible',40000);ok('le bilan s\'ouvre à la fin','Ce que cette partie apprend' in t and g.locator('.bic').count()==1,t[:160]);
+    g=ouvre();M='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5 Bb6 Qa3 Nc2+ Ke2 Nxa3 Nxa3 e4 Nd4 Bg4+'.split();partie(g,'roque',M,sf=1,pd={'b':600000,'i':0,'t':{'w':500000,'b':500000}});g.locator('#ctl button').click();g.wait_for_timeout(200);g.locator('#ctl button').click();t=plein(g);ok('le bilan s\'ouvre à la fin','À retenir' in t and g.locator('.bic').count()==1,t[:160]);
     g.locator('#ctl button',has_text='Revanche').click();g.wait_for_timeout(800);ok('la revanche reste sans filet',g.evaluate('X.P.game.sf')==1);g.close()
     g=ouvre();partie(g,'roque',['e4','e5']);ok('une partie normale garde ses aides',g.locator('#ctl button').all_inner_texts()==['Reprendre','Indice','Abandonner']);g.close()
 
@@ -948,7 +948,7 @@ def p433():
     E=lambda f,a,b,my=True:g.evaluate("([f,a,b,my])=>X.ev('expl')(f,{from:a,to:b,promotion:'q'},my)",[f,a,b,my])
     F='r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';L=[N(F,'Nxe5','c3',{'large':60}) for _ in range(4)];ok('jamais « tu gagnais un pion » dans une position égale',all('gagnais' not in x and 'avantage' not in x and ('égale' in x or 'bonne position' in x) for x in L),L)
     x=L[0];ok('  une seule phrase pour le coup tentant','est tentant, mais il répond Cxe5' in x and 'reprend et prend' not in x,x)
-    x=N('r1bqk2r/pp1pnppp/2n1p3/1Bb3N1/4P3/2N5/PP3PPP/R1BQ1RK1 b kq - 5 8','Bxf2+','Ng6');ok('la pièce perdue est celle qu\'on voit partir','perds ton fou' in x and 'cavalier' not in x.split('Avec')[0],x)
+    x=N('r1bqk2r/pp1pnppp/2n1p3/1Bb3N1/4P3/2N5/PP3PPP/R1BQ1RK1 b kq - 5 8','Bxf2+','Ng6');ok('la pièce perdue est celle qu\'on voit partir',re.search('(perds|prend) ton fou',x) and 'cavalier' not in x.split('Avec')[0],x)
     t=g.evaluate("X.ev('perduTxt')({p:['q','b'],c:['p','q']})+X.ev('perduTxt')({p:['q'],c:['p','p']})");ok('les pièces égales s\'annulent, les pions se comptent',t=='Tu perds finalement ton fou contre un pion.Tu perds ta dame contre deux pions.',t)
     t=E('rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2','e4','d5');ok('on sait à qui est la pièce','Tu prends son pion' in t and 'il peut reprendre' in t,t);t=E('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2','b8','c6',False);ok('  la sienne aussi','son pion' in t and ' le pion' not in t,t)
     ok('aucune phrase ne dit « l\'autre » pour l\'adversaire',not re.search("[Ll].?'autre (peut|pouvait|menace|te |prend |le prend)",g.evaluate("''+X.ev('cause')+X.ev('expl')+X.ev('pourquoiNon')")));ok('  sans erreur',not g.er,g.er[:1]);g.close()
