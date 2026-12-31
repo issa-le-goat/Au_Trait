@@ -17,4 +17,12 @@ r("m.k=='mat'?'Regarde ton roi.':","m.k=='mat'?'Regarde ton roi.':m.k=='promo'?'
 # la dame serait reprise : on le dit quand meme, apres tout le reste
 r("attaqués en même temps.`}}\n return null},\n/* un appui","attaqués en même temps.`}}\n if(pm)return{k:'promo',c:[pm.m.to],a:[[pm.m.from,pm.m.to]],t:`Son pion peut se transformer en dame, en ${pm.m.to}. Tu pourrais la prendre : garde bien cette case.`};\n return null},\n/* un appui")
 
+# ---- 2. « Tu pouvais gagner une tour » : le gain annonce doit se voir dans la note du moteur, sinon l'autre s'est trompe dans la suite
+r("csPerte=(g0,pv,c,min=2,N=9)=>{","""/* y : le gain lu dans la suite. l : ce que mon coup coute, ap : sa note apres mon coup. l-ap : ma note avec le bon coup */
+csVrai=(g0,y,c,l,ap)=>{const v=L=>L.reduce((a,k)=>a+PVV[k],0);return l===undefined||l-ap-100*csMat(g0,c)>=80*(v(y.p)-v(y.c))},
+csMat=(g,c)=>ALL.reduce((n,s)=>{const p=g.get(s);return p&&p.type!='k'?n+(p.color==c?1:-1)*PVV[p.type]:n},0),
+csPerte=(g0,pv,c,min=2,N=9)=>{""")
+r("const y=csPerte(g0,o.pv0,e);if(y)return R0('rate',","const y=csPerte(g0,o.pv0,e);if(y&&csVrai(g0,y,c,o.l,ap))return R0('rate',")
+r("const y=mieux&&o.pv0&&csPerte(g0,o.pv0,e,1,18);if(y&&!(","const y=mieux&&o.pv0&&csPerte(g0,o.pv0,e,1,10);if(y&&csVrai(g0,y,c,o.l,ap)&&!(")
+
 open('studio/app.html','w').write(h)
