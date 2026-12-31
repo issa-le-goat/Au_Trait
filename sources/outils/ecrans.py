@@ -40,6 +40,7 @@ def plein(g,sel='.bfc,#bil .blr'):
         g.wait_for_timeout(900);z=g.locator('#sua button',has_text='Continuer')
         if z.count():z.click()
     g.locator('#ctl button',has_text=re.compile('Voir le bilan|Comprendre')).click();g.wait_for_timeout(400);return re.sub(r'\s+',' ',g.locator('#panel').inner_text())
+PAGE_JS=lambda:open(RAC+'/app.js').read()
 T={}
 def point(n):return lambda f:T.setdefault(n,f)
 IMP=lambda c,n=3:{'u':'moi','t':1,'g':[{'me':'w','r':'p','o':'Bob','d':'2026-12-20','id':f'c{i}aaaa','L':{'k':0,'i':0},'bl':[{'c':c,'l':300,'k':10,'ph':0}]} for i in range(n)]}
@@ -968,6 +969,28 @@ def p434():
         k=g.evaluate("()=>{const s=document.querySelector('.bic svg').getBoundingClientRect().top;const D=document.querySelector('.bic svg path:last-child').getAttribute('d').slice(1).split('L').map(x=>x.split(' ').map(Number));return Math.max(...[...document.querySelectorAll('.bic>b')].map(b=>{const r=b.getBoundingClientRect(),x=parseFloat(b.style.left)*3.2,p=D.reduce((a,q)=>Math.abs(q[0]-x)<Math.abs(a[0]-x)?q:a);return Math.abs(r.top+r.height/2-s-p[1])}))}");ok('  les points sont sur la courbe',k<2,k)
         g.locator('#bk').click();g.wait_for_timeout(300);d=g.evaluate(P);ok('  ‹ rend le plateau',d[2]>0 and bt(g)[-1]=='Voir le bilan' and g.evaluate('location.hash')=='#partie',d)
         g.locator('#ctl .pri').click();g.wait_for_timeout(300);g.locator('#ctl .pri').click();g.wait_for_timeout(900);ok('  Trouve mieux ouvre le moment, avec son plateau',g.evaluate('location.hash')=='#moment' and g.evaluate(P)[2]>0);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
+@point(435)
+def p435():
+    """tour 7 : menaces de promotion, gain imaginaire, sacrifice gagnant, coup qui donne une piece, compte des pieces"""
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(800);sp=lambda h:re.sub('<.*?>','',h or '').replace('\u00a0',' ')
+    M=lambda f:sp(g.evaluate("f=>{const m=X.ev('ajMenace')(f);return m?m.t:''}",f))
+    t=M('6k1/5ppp/8/8/8/8/p4PPP/6K1 w - - 0 2');ok('un pion qui va à dame est une menace','a1=D' in t,t)
+    t=M('6k1/5ppp/8/8/8/8/p4PPP/5RK1 w - - 0 2');ok('  même si je peux la prendre','peut se transformer en dame, en a1' in t and 'garde bien' in t,t)
+    t=M('rnbqk2r/1pp1Pppp/p4n2/2b5/P7/3P1N2/1PP1NPPP/R2QKB1R b KQkq - 0 10');ok('  en prenant une pièce','exd8=D' in t and 'ta dame' in t,t)
+    t=M('4k3/8/8/8/8/8/4P3/4K3 w - - 0 1');ok('  rien à voir : rien d\'inventé',t=='',t)
+    ok('  « rien » dit ce qui a été regardé','Rien de direct' not in PAGE_JS() and 'ni pion qui devient une dame' in PAGE_JS())
+    J="""async()=>{const F='rnbqk2r/ppp2ppp/8/3Pp3/2BP2n1/5N2/PPPK1PPP/RN1Q3R b kq - 2 9',O=[];for(let i=0;i<8;i++){const g=new X.Chess(F),m=g.move('h6'),j=await X.ev('coJuge')(F,m);O.push(X.ev('cause')(F,'h6',j.ck.m,j.ck.s,new X.Chess(F).move(j.c0.m).san,{grave:1,pv:j.ck.pv,pv0:j.c0.pv,l:j.c0.s+j.ck.s}).t)}return O}"""
+    L=[sp(x) for x in g.evaluate(J)];n=sum('gagner une tour' in x for x in L);ok('plus de tour imaginaire (au plus 1 lecture sur 8)',n<=1,L)
+    c=lambda s:g.evaluate("s=>{const e=X.ev('cpErr')(s.split(' '),'w');return e&&e.d}",s)
+    x=c('e4 e5 Nf3 d6 Bc4 Bg4 Nc3 h6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#');ok('le mat de Légal n\'est pas une dame perdue',x is None,x)
+    x=c('e4 e5 Qh5 Nc6 Qxf7+ Kxf7 Nf3 Nf6 Nc3 Bc5 Nxe5+ Nxe5');ok('  une vraie dame donnée, si',x and 'dame' in x,x)
+    N=lambda f,w,b,o:sp(g.evaluate("async([f,w,b,o])=>{const R=await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(w),b,o);return R.egal?'EGAL':R.t||'?'}",[f,w,b,o]))
+    L=[N('r1bqk2r/ppppbppp/5n2/4n1N1/2B1Pp2/2N5/PPPP2PP/R1BQK2R w KQkq - 4 7','Bxf7+','Be2',{'large':70,'jeu':1}) for _ in range(5)];ok('donner son fou n\'est jamais accepté',all('ton fou' in x for x in L),L)
+    L=[N('rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4','e5','Nf6',{'large':70,'ouv':1}) for _ in range(5)];ok('sicilienne 4…e5 : toujours le même avis',all(x=='EGAL' for x in L),L)
+    b=g.evaluate("()=>{const f='rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2';return X.ev('pqBot')({z:{k:'rate',t:'x'},f,san:'a6',pv0:['Nc6','Bb5','a6','Ba4','Nf6']}).sc.map(s=>s.x)}");ok('la démonstration : pas de code visible, pas de phrase répétée','<b>' not in b[0] and 'l\'occasion' in b[0] and len(set(b))==len(b) and not any('idée reste' in x for x in b),b)
+    n=g.evaluate("()=>{const G={m:Array(20).fill('x'),g:[{d:1}],pd1:[3,7,11]};X.P.pz=[];X.ev('ajPzMet')(G,X.ev('BOTS')[1]);return X.P.pz[0][2]}");ok('toutes les pièces données comptent',n==3,n)
+    ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

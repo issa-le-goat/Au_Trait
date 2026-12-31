@@ -49,4 +49,8 @@ r("a=a2;b=b2}if(eg())return{egal:1,","a=a2;b=b2}/* un coup calme d'ouverture, ju
 # la suite du bon coup est relue plus longtemps, reponse comprise : une lecture courte y voyait des gains que l'autre evite
 r("try{const pv=(a.pv||[]).slice();for(let k=0;k<2&&pv.length<7;k++)","try{let pv=(a.pv||[]).slice();{const h=new Chess(f);h.move(a.m.san);if(!h.game_over()&&csPerte(new Chess(f),pv,m.color=='w'?'b':'w',1,18)){const q=await sfPv(h.fen(),1200,undefined,16);if(q)pv=[a.m.san,...q.pv]}}for(let k=0;k<2&&pv.length<7;k++)")
 
+# ---- 8. sous le plateau, les boutons ne changent plus de place quand la relecture trouve une faute
+r(":[...L.filter(x=>x[0]!='Trouve mieux'&&!/^Mes gaffes/.test(x[0])).map(x=>[x[0],x[1]]),['Voir le bilan',va(1),'pri']]",":[ajNx?['Contre '+ajCourt(ajNx),()=>ajVs(ajNx.id,op)]:['Terminer',()=>go('jouer')],...L.filter(x=>x[0]=='Revanche').map(x=>[x[0],x[1]]),['Voir le bilan',va(1),'pri']]")
+# « Tonton Roque », « Dia la Diagonale » : un nom n'est pas un mot a expliquer
+r("!n.parentElement.closest('button,summary,a,#pnl,.mot,","!n.parentElement.closest('.bnm,.bar,button,summary,a,#pnl,.mot,")
 open('studio/app.html','w').write(h)
