@@ -23,4 +23,10 @@ r("l-ap-100*csMat(g0,c)>=80*","l-ap-100*csMat(g0,c)>=115*")
 r(" /* 1. le mat */\n"," /* 0. j'avais le mat sous la main */\n if(mieux){const x=new Chess(f);if(x.move(mieux)&&x.in_checkmate())return R0('rate',`Tu pouvais le mater tout de suite, avec <b>${fr(mieux)}</b>.`)}\n /* 1. le mat */\n")
 r("C.z.k=='rate'&&(C.pv0||[]).length>2","C.z.k=='rate'&&((C.pv0||[]).length>2||/#$/.test((C.pv0||[])[0]))")
 
+# ---- 4. le bilan connait la suite du moteur : la raison d'une grosse faute n'est plus « tu ne peux plus roquer »
+r("&&!/[kq]/.test(m.flags)&&tot>16){const q=enf","&&!/[kq]/.test(m.flags)&&tot>16&&!(o.grave&&o.l>=250)){const q=enf")
+r("if(!vif())return null;const bas=bascule(E,G.me),basA=bascule(E,G.me=='w'?'b':'w'),","if(!vif())return null;const bas=bascule(E,G.me),basA=bascule(E,G.me=='w'?'b':'w');if(bas){const y=E[bas.k+1];if(y&&y.f&&!new Chess(y.f).game_over()){const q=await sfPv(y.f,500,undefined,12).catch(()=>null);if(!vif())return null;if(q&&q.pv&&q.pv.length){y.b=bas.x=q.pv[0];y.pv=q.pv}}}const ")
+r("habTxt(cause(bas.f,bas.m,r,-v*y.s,bas.b,{grave:1})","habTxt(cause(bas.f,bas.m,r,-v*y.s,bas.b,{grave:1,l:bas.l,...(y&&y.pv?{pv:y.pv}:{})})")
+r("-v*y.s,x.b,{grave:1}).t","-v*y.s,x.b,{grave:1,l:(x.s-y.s)*v,...(y.pv?{pv:y.pv}:{})}).t")
+
 open('studio/app.html','w').write(h)
