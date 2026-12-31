@@ -143,6 +143,7 @@ python3 studio/compte.py
 python3 studio/vif.py
 python3 studio/phrases.py
 python3 studio/bilan-plein.py
+python3 studio/tour7.py
 python3 studio/doublons.py
 python3 studio/build.py
 echo ok
