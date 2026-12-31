@@ -45,4 +45,7 @@ r("return z&&z.captured==r.captured&&z.to==r.to})(new Chess(f)))return R0('calme
 # ---- 9. sa prise donne echec et vise une autre piece : c'est ce qu'il faut voir, pas le pion
 r("return false};\n const nu=ALL.filter(","return false};\n if(o.grave&&o.l>=200&&r&&!evite){const h=new Chess(g.fen());h.move(r.san);const q=h.in_check()&&hits(h,r.to).filter(s=>{const p=h.get(s);return p&&p.color==c&&/[nbrq]/.test(p.type)&&s!=m.from}).sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type])[0];if(q&&hits(h,r.to).some(s=>{const p=h.get(s);return p&&p.type=='k'&&p.color==c})&&!h.moves({verbose:true}).some(x=>x.to==r.to&&x.captured))return R0('fourchette',`Après <b>${fr(r.san)}</b>, ton roi est en échec, et s${PN[r.piece].replace(/^le /,'on ').replace(/^la /,'a ')} attaque aussi ${PM[h.get(q).type]} en ${q}.`)}\n const nu=ALL.filter(")
 
+# ---- 10. donner une piece ne passe jamais, meme si une lecture du moteur se trompe. Et une position tres gagnante ne depend plus d'un quart de pion
+r("if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||","if((o.ouv||o.jeu)&&donne&&v<150&&pnBilan(f,[w.san,...a.pv],me).b<=-2)return false;if(o.sur&&v>=300&&v<28e3&&s-v<.12*v)return true;if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||")
+
 open('studio/app.html','w').write(h)
