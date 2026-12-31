@@ -28,4 +28,10 @@ r("const y=mieux&&o.pv0&&csPerte(g0,o.pv0,e,1,18);if(y&&!(","const y=mieux&&o.pv
 # ---- 3. rejouer sa gaffe : prendre un pion et se faire reprendre la piece, c'est donner aussi
 r("const donne=(()=>{if(w.captured)return false;const y=csGagne(new Chess(f1));return y[1]>=1})()","const donne=(()=>{const y=csGagne(new Chess(f1));return y[1]-(w.captured?PVV[w.captured]:0)>=1})()")
 
+# ---- 4. un sacrifice qui gagne n'est pas une piece donnee
+r("  if(net<2)return;const q=h.m.captured,ech=","  if(net<2||cpSac(H,i,me,g))return;const q=h.m.captured,ech=")
+r("cpErr=(M,me,dep,quit)=>{","""/* je mate dans la foulee, ou j'ai tout repris trois coups plus tard */
+cpSac=(H,i,me,g)=>{const n=H.length-1;if(g.in_checkmate()&&g.turn()!=me&&n-i<=9)return true;let d=0;for(let j=i-1;j<=Math.min(n,i+6);j++){const m=H[j].m,s=m.color==me?1:-1;d+=s*((m.captured?prVal[m.captured]:0)+(m.promotion?prVal[m.promotion]-1:0))}return n>=i+6&&d>=0},
+cpErr=(M,me,dep,quit)=>{""")
+
 open('studio/app.html','w').write(h)
