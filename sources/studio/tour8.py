@@ -36,4 +36,7 @@ r("if(b&&biEcart(x.s*v,b.s)>=60&&b.s<500)C.push({k,m,e:biEcart(x.s*v,b.s)})","co
 
 r("const e=biEcart(a.s,b.s);if(e>=80&&(!r||e>r.e))r={k:c.k,s:a.s,second:b.s,e,beau:biBeau(E,c.k,a.s,b.s)}","const sm=c.e>=1e4,e=biEcart(a.s,b.s)+(sm?1e4:0);if(e>=80&&(!r||e>r.e))r={k:c.k,s:a.s,second:b.s,e,beau:sm||biBeau(E,c.k,a.s,b.s)}")
 
+# ---- 6. apres une victoire, un petit ecart n'est pas un moment ou la partie bascule
+r("if(R.bas&&!G.rp){const e=R.bas;","if(R.bas&&!G.rp&&(r!='w'||R.bas.l>=300)){const e=R.bas;")
+
 open('studio/app.html','w').write(h)
