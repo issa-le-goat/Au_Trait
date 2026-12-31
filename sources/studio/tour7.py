@@ -25,4 +25,7 @@ csPerte=(g0,pv,c,min=2,N=9)=>{""")
 r("const y=csPerte(g0,o.pv0,e);if(y)return R0('rate',","const y=csPerte(g0,o.pv0,e);if(y&&csVrai(g0,y,c,o.l,ap))return R0('rate',")
 r("const y=mieux&&o.pv0&&csPerte(g0,o.pv0,e,1,18);if(y&&!(","const y=mieux&&o.pv0&&csPerte(g0,o.pv0,e,1,10);if(y&&csVrai(g0,y,c,o.l,ap)&&!(")
 
+# ---- 3. rejouer sa gaffe : prendre un pion et se faire reprendre la piece, c'est donner aussi
+r("const donne=(()=>{if(w.captured)return false;const y=csGagne(new Chess(f1));return y[1]>=1})()","const donne=(()=>{const y=csGagne(new Chess(f1));return y[1]-(w.captured?PVV[w.captured]:0)>=1})()")
+
 open('studio/app.html','w').write(h)
