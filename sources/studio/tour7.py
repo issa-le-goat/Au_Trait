@@ -53,4 +53,6 @@ r("try{const pv=(a.pv||[]).slice();for(let k=0;k<2&&pv.length<7;k++)","try{let p
 r(":[...L.filter(x=>x[0]!='Trouve mieux'&&!/^Mes gaffes/.test(x[0])).map(x=>[x[0],x[1]]),['Voir le bilan',va(1),'pri']]",":[ajNx?['Contre '+ajCourt(ajNx),()=>ajVs(ajNx.id,op)]:['Terminer',()=>go('jouer')],...L.filter(x=>x[0]=='Revanche').map(x=>[x[0],x[1]]),['Voir le bilan',va(1),'pri']]")
 # « Tonton Roque », « Dia la Diagonale » : un nom n'est pas un mot a expliquer
 r("!n.parentElement.closest('button,summary,a,#pnl,.mot,","!n.parentElement.closest('.bnm,.bar,button,summary,a,#pnl,.mot,")
+# petit telephone : la bulle d'explication tient en entier
+r("</style>","@media(max-width:340px) and (max-height:600px){#panel .bul{padding-top:6px;padding-bottom:6px}}</style>")
 open('studio/app.html','w').write(h)
