@@ -57,6 +57,11 @@ r("const a3=await lire(f1,900),b3=await lire(f,900,sol);","const a3=await lire(f
 # la menace est deja dite : « ne te fait rien gagner » la contredirait
 r(" if(bon)T.push(bon);return{t:T.join(' ')"," if(T.length>1&&T[T.length-1]=='Ce coup ne te fait rien gagner.'&&T.some(x=>/il menace de prendre/.test(x)))T.pop();if(bon)T.push(bon);return{t:T.join(' ')")
 
+# doubler ses pions sans rien en echange : l'ecart mesure va de 0,3 a 1 pion, le seuil de 0,3 changeait d'avis
+r("if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||o.ouv&&abime&&s-v>=30)return false;","if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||o.ouv&&abime&&s-v>=10)return false;")
+# la lecon ecrite dit deja que ce coup perd : l'avis ne peut pas etre « jouable » a dix centiemes pres
+r("const av=acAvis(d,!!csPerte(new Chess(f1),pv,e,1)),i=","const av=acAvis(d,!!csPerte(new Chess(f1),pv,e,1)||!!(deja&&/tu gagnes/.test(deja.e[4]))),i=")
+
 # ---- 12. « Tres propre » pour une partie perdue : si la lecture rapide n'a rien trouve, Stockfish relit les trois coups les plus douteux
 r("L=leave(g),bl=[];for(let k=0;","L=leave(g),bl=[],dou=[];for(let k=0;")
 r("if(b&&a.s+b.s>230){const A2=","if(b&&g.r=='p'&&a.s+b.s>60)dou.push({f,y:c.history().pop(),k,d:a.s+b.s});if(b&&a.s+b.s>230){const A2=")
