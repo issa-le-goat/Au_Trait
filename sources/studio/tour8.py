@@ -39,4 +39,7 @@ r("const e=biEcart(a.s,b.s);if(e>=80&&(!r||e>r.e))r={k:c.k,s:a.s,second:b.s,e,be
 # ---- 6. apres une victoire, un petit ecart n'est pas un moment ou la partie bascule
 r("if(R.bas&&!G.rp){const e=R.bas;","if(R.bas&&!G.rp&&(r!='w'||R.bas.l>=300)){const e=R.bas;")
 
+# ---- 8. « ta dame etait deja perdue » : seulement si aucun coup ne la sauvait
+r("return z&&z.captured==r.captured&&z.to==r.to})(new Chess(f)))return R0('calme'","return z&&z.captured==r.captured&&z.to==r.to})(new Chess(f))&&!g0.moves().some(s=>{const q=new Chess(f),y=q.move(s);return csPrend(q,e)[0]-(y.captured?PVV[y.captured]:0)<PVV[r.captured]/2}))return R0('calme'")
+
 open('studio/app.html','w').write(h)
