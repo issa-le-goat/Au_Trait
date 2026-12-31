@@ -43,4 +43,10 @@ r("G.e=(G.e||0)+1;x=(cs?","if(ajDonne(cz,200)&&!G.rp)G.pd1=[...(G.pd1||[]),G.m.l
 r("if(G.g)G.g=G.g.filter(e=>e.n<G.m.length);","if(G.g)G.g=G.g.filter(e=>e.n<G.m.length);if(G.pd1)G.pd1=G.pd1.filter(n=>n<G.m.length);")
 r("(G.g||[]).filter(e=>e.d).length]]","Math.max((G.pd1||[]).length,(G.g||[]).filter(e=>e.d).length)]]")
 
+# ---- 7. ouvertures : un coup a peine moins bon se joue aussi, a chaque fois. La limite tombait pile sur des coups courants
+r("v>(o.jeu?-110:-60)&&s-v<(o.jeu?150:130)","v>(o.jeu?-110:-95)&&s-v<(o.jeu?150:130)")
+r("a=a2;b=b2}if(eg())return{egal:1,","a=a2;b=b2}/* un coup calme d'ouverture, juste a la limite : une troisieme lecture evite de changer d'avis d'une fois a l'autre */if(o.ouv&&!donne&&!abime&&!eg()&&b.s+a.s<150){const a3=await lire(f1,900),b3=await lire(f,900,sol);if(a3&&b3&&b3.s+a3.s<b.s+a.s){a=a3;b=b3}}if(eg())return{egal:1,")
+# la suite du bon coup est relue plus longtemps, reponse comprise : une lecture courte y voyait des gains que l'autre evite
+r("try{const pv=(a.pv||[]).slice();for(let k=0;k<2&&pv.length<7;k++)","try{let pv=(a.pv||[]).slice();{const h=new Chess(f);h.move(a.m.san);if(!h.game_over()&&csPerte(new Chess(f),pv,m.color=='w'?'b':'w',1,18)){const q=await sfPv(h.fen(),1200,undefined,16);if(q)pv=[a.m.san,...q.pv]}}for(let k=0;k<2&&pv.length<7;k++)")
+
 open('studio/app.html','w').write(h)
