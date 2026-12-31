@@ -48,4 +48,7 @@ r("return false};\n const nu=ALL.filter(","return false};\n if(o.grave&&o.l>=200
 # ---- 10. donner une piece ne passe jamais, meme si une lecture du moteur se trompe. Et une position tres gagnante ne depend plus d'un quart de pion
 r("if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||","if((o.ouv||o.jeu)&&donne&&v<150&&pnBilan(f,[w.san,...a.pv],me).b<=-2)return false;if(o.sur&&v>=300&&v<28e3&&s-v<.12*v)return true;if((o.ouv||o.jeu||o.sur)&&donne&&s-v>=30||")
 
+# ---- 11. un coup joue a la limite : une lecture longue de plus tranche, au lieu d'un avis qui change
+r("if(eg())return{egal:1,e:b?","if((o.jeu||o.ouv)&&!eg()&&b&&-a.s>-170&&b.s+a.s<190&&pnBilan(f,[w.san,...a.pv],me).b>=0){const a3=await lire(f1,2000),b3=await lire(f,1200,sol);if(a3&&b3){a=a3;b=b3}}if(eg())return{egal:1,e:b?")
+
 open('studio/app.html','w').write(h)
