@@ -42,4 +42,7 @@ r("if(R.bas&&!G.rp){const e=R.bas;","if(R.bas&&!G.rp&&(r!='w'||R.bas.l>=300)){co
 # ---- 8. « ta dame etait deja perdue » : seulement si aucun coup ne la sauvait
 r("return z&&z.captured==r.captured&&z.to==r.to})(new Chess(f)))return R0('calme'","return z&&z.captured==r.captured&&z.to==r.to})(new Chess(f))&&!g0.moves().some(s=>{const q=new Chess(f),y=q.move(s);return csPrend(q,e)[0]-(y.captured?PVV[y.captured]:0)<PVV[r.captured]/2}))return R0('calme'")
 
+# ---- 9. sa prise donne echec et vise une autre piece : c'est ce qu'il faut voir, pas le pion
+r("return false};\n const nu=ALL.filter(","return false};\n if(o.grave&&o.l>=200&&r&&!evite){const h=new Chess(g.fen());h.move(r.san);const q=h.in_check()&&hits(h,r.to).filter(s=>{const p=h.get(s);return p&&p.color==c&&/[nbrq]/.test(p.type)&&s!=m.from}).sort((a,b)=>PVV[h.get(b).type]-PVV[h.get(a).type])[0];if(q&&hits(h,r.to).some(s=>{const p=h.get(s);return p&&p.type=='k'&&p.color==c})&&!h.moves({verbose:true}).some(x=>x.to==r.to&&x.captured))return R0('fourchette',`Après <b>${fr(r.san)}</b>, ton roi est en échec, et s${PN[r.piece].replace(/^le /,'on ').replace(/^la /,'a ')} attaque aussi ${PM[h.get(q).type]} en ${q}.`)}\n const nu=ALL.filter(")
+
 open('studio/app.html','w').write(h)
