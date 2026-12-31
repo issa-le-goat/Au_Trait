@@ -61,4 +61,6 @@ r(":'Partie lue : aucune grosse erreur.'}</p>",":x.r=='p'?'Partie lue : pas de g
 # apres une victoire, meme regle pour la faute notee pendant la partie
 r("const mk0=G.rp?null:moPlus(G);A.mo=","const mk0=G.rp?null:(e=>e&&(over!='w'||e.l>=300)?e:null)(moPlus(G));A.mo=")
 
+# ---- 7. les noms : ni « Roque » ni « Diagonale » ne sont des mots a expliquer
+r("(?<![\\\\p{L}\\\\d'’-])(?:${x[0]})(?![\\\\p{L}\\\\d-])`,'iu')","(?<![\\\\p{L}\\\\d'’-]|Tonton |Dia la )(?:${x[0]})(?![\\\\p{L}\\\\d-])`,'iu')")
 open('studio/app.html','w').write(h)
