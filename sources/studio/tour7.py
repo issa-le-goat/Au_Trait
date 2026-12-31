@@ -38,4 +38,9 @@ cpErr=(M,me,dep,quit)=>{""")
 r("`Voici l'occasion que tu avais : <b>${fr(m.san)}</b>. Regarde la suite.`","`Voici l'occasion que tu avais : ${fr(m.san)}. Regarde la suite.`")
 r("i%2?'Quoi qu\\'il réponde, l\\'idée reste.':'La suite de l\\'idée.'","i%2?`Il répond ${fr(m.san)}.`:`Tu continues avec ${fr(m.san)}.`")
 
+# ---- 6. le compte des pieces donnees suit ce que Kavi signale, meme quand on est deja loin derriere
+r("G.e=(G.e||0)+1;x=(cs?","if(ajDonne(cz,200)&&!G.rp)G.pd1=[...(G.pd1||[]),G.m.length-1];G.e=(G.e||0)+1;x=(cs?")
+r("if(G.g)G.g=G.g.filter(e=>e.n<G.m.length);","if(G.g)G.g=G.g.filter(e=>e.n<G.m.length);if(G.pd1)G.pd1=G.pd1.filter(n=>n<G.m.length);")
+r("(G.g||[]).filter(e=>e.d).length]]","Math.max((G.pd1||[]).length,(G.g||[]).filter(e=>e.d).length)]]")
+
 open('studio/app.html','w').write(h)
