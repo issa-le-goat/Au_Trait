@@ -11,4 +11,12 @@ ajMenace=f=>{const g=""")
 r(" const y=pnFourche(z,e);if(y){const d=new Chess(z.fen());d.move(y);const V=hits(d,y.to).filter(s=>{const p=d.get(s);return p&&p.color==me&&(p.type=='k'||PVV[p.type]>PVV[y.piece])}).slice(0,3);"," const y=pnFourche(z,e)||ajFourche(z,me);if(y){const d=new Chess(z.fen());d.move(y);const V=mnVise(d,y.to).sort((a,b)=>PVV[g.get(b).type]-PVV[g.get(a).type]).slice(0,3);")
 r("'Ni mat en un coup, ni pièce à prendre, ni fourchette, ni pion qui devient une dame.'","'Je ne vois ni mat en un coup, ni pièce à prendre, ni fourchette. Regarde quand même ses échecs.'")
 
+# ---- 2. « tu perds ton cavalier » : seulement si la note du moteur suit. Sinon il se sauve, et la phrase dit « attaque »
+r("const consequence=(...a)=>","""/* x : une perte lue dans la suite, l : ce que mon coup coute, av : [ses points d'avance avant, sa note apres]. Un pion n'explique pas une grosse faute, et une piece perdue se voit dans la note */
+const csTenu=(x,l,av)=>{if(!x||l===undefined)return x;const v=L=>L.reduce((a,k)=>a+PVV[k],0),n=v(x.p)-v(x.c);return(n<2?l>=60&&l<250:l>=Math.min(900,110*n))&&(av===undefined||av[1]>=(n<2?50:90)*(av[0]+n))?x:null};
+const consequence=(...a)=>""")
+r("const x=csPerte(g0,[san,...(o.pv||[])],c,2,10),kr=","const x=csTenu(csPerte(g0,[san,...(o.pv||[])],c,2,10),o.l,[csMat(g0,e),ap]),kr=")
+r("const z=csPerte(g0,[san,...o.pv],c,1,18);if(z)return","const z=csTenu(csPerte(g0,[san,...o.pv],c,1,18),o.l,[csMat(g0,e),ap]);if(z)return")
+r("l-ap-100*csMat(g0,c)>=80*","l-ap-100*csMat(g0,c)>=115*")
+
 open('studio/app.html','w').write(h)
