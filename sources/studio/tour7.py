@@ -34,4 +34,8 @@ r("cpErr=(M,me,dep,quit)=>{","""/* je mate dans la foulee, ou j'ai tout repris t
 cpSac=(H,i,me,g)=>{const n=H.length-1;if(g.in_checkmate()&&g.turn()!=me&&n-i<=9)return true;let d=0;for(let j=i-1;j<=Math.min(n,i+6);j++){const m=H[j].m,s=m.color==me?1:-1;d+=s*((m.captured?prVal[m.captured]:0)+(m.promotion?prVal[m.promotion]-1:0))}return n>=i+6&&d>=0},
 cpErr=(M,me,dep,quit)=>{""")
 
+# ---- 5. du code visible dans la demonstration d'une occasion manquee
+r("`Voici l'occasion que tu avais : <b>${fr(m.san)}</b>. Regarde la suite.`","`Voici l'occasion que tu avais : ${fr(m.san)}. Regarde la suite.`")
+r("i%2?'Quoi qu\\'il réponde, l\\'idée reste.':'La suite de l\\'idée.'","i%2?`Il répond ${fr(m.san)}.`:`Tu continues avec ${fr(m.san)}.`")
+
 open('studio/app.html','w').write(h)
