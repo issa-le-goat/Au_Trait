@@ -29,4 +29,11 @@ r("if(!vif())return null;const bas=bascule(E,G.me),basA=bascule(E,G.me=='w'?'b':
 r("habTxt(cause(bas.f,bas.m,r,-v*y.s,bas.b,{grave:1})","habTxt(cause(bas.f,bas.m,r,-v*y.s,bas.b,{grave:1,l:bas.l,...(y&&y.pv?{pv:y.pv}:{})})")
 r("-v*y.s,x.b,{grave:1}).t","-v*y.s,x.b,{grave:1,l:(x.s-y.s)*v,...(y.pv?{pv:y.pv}:{})}).t")
 
+# ---- 5. un sacrifice qui mate se felicite
+r(" if(m.t=='beau'||m.t=='meilleur')return P("," const sm=x.c==me&&y&&y.s*(me=='w'?1:-1)>=28e3&&suSac(x.f,mv(x.f,x.m));if((m.t=='beau'||m.t=='meilleur')&&sm)return P(`${J} : tu donnes ${PM[mv(x.f,x.m).piece]}, et le mat est forcé. Bravo.`);\n if(m.t=='beau'||m.t=='meilleur')return P(")
+
+r("if(b&&biEcart(x.s*v,b.s)>=60&&b.s<500)C.push({k,m,e:biEcart(x.s*v,b.s)})","const sm=E[k+1].s*v>=28e3&&suSac(x.f,m);if(b&&biEcart(x.s*v,b.s)>=60&&(b.s<500||sm&&b.s<28e3))C.push({k,m,e:biEcart(x.s*v,b.s)+(sm?1e4:0)})")
+
+r("const e=biEcart(a.s,b.s);if(e>=80&&(!r||e>r.e))r={k:c.k,s:a.s,second:b.s,e,beau:biBeau(E,c.k,a.s,b.s)}","const sm=c.e>=1e4,e=biEcart(a.s,b.s)+(sm?1e4:0);if(e>=80&&(!r||e>r.e))r={k:c.k,s:a.s,second:b.s,e,beau:sm||biBeau(E,c.k,a.s,b.s)}")
+
 open('studio/app.html','w').write(h)
