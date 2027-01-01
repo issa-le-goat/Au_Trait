@@ -148,6 +148,7 @@ python3 studio/tour8.py
 python3 studio/plan-du-jour.py
 python3 studio/tour9.py
 python3 studio/tour10.py
+python3 studio/tour11.py
 python3 studio/doublons.py
 python3 studio/build.py
 echo ok
