@@ -15,7 +15,7 @@ r("'Ni mat en un coup, ni pièce à prendre, ni fourchette, ni pion qui devient 
 r("const consequence=(...a)=>","""/* x : une perte lue dans la suite, l : ce que mon coup coute, av : [ses points d'avance avant, sa note apres]. Un pion n'explique pas une grosse faute, et une piece perdue se voit dans la note */
 const csTenu=(x,l,av)=>{if(!x||l===undefined)return x;const v=L=>L.reduce((a,k)=>a+PVV[k],0),n=v(x.p)-v(x.c);return(n<2?l>=60&&l<250:l>=Math.min(900,110*n))&&(av===undefined||av[1]>=(n<2?50:90)*(av[0]+n))?x:null};
 const consequence=(...a)=>""")
-r("const x=csPerte(g0,[san,...(o.pv||[])],c,2,10),kr=","const x=csTenu(csPerte(g0,[san,...(o.pv||[])],c,2,10),o.l,[csMat(g0,e),ap]),kr=")
+r("const x=csPerte(g0,[san,...(o.pv||[])],c,2,10),kr=","const x=csTenu(csPerte(g0,[san,...(o.pv||[])],c,2,10),/* sa reponse ne prend rien, et toutes mes pieces peuvent encore se sauver : rien n'est perdu d'avance */!r.captured&&!h.in_check()&&!csPiege(h,c)&&o.l<350?0:o.l,[csMat(g0,e),ap]),kr=")
 r("const z=csPerte(g0,[san,...o.pv],c,1,18);if(z)return","const z=csTenu(csPerte(g0,[san,...o.pv],c,1,18),o.l,[csMat(g0,e),ap]);if(z)return")
 r("l-ap-100*csMat(g0,c)>=80*","l-ap-100*csMat(g0,c)>=115*")
 
