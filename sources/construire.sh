@@ -145,6 +145,7 @@ python3 studio/phrases.py
 python3 studio/bilan-plein.py
 python3 studio/tour7.py
 python3 studio/tour8.py
+python3 studio/plan-du-jour.py
 python3 studio/doublons.py
 python3 studio/build.py
 echo ok

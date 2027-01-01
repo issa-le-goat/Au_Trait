@@ -1015,5 +1015,22 @@ def p436():
         g.wait_for_timeout(1000)
     b=g.locator('#ctl button').all_inner_texts();ok('mat du berger : pas de « Trouve mieux »','Voir le bilan' in b and not g.evaluate("!!X.A.mo"),[b,g.evaluate("JSON.stringify(X.A.mo)")]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(437)
+def p437():
+    """le plan du jour suit les faiblesses vues dans les parties et les problemes ; « En prise ? » pour les petits niveaux"""
+    G="""([n,oc,c,el])=>{const F=X.ev('PUZZLES').filter(p=>p.c=='fourchettes'&&p.start&&p.mv&&X.ev('pjMotif')(p.start,p.mv[0][0])=='fourchettes').slice(0,n);X.P.err=F.map((p,i)=>({i:'t'+i,f:p.start,y:new X.Chess(p.start).moves().find(s=>s!=p.mv[0][0]),b:p.mv[0][0],x:'',o:'Contre Dia',c}));X.P.oc=Array(oc).fill(['2026-12-30','fourchettes']);X.P.el=el;const q=X.ev('pjFais')();return[X.ev('pjFaibles')(),q.map(s=>s.t+':'+((X.ev('PUZZLES').find(p=>p.k==s.k)||{}).c||''))]}"""
+    g=ouvre(lvl=1,el=1100)
+    try:g.wait_for_function("X.ev('PUZZLES').length>500",timeout=20000)
+    except Exception:pass
+    f,q=g.evaluate(G,[4,1,'Occasion manquée',1100]);ok('fourchettes ratées en partie : cinq problèmes de fourchettes',q.count('pb:fourchettes')==5 and 'ep:' not in q,q);ok('  la preuve est chiffrée',f[0]['p']=='Dans tes parties : 4 ratées sur 5 occasions.',f)
+    f,q=g.evaluate(G,[4,0,'Pièce laissée en prise',1100]);ok('deux faiblesses : trois exercices, puis deux',len([x for x in q if x[:2] in('pb','mn')])==5 and len(f)==2,[f,q]);ok('  niveau 1100 : pas de « En prise ? »','ep:' not in q,q)
+    f,q=g.evaluate(G,[3,0,'Pièce laissée en prise',800]);ok('  niveau 800 : « En prise ? » reste','ep:' in q,q)
+    f,q=g.evaluate(G,[3,9,'Occasion manquée',1100]);ok('fourchettes presque toujours trouvées : pas une faiblesse',not any(x['c']=='fourchettes' for x in f),f)
+    f,q=g.evaluate(G,[1,0,'Occasion manquée',1100]);ok('une seule occasion ratée ne suffit pas',f==[],f)
+    n=g.evaluate("()=>{X.P.oc=[];X.ev('pjSaisi')({m:'e4 e5 Nc3 Qf6 Nd5 a6 Nxc7+ Kd8'.split(' '),ok:[{n:6,s:'Nxc7+'}]});return X.P.oc.map(x=>x[1])}");ok('une fourchette réussie en partie est comptée',n==['fourchettes'],n)
+    g.evaluate(G,[4,1,'Occasion manquée',1100]);g.evaluate('X.save()');va(g,'jouer',500);va(g,'',900);t=re.sub(r'\\s+',' ',g.locator('.pj').first.inner_text());ok('la carte nomme la faiblesse','Ton point faible du moment : fourchettes' in t and 'Fourchettes : 5 problèmes' in t,t)
+    for w in(320,1280):g.set_viewport_size({'width':w,'height':700});g.wait_for_timeout(200);ok(f'  rien ne dépasse à {w}',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+    g.set_viewport_size({'width':390,'height':844});g.locator('#sea').click();g.wait_for_timeout(1500);ok('  le plan démarre',g.evaluate("location.hash").startswith('#e-') and g.evaluate("X.P.sea.c")=='fourchettes',g.evaluate('location.hash'));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
