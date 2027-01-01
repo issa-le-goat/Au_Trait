@@ -159,7 +159,9 @@ def p102():
     g=ouvre(xp=xp,cv=8);g.wait_for_function("X.ev('ready')");va(g,'jour',1200)
     if g.locator('#jb').count():
         g.evaluate("(()=>{const p=X.ev('jbPos')();window.M=[];const c=new X.Chess(p.start);p.mv.forEach((m,i)=>{const v=X.ev('mk')(c,m[0]);if(i%2==0)M.push([v.from,v.to])})})()")
-        for m in g.evaluate('M'):joue(g,*m);g.wait_for_timeout(1000)
+        for m in g.evaluate('M'):
+            joue(g,*m);g.wait_for_timeout(1000)
+            if g.locator('.pro button').count():g.locator('.pro button').first.click();g.wait_for_timeout(1000)
         g.wait_for_timeout(3000);ok('position du jour : l\'explication reste lisible',g.evaluate('X.P.xp')>xp and g.locator('.unl').count()==0,g.locator('#jbt').inner_text());va(g,'problemes',4000);ok('  ouvert ensuite',g.locator('.unl').count()==1)
     g.close()
 

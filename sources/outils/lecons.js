@@ -10,7 +10,9 @@ const base=require('../lessons.js'),LESS=base.slice(),lire=n=>fs.readFileSync('s
 /* forteresse : Stockfish 10 la croit perdue, Stockfish 19 (14 secondes) donne 0,00 */
 const VU19=[...['Kf1','Kh1','Kh2'].map(k=>k+' 6k1/8/8/8/3q4/7R/6P1/6K1'),
 /* plusieurs coups gagnent, et la note de Stockfish 10 varie d'une fois a l'autre. Stockfish 19, 25 millions de positions : +6,4 et +6,0. Le gain est controle a part (gainNulle) */
-'Rd2 1r6/8/8/1P2k3/1K6/8/7R/8','Re2 6r1/8/8/3k2P1/6K1/8/R7/8'];
+'Rd2 1r6/8/8/1P2k3/1K6/8/7R/8','Re2 6r1/8/8/3k2P1/6K1/8/R7/8',
+/* Stockfish 10 hesite avec Rd7. Stockfish 19, profondeur 25 : Rd4 est le meilleur coup (-0,09), Rd7 perd (-2,50) */
+'Rd4 8/5pk1/6p1/7p/p6P/r5P1/3R1PK1/8'];
 const go=(f,c)=>new Promise(r=>{let s=0,pv='';on=l=>{const m=/ score (cp|mate) (-?\d+)\b(?! (?:upper|lower)bound).* pv (.+)/.exec(l);if(m){s=m[1]=='cp'?+m[2]:3e4*Math.sign(+m[2]||-1);pv=m[3]}if(l.startsWith('bestmove'))r({s,pv})};k.postMessage('position fen '+f);k.postMessage('go '+c)});
 const B=x=>Math.max(-1e3,Math.min(1e3,x));let ko=0,n=0;const ok=(t,c,x='')=>{n++;if(!c){ko++;console.log('RATE',t,x)}};
 const F='abcdefgh',CASES=[...F].flatMap(c=>[1,2,3,4,5,6,7,8].map(r=>c+r)),V={p:1,n:3,b:3,r:5,q:9,k:0},NOM={roi:'k',dame:'q',tour:'r',fou:'b',cavalier:'n',pion:'p'},pcs=(g,q)=>CASES.map(s=>({s,...g.get(s)})).filter(p=>p.type&&q(p));
