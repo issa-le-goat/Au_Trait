@@ -46,6 +46,8 @@ r(" if(z.k=='rate')return'Avant chaque coup,"," if(z.mat)return'Quand son roi es
 r("let a=await coPrep(f);if(!a)return null;","let a=await coPrep(f);if(!a)return null;if(a.s>600&&a.s<28e3&&/#$/.test(a.pv[a.pv.length-1]||'')&&a.pv.length%2){const z=await sfPv(f,1200,null,15).catch(()=>null);if(z&&z.s>=a.s)a=z}")
 # entre l'erreur et la gaffe aussi, une derniere lecture avant de reprocher
 r("if(d2>=(pr?40:90)&&d2<250){","if(d2>=(pr?40:90)&&d2<420){")
+# deja perdu, et une piece de plus donnee : la relecture garde l'ecart
+r("if(y.s>=x.s)a={...a,s:y.s,m,pv:y.pv};else","if(a.s<=-700&&x.s-y.s>=150)a=x;else if(y.s>=x.s)a={...a,s:y.s,m,pv:y.pv};else")
 # un mat reste un mat : la relecture a temps egal ne doit pas le remplacer par une note
 r("if(d>=60&&d<400&&a.s>-700){","if(d>=60&&d<(m.captured?800:400)&&a.s>(m.captured?-1e3:-700)&&a.s<28e3){/* une prise se relit toujours : l'echange change tout */")
 # un mat rate, et une premiere lecture trop courte croit l'avantage perdu : on relit plus longtemps
