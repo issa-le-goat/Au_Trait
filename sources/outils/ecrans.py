@@ -1065,5 +1065,30 @@ def p438():
     g.evaluate('X.save()');va(g,'jouer',400);va(g,'',800);t=g.locator('body').inner_text();ok('l\'accueil nomme le point faible','fourchettes' in t.lower(),t[:200])
     x=g.evaluate("X.ev('pjDit')('enprise')");ok('  jamais « en prise ? » dans une phrase',x=='pièces laissées en prise',x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(439)
+def p439():
+    """tour 10 : ce qu'on vient de laisser passer passe avant ce que l'autre peut punir"""
+    g=ouvre(lvl=1,el=1000);g.wait_for_function("X.ev('ready')")
+    K=lambda f,m:g.evaluate("""async([F,m])=>{const ev=X.ev,z=await ev('coJuge')(F,new X.Chess(F).move(m)),b=new X.Chess(F).move({...z.c0.m,promotion:'q'}).san,l=Math.max(90,ev('coPerte')(z.c0.s,-z.ck.s));return ev('cause')(F,m,z.ck.m,z.ck.s,b,{grave:l>=170,pv:z.ck.pv,pv0:z.c0.pv,l,s0:z.c0.s}).t.replace(/<[^>]*>/g,'')}""",[f,m])
+    S='rnbqk2r/ppp1bpp1/4pB1p/3p4/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6'
+    for f,m,x in((S,'b6','son fou en f6'),(S,'dxc4','son fou en f6'),('r3q1k1/ppp1nrpp/8/6N1/2B3b1/3P4/P1P1QPPP/bR4K1 w - - 2 16','f3','son fou en g4'),('r5k1/ppp2qpp/8/6N1/6b1/3P1P2/P1Pb2PP/1R4K1 w - - 0 20','a4','sa dame en f7'),('b1r2rk1/2p2ppp/Q3p3/3p4/1q6/1PN1B3/P1P1BPPP/R4RK1 b - - 0 20','h5','son cavalier en c3')):
+        t=K(f,m);ok('pièce à prendre oubliée : '+m,'Tu pouvais prendre '+x in t,t)
+    t=K('r1b1r1k1/1p1p1p1p/1p1b1P2/p4Q2/3P4/2P3p1/PP4B1/R5K1 w - - 0 21','Bd5');ok('mat en deux raté : nommé','Tu avais un mat en 2 coups' in t,t)
+    t=K('r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4','Ng5');ok('  une pièce donnée reste dite',' perds ton cavalier' in t,t)
+    x=g.evaluate("""async()=>{const F='1rb5/1p3k2/3p1P2/1pbP4/p5Q1/P1P1r1p1/1P6/5R1K w - - 0 32',z=await X.ev('coJuge')(F,new X.Chess(F).move('Rf5'));return X.ev('coPerte')(z.c0.s,-z.ck.s)}""");ok('toujours gagnant : plus jamais « Gaffe »',x<170,x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+@point(440)
+def p440():
+    """tour 10 : plan, menaces, partie en cours, devoir, course"""
+    g=ouvre(lvl=1,el=1100);g.wait_for_function("X.ev('ready')")
+    x=g.evaluate("""()=>{const F=X.ev('PUZZLES').filter(p=>p.c=='fourchettes'&&p.start&&p.mv&&X.ev('pjMotif')(p.start,p.mv[0][0])=='fourchettes').slice(0,3);X.P.err=F.map((p,i)=>({i:'t'+i,f:p.start,y:'x',b:p.mv[0][0],x:'',o:'Contre Dia',c:'Occasion manquée'}));X.P.sr={};X.P.err.forEach(e=>X.P.sr['e:'+e.i]={b:0,d:Date.now()});const n=()=>X.ev('pjFais')().filter(s=>s.t=='e').length,o=[n()];X.P.err.forEach(e=>X.ev('srOk')('e:'+e.i));o.push(n(),X.ev('pjFaibles')()[0].p);for(let i=0;i<9;i++)X.ev('glNote')('fourchettes','r','z'+i);o.push(X.ev('pjFaibles')().length);return o}""")
+    ok('plan : mes erreurs, puis elles se reposent une fois corrigées',x[:2]==[3,0],x);ok('  mes corrections sont dites','Toutes corrigées depuis' in x[2],x[2]);ok('  point faible battu : il disparaît',x[3]==0,x)
+    i=g.evaluate("X.ev('PUZZLES').findIndex(p=>p.c=='enfilades'&&p.start&&!p.soft&&p.mv)");va(g,f'p-{i}',700)
+    g.evaluate("i=>{const c=new X.Chess(X.B.g.fen()),p=X.ev('PUZZLES')[i],m=c.moves({verbose:true}).find(m=>{const d=new X.Chess(c.fen());d.move(m);return m.san!=p.mv[0][0]&&!d.in_checkmate()});X.B.on({from:m.from,to:m.to,promotion:m.promotion})}",i);g.wait_for_timeout(700);va(g,'problemes',400)
+    x=g.evaluate("X.P.gl.slice(-1)[0].slice(1,3)");ok('problème raté puis quitté : compté',x==['enfilades','e'],x)
+    i=g.evaluate("X.ev('MEN').find(x=>x[1].startsWith('rn2kbnr/ppp1pppp/8/4q1N1'))[0]");va(g,'menace-'+i,1200);g.get_by_text('Montrer la menace').click();g.evaluate("X.B.on({from:'e5',to:'g5'})");g.wait_for_timeout(700);t=g.locator('#panel').inner_text();ok('menaces : la dame donnée est dite','tu perds ta dame' in t,t[:200])
+    g.evaluate("()=>{X.P.game={b:'roque',me:'w',m:['e4','e5','Nf3','Nc6','Bc4']};X.save()}");va(g,'jouer',500);g.locator('[data-bot=kavi]').first.click();g.wait_for_timeout(400);ok('une partie en cours : on demande avant',g.evaluate("X.P.game.b")=='roque' and g.locator('#jgn').count()==1);g.locator('#jgn').click();g.wait_for_timeout(500);ok('  puis la nouvelle commence',g.evaluate("X.P.game.b")=='kavi')
+    h=g.evaluate("""()=>{const l=X.ev('PUZZLES').filter(p=>p.c=='fourchettes'&&X.ev('coBon')(p)).slice(0,2).map(p=>p.k);X.P.dve={abcdef12:{r:[0,1],s:5}};X.save();return X.ev('ajU')('faire',{v:1,i:'abcdef12',t:'Test',l}).split('#')[1]}""");va(g,h,900);t=g.locator('#list').inner_text();ok('devoir : le corrigé des ratés','Le corrigé' in t and 'reviendront' in t,t[:200])
+    g.evaluate("()=>{document.querySelector('#hb').className='';X.ev('list')('problemes',X.ev('top_')('Ton premier record !','','<button class=\"back\" data-go=\"course\">x</button>','aQ')+'</div></header>');X.ev('topBar')()}");g.wait_for_timeout(300);ok('petit en-tête : la barre ne cache pas le titre',not g.evaluate("document.querySelector('#hb').classList.contains('dk')"));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

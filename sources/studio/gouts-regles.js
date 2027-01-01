@@ -6,7 +6,7 @@ function gouScores(G,now,ids){const S={};for(const c of ids)S[c]={n:0,k:0,w:0,b:
  for(const[t,c,s]of G){const x=S[c];if(!x)continue;const w=.5**(Math.max(0,now-t)/GDEM);if(s=='+'||s=='-'){x.g+=s=='+'?w:-w;x.gw+=w;continue}if(s=='p'){x.q=(x.q||0)+1;x.g-=w*.34;x.gw+=w*.34;continue}x.n++;x.w+=w;x.b+=w*(s=='e'?1:s=='i'?.7:0);if(s=='r')x.k++}
  const o={};for(const c of ids){const x=S[c];o[c]={n:x.n,v:x.n+(x.q||0),f:(x.b+.3)/(x.w+1),a:Math.min(1,Math.max(0,.5+x.g/(2*(x.gw+.5)))),r:x.w?1-x.b/x.w:0}}return o}
 /* les trois paniers. Une idee n'y entre que si la raison affichee est vraie */
-const gouRate=x=>x.n>=2&&x.f>=.42,gouAime=x=>x.a>=.65,gouBien=x=>x.n>=3&&x.r>=.7&&x.a>=.4;
+const gouRate=x=>x.n>=3&&x.f>=.42,gouAime=x=>x.a>=.65,gouBien=x=>x.n>=3&&x.r>=.7&&x.a>=.4;
 function gouPaniers(O,ids){const f=ids.filter(c=>gouRate(O[c])).map(c=>[c,O[c].f**2*(O[c].a<.35?.4:1)]);let a=ids.filter(c=>gouAime(O[c])).map(c=>[c,O[c].a]);if(!a.length)a=ids.filter(c=>gouBien(O[c])).map(c=>[c,O[c].r]);return{f,a,d:ids.map(c=>[c,(O[c].a<.35?.4:1)/(1+Math.min(12,O[c].v))+.05])}}
 const gouTir=(L,u)=>{let s=L.reduce((a,x)=>a+x[1],0)*u;for(const x of L)if((s-=x[1])<0)return x[0];return L.length?L[L.length-1][0]:null};
 /* tire une idee et sa raison. suite : les idees qui viennent d'etre jouees ; jamais trois fois la meme */
