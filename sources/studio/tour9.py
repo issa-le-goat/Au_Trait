@@ -10,6 +10,9 @@ pvLong=C=>Promise.race(""")
 r("r=z.m;pv=z.pv}return{c0:{s:a.s,m:a.m,pv:a.pv}","""r=z.m;pv=z.pv}if(b!=a&&a.s-b.s>=80&&Math.abs(b.s)<28e3){const g=new Chess(f);g.move(m.san);pv=await pvPlus(g.fen(),pv);/* deja perdu, et mon echange rend autant qu'il donne, mieux que la suite conseillee : rien a reprocher */if(m.captured&&a.s<=-450&&a.s-b.s<400){const q=new Chess(g.fen()),x=pv[0]&&q.move(pv[0]),z=Math.max(pnBilan(f,[m.san,...pv],m.color).b,x&&!q.game_over()?PVV[m.captured]-(x.captured?PVV[x.captured]:0)+csGagne(q)[1]:-9);if(z>=-2&&z>pnBilan(f,a.pv||[],m.color).b)a={...a,s:b.s+75}}}return{c0:{s:a.s,m:a.m,pv:a.pv}""")
 r("y.b=bas.x=q.pv[0];y.pv=q.pv}","y.b=bas.x=q.pv[0];y.pv=await pvPlus(y.f,q.pv);if(!vif())return null}")
 
+# un pion ou une piece laisses en prise : la suite doit aller assez loin pour dire s'ils sont vraiment perdus
+r("const pr=(()=>{try{return!m.captured&&!!csPerte(new Chess(f),[m.san,...y.pv],m.color,1,9)}","const yv=nu&&y.pv.length<8?await pvPlus(f,y.pv,8):y.pv,pr=(()=>{try{return!m.captured&&!!csPerte(new Chess(f),yv[0]==m.san?yv:[m.san,...yv],m.color,1,9)}")
+
 # sa prise me laisse en prendre une autre : « tu perds ta dame contre une tour » serait faux
 r("const juste=!pe||!lg||","const rend=pe&&m.captured&&!h.game_over()?(x=>x[0]&&x[0].to!=r.to?x[1]:0)(csGagne(h)):0,juste=!(pe&&rend&&val(pe.p)-val(pe.c)-rend<1.5)&&(!pe||!lg||")
 r("vrai&&val(pe.p)-val(pe.c)+vrai.b<1.5;if(pe&&!juste)","vrai&&val(pe.p)-val(pe.c)+vrai.b<1.5);if(pe&&!juste)")
