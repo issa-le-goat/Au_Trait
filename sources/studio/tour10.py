@@ -44,8 +44,10 @@ r("x.b,{grave:p>=170,","x.b,{grave:p>=170,s0:x.s*(x.c=='w'?1:-1),")
 r(" if(z.k=='rate')return'Avant chaque coup,"," if(z.mat)return'Quand son roi est exposé, cherche d\\'abord tous tes échecs.';if(z.g&&/^Tu pouvais prendre/.test(z.t))return'Avant chaque coup, regarde ce que tu peux prendre, surtout la pièce qui vient de bouger.';if(z.k=='rate')return'Avant chaque coup,")
 # la suite mene au mat, mais la note ne le dit pas encore : on relit
 r("let a=await coPrep(f);if(!a)return null;","let a=await coPrep(f);if(!a)return null;if(a.s>600&&a.s<28e3&&/#$/.test(a.pv[a.pv.length-1]||'')&&a.pv.length%2){const z=await sfPv(f,1200,null,15).catch(()=>null);if(z&&z.s>=a.s)a=z}")
+# entre l'erreur et la gaffe aussi, une derniere lecture avant de reprocher
+r("if(d2>=(pr?40:90)&&d2<250){","if(d2>=(pr?40:90)&&d2<420){")
 # un mat reste un mat : la relecture a temps egal ne doit pas le remplacer par une note
-r("if(d>=60&&d<400&&a.s>-700){","if(d>=60&&d<400&&a.s>-700&&a.s<28e3){")
+r("if(d>=60&&d<400&&a.s>-700){","if(d>=60&&d<(m.captured?800:400)&&a.s>(m.captured?-1e3:-700)&&a.s<28e3){/* une prise se relit toujours : l'echange change tout */")
 # un mat rate, et une premiere lecture trop courte croit l'avantage perdu : on relit plus longtemps
 r("}/* une occasion manquee : la suite du bon coup","}if(b!=a&&a.s>=28e3&&b.s<700){const y=await sfPv(f,2000,m,17);if(y.s>b.s)b=y;if(b.s>-300&&b.s<700&&b.pv.length){const g=new Chess(f);for(const s of b.pv)if(!g.move(s))break;if(!g.game_over()){const z=await sfPv(g.fen(),500,undefined,12),v=g.turn()==m.color?z.s:-z.s;if(v>b.s)b={...b,s:v}}}}/* une occasion manquee : la suite du bon coup")
 

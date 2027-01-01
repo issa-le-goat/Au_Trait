@@ -82,7 +82,7 @@ def p4():
 def p5():
     g=ouvre();M='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 d5 exd5 Nxd4 Qa4+ Bd7 Qa5 Bb6 Qa3 Nc2+ Ke2 Nxa3 Nxa3 e4 Nd4 Bg4+'.split()
     partie(g,'roque',M);g.wait_for_timeout(800);g.locator('#ctl button',has_text='Abandonner').click();g.wait_for_timeout(200);g.locator('#ctl button',has_text='Sûr').click();t=plein(g)
-    ok('le bilan donne l\'habitude','À retenir Avant de bouger ta dame, vérifie quelles pièces peuvent l\'attaquer.' in t,t[:330]);ok('sans erreur',not g.er,g.er[:1]);g.close()
+    ok('le bilan donne l\'habitude','À retenir Avant chaque coup, regarde ce que tu peux prendre, surtout la pièce qui vient de bouger.' in t,t[:330]);ok('sans erreur',not g.er,g.er[:1]);g.close()
 
 def faux(g,p):
     m=g.evaluate("p=>{const c=new X.Chess(p.f),s=c.moves({verbose:true}).find(m=>!(m.from==p.a&&m.to==p.b)&&!/[#=]/.test(m.san));return[s.from,s.to]}",p);joue(g,*m)
