@@ -1034,5 +1034,36 @@ def p437():
     for w in(320,1280):g.set_viewport_size({'width':w,'height':700});g.wait_for_timeout(200);ok(f'  rien ne dépasse à {w}',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     g.set_viewport_size({'width':390,'height':844});g.locator('#sea').click();g.wait_for_timeout(1500);ok('  le plan démarre',g.evaluate("location.hash").startswith('#e-') and g.evaluate("X.P.sea.c")=='fourchettes',g.evaluate('location.hash'));ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(438)
+def p438():
+    """tour 9 : suite trop courte, fourchette nommee, dame perdue a la relecture, un coup une reponse, mes fourchettes dans le plan"""
+    g=ouvre(lvl=1,el=1000);g.wait_for_timeout(800);sp=lambda h:re.sub('<.*?>','',h or '').replace('\u00a0',' ')
+    C=lambda f,s,n:[[sp(x[0]),x[1]] for x in g.evaluate("""async([F,s,n])=>{const O=[];for(let i=0;i<n;i++){const g=new X.Chess(F),m=g.move(s),j=await X.ev('coJuge')(F,m);O.push([X.ev('cause')(F,m.san,j.ck.m,j.ck.s,new X.Chess(F).move(j.c0.m).san,{grave:1,pv:j.ck.pv,pv0:j.c0.pv,l:j.c0.s+j.ck.s}).t,X.ev('coPerte')(j.c0.s,-j.ck.s)])}return O}""",[f,s,n])]
+    L=C('3rkr2/1p3p2/pP3Q2/q7/5N2/P2b4/1P1R1P2/4KR2 b - - 6 31','Qxd2+',4);ok('dame contre deux tours : pas de reproche',all(x[1]<80 for x in L),L)
+    F='rnb1kbnr/pppp1pp1/7p/1N2p3/4P2q/8/PPPP1PPP/R1BQKBNR w KQkq - 0 4';L=C(F,'d3',1)+C(F,'a3',1)+C(F,'Be2',1);ok('fourchette ratée : nommée, avec les deux pièces',all('fourchette' in x[0] and 'Cxc7+' in x[0] and 'son roi et sa tour' in x[0] for x in L),L)
+    L=C('rnbqk2r/pppp1ppp/3bpn2/8/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 3 4','a3',1)+C('rnbqkb1r/pppp1ppp/8/4p3/2B1N3/8/PPPP1PPP/R1BQK1NR b KQkq - 0 4','a6',2);ok('  de pion aussi',all('fourchette' in x[0] for x in L),L)
+    R=lambda f,s,b,o:g.evaluate("""async([F,s,b,o])=>{const O=[];for(let i=0;i<4;i++){const r=await X.ev('pnJuge')(new X.Chess(F),new X.Chess(F).move(s),b,o);O.push(!!r.egal)}return O}""",[f,s,b,o])
+    x=R('r2qk1nr/pppbb1p1/2n4p/1B1Npp2/3P3B/4PN2/PPP2PPP/R2QK2R w KQkq - 0 1','Nxe5',{'from':'d5','to':'e7','promotion':'q'},{'sur':1});ok('« En prise ? » : Cxe5 toujours accepté',all(x),x)
+    x=R('rnbq1rk1/ppp2ppp/5n2/3p4/1b1P1B2/P1N2N2/1P2PPPP/R2QKB1R b KQ - 0 7','Nh5','Bxc3+',{'large':70,'jeu':1});ok('« Trouve mieux » : Ch5, toujours la même réponse',len(set(x))==1,x)
+    x=R('r1bqk2r/ppppbppp/5n2/4n1N1/2B1Pp2/2N5/PPPP2PP/R1BQK2R w KQkq - 4 7','Bxf7+','Be2',{'large':70,'jeu':1});ok('  donner un fou reste refusé',not any(x),x)
+    E=lambda m:g.evaluate("m=>{const e=X.ev('cpErr')(m.split(' '),'w');return e?e.d:''}",m)
+    t=E('e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 h6 d3 dxc6 O-O Bd6 a3 Nf6 b3 O-O');ok('un fou qui vient de prendre un cavalier n\'est pas donné pour rien','rien eu en échange' not in t,t)
+    t=E('e4 e5 Nf3 Nc6 Bc4 h6 Bxf7+ Kxf7 a3 Nf6 b3 d5 h3 Be6 g3 a6');ok('  un fou vraiment donné est dit',t!='' ,t);g.close()
+    g=ouvre(imp={'u':'moi','t':1,'g':[{'me':'b','r':'p','o':'Bob','d':'2026-12-20','id':'cc00002','L':{'k':0,'i':0},'bl':[],'m':'e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+ Qe7 Nxe7 Bxe7'}]});g.wait_for_function("X.ev('ready')");va(g,'relire-cc00002',500)
+    for _ in range(25):
+        if g.locator('.rll button').count():break
+        g.wait_for_timeout(1000)
+    g.locator('.rll button',has_text='Coup 4').first.click()
+    for _ in range(12):
+        g.wait_for_timeout(700)
+        if not g.locator('#rlw').count():break
+    t=g.locator('#panel').inner_text();ok('relire sa partie : la dame perdue est dite','tu perds ta dame contre un cavalier' in t,t[:300]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    g=ouvre(lvl=1,el=1100)
+    try:g.wait_for_function("X.ev('PUZZLES').length>500",timeout=20000)
+    except Exception:pass
+    x=g.evaluate("""()=>{const q=new X.Chess(),V=[];for(const s of ['a3','a6','b3','b6']){V.push({i:'v'+V.length,f:q.fen(),y:'h3',b:'e4',x:'e5',o:'Contre Dia',c:'Menace non vue'});q.move(s)}const F=X.ev('PUZZLES').filter(p=>p.c=='fourchettes'&&p.start&&p.mv&&X.ev('pjMotif')(p.start,p.mv[0][0])=='fourchettes').slice(0,2).map((p,i)=>({i:'t'+i,f:p.start,y:'x',b:p.mv[0][0],x:'',o:'Contre Dia',c:'Occasion manquée'}));X.P.err=[...V,...F];X.P.oc=[];X.P.el=1100;const l=X.ev('pjFais')(),pb=l.filter(s=>s.t=='pb').map(s=>X.ev('PUZZLES').find(p=>p.k==s.k).mv[0][0]);return[l.slice(0,3).map(s=>s.k),pb]}""");ok('mes fourchettes ratées d\'abord','t0' in x[0],x);ok('  des fourchettes avec échec et sans échec',0<len([s for s in x[1] if '+' in s])<5,x[1])
+    g.evaluate('X.save()');va(g,'jouer',400);va(g,'',800);t=g.locator('body').inner_text();ok('l\'accueil nomme le point faible','fourchettes' in t.lower(),t[:200])
+    x=g.evaluate("X.ev('pjDit')('enprise')");ok('  jamais « en prise ? » dans une phrase',x=='pièces laissées en prise',x);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

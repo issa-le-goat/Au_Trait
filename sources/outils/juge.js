@@ -2,9 +2,9 @@
 const fs=require('fs'),h=fs.readFileSync('studio/app.html','utf8'),{Chess}=(m=>m.Chess?m:{Chess:m})(require('chess.js')),k=require('../../stockfish.asm.js')();
 const L=(a,b)=>{const i=h.indexOf(a);if(i<0)throw a;return h.slice(i,h.indexOf(b,i)+b.length)},hook={f:()=>{}};k.onmessage=m=>hook.f(String(m&&m.data!=null?m.data:m));
 const sfLoad=async()=>({post:c=>k.postMessage(c),hook:f=>hook.f=f});
-const{coJuge,coPerte,QL,biBON}=eval('(()=>{'+L('const biB=','biOUV=10;')+L('const QL=','\n')+L('let sfQ=','return biPer(d,a,b)};')+';return{coJuge,coPerte,QL,biBON}})()');
 /* les regles du materiel, dont le bilan a besoin */
 const REG="const F='abcdefgh';const fr=x=>x;"+L('const xy=','\n')+L('const PN={','k:100};')+L('function hits(','return o}')+L('const ALL=','\n')+L('const by=','\n')+L('/* ==== ce qu\'un coup perd','/*FIN*/');
+const{coJuge,coPerte,QL,biBON}=eval('(()=>{'+REG+'const '+L('pnNet=(P,C)=>','c:c.sort(t)}}')+';const '+L('csTour=(g,c)=>','?h:null}')+';const '+L('csGagne=g=>','if(v>b[0])b=[v,s]}return b}')+';const '+L('csPerte=(g0,pv,c','ok.p.length?ok:null}')+';const '+L('pnBilan=(f,L,me)','(J.find(pres)||z),pr}}')+';'+L('const biB=','biOUV=10;')+L('const QL=','\n')+L('let sfQ=','return biPer(d,a,b)};')+'return{coJuge,coPerte,QL,biBON}})()');
 let ko=0;const ok=(n,c,x='')=>{if(!c)ko++;console.log(c?'OK  ':'RATE',n,x)};
 const juge=async s=>{const g=new Chess(),M=s.split(' ');M.slice(0,-1).forEach(x=>{if(!g.move(x))throw x});const f=g.fen(),m=g.move(M[M.length-1]),r=await coJuge(f,m);if(!r)throw'pas de reponse';return coPerte(r.c0.s,-r.ck.s)};
 process.on("unhandledRejection",e=>{console.log("RATE",String(e&&e.stack||e).slice(0,600));process.exit(1)});
