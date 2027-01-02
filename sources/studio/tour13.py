@@ -161,4 +161,9 @@ r("${li('Les liens qu","${li('Deux téléphones, même Wi-Fi.','Les coups, ton p
 r("const{imp,em,cx,dp,ps:_p,...Q}=P;","const{imp,em,cx,dp,duo,dir,ps:_p,...Q}=P;")
 r(".pdb{padding-top:10px}",".duq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duq .lb0{margin-top:10px;min-width:0}.qr{display:block;width:min(300px,100%);margin:14px 0;border-radius:8px}#dxz p{max-width:60ch}\n.pdb{padding-top:10px}")
 
+# ---- une zone qui defile de cote garde le doigt : la page ne change pas (la ligne des bots, par exemple)
+r("if(e.touches.length>1||(e.target.closest&&e.target.closest(no)))return;const x=","if(e.touches.length>1||(e.target.closest&&e.target.closest(no))||defX(e.target))return;const x=")
+r("let g=null;const no='#board,.sw10,","let g=null;const defX=n=>{for(;n&&n.nodeType==1&&n!=document.body;n=n.parentElement)if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX))return true;return false},no='#board,.sw10,")
+r(".aje ol{display:flex;",".aje ol{overscroll-behavior-x:contain;display:flex;")
+
 open('studio/app.html','w').write(h)

@@ -1166,6 +1166,20 @@ def p443():
     b.reload();b.wait_for_timeout(900);a.wait_for_timeout(600);ok('  coupure : la partie est gardée','Partie en cours contre Tom' in T(a,'#list'),T(a,'#list')[:120]);c=relie(b,a,'#dxg','Tom');b.locator('#dxi').fill(c);ok('  reprise là où on en était',voit(b,'À toi') and b.evaluate('X.P.dir.m.length')==3 and a.evaluate('X.P.dir.me')=='w',T(b))
     joue(b,'b8','c6');ok('  on rejoue après la reprise',voit(a,'Tom a joué Cc6'),T(a));bt(b,'Abandonner');bt(b,'Sûr');ok('  abandon',voit(a,'Tom abandonne') and 'Toi 1, Tom 0' in T(a),T(a));bt(b,'Revanche');voit(a,'veut une revanche');bt(a,'Revanche');ok('  revanche, couleurs inversées',voit(a,"C'est à Tom") and voit(b,'À toi de commencer'),[T(a),T(b)]);ok('  sans erreur',not a.er and not b.er,(a.er+b.er)[:1]);a.close();b.close()
 
+@point(444)
+def p444():
+    """la ligne des bots defile au doigt sans changer de page ; ailleurs, glisser change toujours de page"""
+    g=ouvre();c=g.context.new_cdp_session(g)
+    def glisse(x,y,dx):
+        c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+        for k in range(1,13):c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+dx*k/12,'y':y}]});g.wait_for_timeout(16)
+        c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});g.wait_for_timeout(700)
+    E=lambda:g.evaluate("[location.hash,document.querySelector('.aje ol')?.scrollLeft]")
+    va(g,'jouer',700);g.locator('.aje ol').scroll_into_view_if_needed();b=g.locator('.aje ol').bounding_box();y=b['y']+b['height']/2;a=E();glisse(330,y,-250);d=E();ok('la ligne des bots défile, la page reste',d[0]=='#jouer' and d[1]>a[1]+100,[a,d])
+    for _ in range(8):glisse(330,y,-250)
+    d=E();ok('  jusqu\'au dernier bot',d[0]=='#jouer' and g.evaluate("()=>{const o=document.querySelector('.aje ol');return o.scrollLeft+o.clientWidth>=o.scrollWidth-3}"),d);glisse(60,y,250);d2=E();ok('  et en arrière',d2[0]=='#jouer' and d2[1]<d[1]-100,d2)
+    h=g.locator('.aje .ajq').bounding_box();glisse(330,h['y']+5,-250);ok('ailleurs, glisser change de page',E()[0]!='#jouer',E());ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
