@@ -1107,6 +1107,36 @@ def p441():
     va(g,'ouvertures',500);g.evaluate("scrollTo(0,80)");g.wait_for_timeout(500);ok('accueil défilé : le menu a un fond',g.evaluate("document.querySelector('#hb').classList.contains('dk')"))
     ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
+@point(442)
+def p442():
+    """tour 12 : mes parties contre les bots, score, fleche, mat joue, repetition, plan express, erreurs choisies, mini-partie"""
+    pan=lambda g:re.sub(r'\s+',' ',g.locator('#panel').inner_text())
+    def bon(g):return g.evaluate("async()=>{const f=X.B.g.fen(),a=await X.ev('sfPv')(f,500,null,12),m=new X.Chess(f).move(a.pv[0]);return[m.from,m.to]}")
+    M='e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6'
+    g=ouvre(lvl=1,el=1000,qm=0,em=[{'m':M,'o':'Dia la Diagonale','r':'l','me':'w','d':'2027-1-1','p':0},{'m':M+' Bd3 h6','o':'Pépin','r':'w','me':'b','d':'2027-1-2','p':0}],bl=[['dia',0,0,1]],bt={'dia':{'w':1,'n':1,'l':3,'i':0}},rv={'b':'dia','c':'b','r':'l'})
+    va(g,'jouer',600);t=g.locator('#list').inner_text();ok('score sur la carte de revanche','Toi 1, Dia 3, 1 nulle' in t);ok('lien vers mes parties contre les bots','2 parties à revoir' in t)
+    va(g,'parties',500);g.locator('#rbf button',has_text='Dia').click();g.wait_for_timeout(200);t=g.locator('#list').inner_text();ok('  filtre et score total','Score total : Toi 1, Dia 3' in t and g.locator('.rlp>div').count()==1,t[:200])
+    g.locator('[data-go^=relire-]').first.click()
+    try:g.wait_for_selector('#bil',timeout=45000)
+    except Exception:pass
+    ok('  une partie contre un bot se relit','Coups Toi Adversaire' in pan(g),pan(g)[:150]);g.locator('#ctl button',has_text='Retour').click();g.wait_for_timeout(400);ok('  retour à la liste',g.evaluate('location.hash')=='#parties')
+    partie(g,'kavi',[],f0='r3kb1r/ppp1pppp/2n5/q2n4/6b1/2N2N2/PP1BPPPP/R2QKB1R w KQkq - 0 8');joue(g,'c3','a4');g.wait_for_timeout(300);x=g.evaluate('X.B.arr');ok('flèche : ce que mon coup ouvre',bool(x) and x[0][:2]==['d2','a5'],x)
+    R='e4 d5 exd5 a6 d6 Qxd6 Nc3 Qxd2+ Qxd2 h6 Nf3 Nf6 Ng1 Ng8'.split();partie(g,'kavi',R);ok('répétition : prévenu quand je gagne','déjà arrivée deux fois' in pan(g),pan(g)[:200]);partie(g,'kavi',R[:10]);ok('  pas avant',not g.locator('.rpt').count());g.evaluate('()=>{X.P.game=null;X.save()}')
+    g.evaluate("()=>{const p=X.ev('PUZZLES').find(p=>p.c=='mats'&&p.mv&&p.mv.length==3),c=new X.Chess(p.start),v=c.move(p.mv[0][0]);window.V=[v.from,v.to];X.P.err=[{i:'a1',f:p.start,y:new X.Chess(p.start).moves().find(s=>s!=v.san),b:v.san,x:'',o:'Contre Kavi',c:'Occasion manquée',mt:2}]}")
+    va(g,'e-a1',900);joue(g,*g.evaluate('V'));g.locator('#ctl button',has_text='Jouer le mat').click(timeout=15000);t=''
+    for _ in range(4):
+        t=attend(g,'Mat en|Mate-le|Échec et mat',9000)
+        if 'Échec et mat' in t:break
+        joue(g,*bon(g));g.wait_for_timeout(1200)
+    ok('révision : le mat se joue jusqu\'au bout','Échec et mat' in t,t[:150])
+    g.evaluate("()=>{const F=X.ev('PUZZLES').filter(p=>p.c=='fourchettes'&&p.mv&&p.start).slice(3,9);X.P.err=F.map((p,i)=>({i:'a'+i,f:p.start,y:new X.Chess(p.start).moves().find(s=>s!=p.mv[0][0]),b:p.mv[0][0],x:'',o:'Contre Dia',c:'Occasion manquée'}));X.save()}")
+    va(g,'mes-erreurs',500);n=g.locator('#pch [aria-pressed=true]').count()
+    while g.locator('#pch [aria-pressed=true]').count():g.locator('#pch [aria-pressed=true]').first.click()
+    g.locator('#pch [data-i=a5]').click();g.locator('#pch [data-i=a2]').click();g.locator('#pco').click();g.wait_for_timeout(500);x=g.evaluate("X.ev('pjErr')().map(e=>e.i)");ok('mes erreurs choisies sont dans le plan',n==3 and x==['a5','a2'],[n,x])
+    g.locator('[data-sx]').click();g.wait_for_timeout(900);x=g.evaluate("[X.P.sea.ex,X.P.sea.l.map(s=>s.t)]");ok('plan de 3 minutes : cinq étapes au plus',x[0]==1 and x[1][0]=='e' and len(x[1])<=5 and 'mp' not in x[1],x)
+    g.evaluate("()=>{X.P.sea=null;X.save()}");va(g,'ouvertures',500);g.locator('#sea').click();g.wait_for_timeout(900);x=g.evaluate("[X.P.sea.ex||0,X.P.sea.l.map(s=>s.t)]");ok('plan complet : finit par une mini-partie',x[0]==0 and x[1][-1]=='mp',x)
+    g.evaluate("()=>{const d=X.ev('jJour')();X.P.sea={d,t:Date.now(),l:[{t:'mp',k:'mp',f:'6k1/5ppp/8/8/8/8/5PPP/3RR1K1 b - - 0 1',me:'w'}],i:0,r:[],c:'fourchettes'};X.save()}");va(g,'ouvertures',300);va(g,'seance',300);t=attend(g,'Garde-le|mate');ok('mini-partie : l\'objectif est dit','Garde-le 6 coups' in t,t[:150]);joue(g,'e1','e7');t=attend(g,'s\'en va|Encore|mat !',9000);ok('  sans erreur',not g.er,[t[:120],g.er[:1]]);g.close()
+
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
