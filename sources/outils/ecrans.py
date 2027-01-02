@@ -1137,6 +1137,35 @@ def p442():
     g.evaluate("()=>{X.P.sea=null;X.save()}");va(g,'ouvertures',500);g.locator('#sea').click();g.wait_for_timeout(900);x=g.evaluate("[X.P.sea.ex||0,X.P.sea.l.map(s=>s.t)]");ok('plan complet : finit par une mini-partie',x[0]==0 and x[1][-1]=='mp',x)
     g.evaluate("()=>{const d=X.ev('jJour')();X.P.sea={d,t:Date.now(),l:[{t:'mp',k:'mp',f:'6k1/5ppp/8/8/8/8/5PPP/3RR1K1 b - - 0 1',me:'w'}],i:0,r:[],c:'fourchettes'};X.save()}");va(g,'ouvertures',300);va(g,'seance',300);t=attend(g,'Garde-le|mate');ok('mini-partie : l\'objectif est dit','Garde-le 6 coups' in t,t[:150]);joue(g,'e1','e7');t=attend(g,'s\'en va|Encore|mat !',9000);ok('  sans erreur',not g.er,[t[:120],g.er[:1]]);g.close()
 
+@point(443)
+def p443():
+    """tour 13 : a deux sur le meme telephone (prenoms, pendule, score, revanche, bilan) ; deux telephones en direct, sans serveur"""
+    T=lambda g,s='#panel':re.sub(r'\s+',' ',g.locator(s).inner_text()) if g.locator(s).is_visible() else ''
+    def bt(g,t):g.locator('#ctl button',has_text=t).click(timeout=5000);g.wait_for_timeout(300)
+    def voit(g,t,ms=9000):
+        try:g.wait_for_function("t=>document.querySelector('#play:not([hidden]) #panel')?.innerText.replace(/\\s+/g,' ').includes(t)",arg=t,timeout=ms);return True
+        except Exception:return False
+    g=ouvre();va(g,'duo',500);g.locator('.dn').nth(0).fill('Léa');g.locator('.dn').nth(1).fill('Tom');g.locator('#dup button',has_text='5 min').click();joue(g,'f2','f3');g.wait_for_timeout(1300);ok('même téléphone : prénoms et pendule','À Tom de jouer' in T(g) and re.search('Tom 4:5[789]',T(g,'.pdb')),T(g,'.pdb'))
+    for m in('e7e5','g2g4','d8h4'):joue(g,m[:2],m[2:])
+    g.wait_for_timeout(300);ok('  mat, prénom et score','Tom gagne' in T(g) and 'Léa 0, Tom 1' in T(g),T(g));bt(g,'Revanche');ok('  revanche, couleurs inversées','À Tom de jouer, avec les blancs' in T(g),T(g)[:80])
+    g.evaluate("()=>{Object.assign(X.P.duo,{m:['e4'],pd:{b:3e5,i:0,t:{w:3e5,b:900}}});X.save()}");va(g,'jouer',200);va(g,'duo',300);ok('  le temps tombe',voit(g,'Temps écoulé',4000) and 'Léa 0, Tom 2' in T(g),T(g))
+    bt(g,'Revanche');g.evaluate("()=>{X.P.duo.p=0;X.P.duo.pd=null;X.P.duo.m='e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6'.split(' ');X.save()}");va(g,'jouer',200);va(g,'duo',300);e0=g.evaluate('(X.P.err||[]).length');bt(g,'Finir');g.locator('[data-k=n]').click();g.wait_for_timeout(200);ok('  nulle comptée','1 nulle' in T(g),T(g));bt(g,'Bilan');bt(g,'Léa')
+    try:g.wait_for_selector('#bil',timeout=40000)
+    except Exception:pass
+    ok('  bilan, sans toucher à mes révisions','Coups Toi Adversaire' in T(g) and g.evaluate('(X.P.err||[]).length')==e0,T(g)[:100]);ok('  sans erreur',not g.er,g.er[:1]);g.close()
+    a=ouvre();b=ouvre()
+    def relie(h,i,bout,nom=None):
+        va(h,'direct',500)
+        if nom:h.locator('#ajn1').fill(nom)
+        h.locator(bout).click();h.wait_for_selector('.qr',timeout=9000);va(i,'direct-'+h.evaluate("X.ev('DX').code"),600);i.locator('#dxa').click();i.wait_for_selector('.qr',timeout=9000);return i.evaluate("X.ev('DX').code")
+    va(a,'direct',300);a.locator('#dxc [data-v=w]').click();a.locator('#dxp [data-v="5"]').click();b.evaluate("X.ev('A').dn='Tom'");c=relie(a,b,'#dxn','Léa');a.locator('#dxi').fill('abc');a.locator('#dxk').click();a.wait_for_timeout(200);ok('deux téléphones : mauvaise réponse refusée','pas une réponse' in a.locator('#ajs').inner_text())
+    a.locator('#dxi').fill('http://x/#direct-'+c);ok('  connectés sans serveur',voit(a,'À toi de commencer') and voit(b,"C'est à Léa de jouer"),[T(a),T(b)])
+    for x,y,m in((a,b,'e2e4'),(b,a,'e7e5'),(a,b,'g1f3')):joue(x,m[:2],m[2:]);voit(y,'À toi')
+    a.wait_for_timeout(1300)
+    ok('  les coups passent, la pendule aussi','Léa a joué Cf3' in T(b) and '4:5' in T(b,'.pdb') and a.evaluate("X.P.dir.m.join()")==b.evaluate("X.P.dir.m.join()"),[T(b),T(b,'.pdb')]);bt(a,'Proposer nulle');ok('  nulle proposée',voit(b,'propose la nulle'));bt(b,'Refuser')
+    b.reload();b.wait_for_timeout(900);a.wait_for_timeout(600);ok('  coupure : la partie est gardée','Partie en cours contre Tom' in T(a,'#list'),T(a,'#list')[:120]);c=relie(b,a,'#dxg','Tom');b.locator('#dxi').fill(c);ok('  reprise là où on en était',voit(b,'À toi') and b.evaluate('X.P.dir.m.length')==3 and a.evaluate('X.P.dir.me')=='w',T(b))
+    joue(b,'b8','c6');ok('  on rejoue après la reprise',voit(a,'Tom a joué Cc6'),T(a));bt(b,'Abandonner');bt(b,'Sûr');ok('  abandon',voit(a,'Tom abandonne') and 'Toi 1, Tom 0' in T(a),T(a));bt(b,'Revanche');voit(a,'veut une revanche');bt(a,'Revanche');ok('  revanche, couleurs inversées',voit(a,"C'est à Tom") and voit(b,'À toi de commencer'),[T(a),T(b)]);ok('  sans erreur',not a.er and not b.er,(a.er+b.er)[:1]);a.close();b.close()
+
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)

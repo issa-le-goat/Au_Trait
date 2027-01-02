@@ -59,6 +59,7 @@ Aux échecs, « avoir le trait », c'est quand c'est à toi de jouer.
 - **Comme d'habitude** : coups d'avance, flèches et cases rouges (clic droit, appui long ou crayon)
 - **Leçons** : 27 leçons courtes (menaces, compter, échanges, plan, attaque du roi, tours, finales), puis comment mater. `cd sources && node outils/lecons.js` vérifie la légalité, les coups avec Stockfish, le matériel annoncé, les pièces nommées, et les gains ou nulles annoncés (avec `SF19=chemin/stockfish-19.js`, plus fiable en finale). Les parcours à l'écran se rejouent avec `python3 outils/ecrans.py`
 - **Tes gaffes** : tes erreurs reviennent en exercices
+- **À deux** : sur le même téléphone (prénoms, pendule, score, bilan), ou sur deux téléphones du même Wi-Fi, en direct et sans serveur (en essai)
 - **Duel entre potes** : un lien, les cinq mêmes problèmes, sans compte
 - **Mes progrès** : ta courbe, ce que tu retiens, et quoi travailler
 - **Ma semaine** : ton rythme, sans série à tenir, et un rendez-vous dans ton agenda si tu veux
