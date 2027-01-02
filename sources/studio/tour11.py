@@ -6,7 +6,7 @@ def r(a,b,n=1):
 
 # ---- 1. la batterie
 # telephone verrouille ou appli en arriere-plan : la relecture attend le retour. Sur ordinateur, elle continue dans l'autre onglet
-r("sfTour=fn=>{const p=sfQ.then(fn,fn);","sfVeille=()=>document.hidden&&matchMedia('(pointer:coarse)').matches?new Promise(ok=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);ok()}};document.addEventListener('visibilitychange',f)}):null,sfTour=fn=>{const g=()=>{const v=sfVeille();return v?v.then(fn):fn()},p=sfQ.then(g,g);")
+r("sfTour=fn=>{const p=sfQ.then(fn,fn);","sfVeille=()=>typeof document=='object'&&document.hidden&&matchMedia('(pointer:coarse)').matches?new Promise(ok=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);ok()}};document.addEventListener('visibilitychange',f)}):null,sfTour=fn=>{const g=()=>{const v=sfVeille();return v?v.then(fn):fn()},p=sfQ.then(g,g);")
 # le son se rendort dix secondes apres le dernier geste, au lieu de vingt-cinq
 r("SX.suspend().catch(()=>{})},25000)","SX.suspend().catch(()=>{})},10000)")
 
@@ -137,7 +137,7 @@ r("return{...R0('rate',`Tu pouvais prendre ${{n:","if(q.k.length){const N=pnNet(
 # le pion du roi : pas quand on le prend simplement, ni quand une piece etait a gagner
 r("   if(m.piece=='p'&&!m.captured&&!(r.captured&&r.captured!='p')&&ab","   const gp=mieux?csPerte(g0,o.pv0,e):null,gv=!!gp&&gp.p.some(k=>k!='p')&&csVrai(g0,gp,c,o.l,ap);\n   if(m.piece=='p'&&!m.captured&&!gv&&!(r.captured&&(r.captured!='p'||r.to==m.to))&&ab")
 r("if(y&&csVrai(g0,y,c,o.l,ap))return R0('rate',`Tu pouvais gagner ${csDes(y.p)}${y.c.length?` contre ${csDes(y.c)}`:''} avec <b>${fr(mieux)}</b>.`)}","if(y&&csVrai(g0,y,c,o.l,ap))return{...R0('rate',`Tu pouvais gagner ${csDes(y.p)}${y.c.length?` contre ${csDes(y.c)}`:''} avec <b>${fr(mieux)}</b>.`),...(gv&&o.l>=330?{g:1}:{})}}")
-r("return l===undefined||l-ap-100*csMat(g0,c)>=115*(v(y.p)-v(y.c))}","const n=v(y.p)-v(y.c);return l===undefined||l-ap-100*csMat(g0,c)>=115*n||/* la faute coute bien plus que la piece : c'est elle */n>=2&&l>=190*n}")
+r("return l===undefined||l-ap-100*csMat(g0,c)>=115*(v(y.p)-v(y.c))}","const n=v(y.p)-v(y.c);return l===undefined||l-ap-100*csMat(g0,c)>=115*n||/* la faute coute bien plus que la piece : c'est elle */n>=2&&l>=190*n&&y.c.every(k=>k=='p')}")
 # « tu passes a cote » : pas si mon coup faisait deja la meme chose
 r("if(u)return R0('rate',`Tu passes à côté de <b>${fr(w.san)}</b>. ${u}`)","const ca=u&&(u.match(/en [a-h][1-8]/g)||[]).pop(),um=ca?net(f,m,true,/fourchette|attaque|prends/):'';if(u&&!(um&&um.includes(ca)))return R0('rate',`Tu passes à côté de <b>${fr(w.san)}</b>. ${u}`)")
 
@@ -145,7 +145,6 @@ r("if(u)return R0('rate',`Tu passes à côté de <b>${fr(w.san)}</b>. ${u}`)","c
 r("b>=450&&b<28e3?Math.min(d,90):d,biN=","b>=450&&b<28e3?Math.min(d,90):b>=300&&b<450?Math.min(d,90+(450-b)*1.6):b>=-60&&d<200?Math.min(d,165):d,biN=")
 
 # ---- 18. un mat rate reste un mat : en revision, et dans le plan
-r("function addErr(e,j=0){const L=ERR();if(L.some(x=>x.f==e.f))return;","function addErr(e,j=0){const L=ERR();if(L.some(x=>x.f==e.f)||e.s<=-600)return;")
 r("c:cz&&cz.k=='rate'?'Occasion manquée':kind(f,z.san,ls)});","c:cz&&cz.k=='rate'?'Occasion manquée':kind(f,z.san,ls),s:c0.s,...(cz&&cz.mat?{mt:cz.mat}:{})});")
 r("b:y.san,x:z.san,n:G.m.length-1,","b:y.san,x:z.san,n:G.m.length-1,...(cz&&cz.mat?{mt:cz.mat}:{}),")
 r("o:'Contre '+b.n,c:'Occasion manquée'});if(warn)","o:'Contre '+b.n,c:'Occasion manquée',s:c0.s,...(cz.mat?{mt:cz.mat}:{})});if(warn)")
@@ -169,7 +168,8 @@ r("'Vas-y, joue un coup'","'À toi, joue un coup'")
 r("shell('Pépin',PRH[G.h][1],","shell('Pépin',PRH[G.h][1].replace('Pépin te laisse','Il te laisse').replace('Pépin a','Il a'),")
 r("av!=document.body)av.focus({preventScroll:true});suMontre()}","av!=document.body)av.focus({preventScroll:true});/* un seul a la fois : le suivant laisse lire ce qu'il y a dessous */if(suFile.length)A.suP=Date.now()+18e4;suMontre()}")
 r("if(de&&DM[de.k])L.push(","if(nb('ep'))L.push('Série <b>En prise ?</b> terminée');if(de&&DM[de.k])L.push(")
-r("B.show(x,w,null);B.shake();$('#panel').innerHTML=tete+'<p class=\"say pnt\"","B.show(x,w,null);B.shake();$('#panel').innerHTML=tete.replace(/ (Pas celui-là|Ce n'est pas le coup de cette position célèbre)\\./,'')+'<p class=\"say pnt\"")
+r("B.show(x,w,null);B.shake();$('#panel').innerHTML=tete+'<p class=\"say pnt\"","B.show(x,w,null);B.shake();$('#panel').innerHTML=tete.replace(/ (Pas celui-là|Ce n'est pas le coup de cette position célèbre)\\./,' <span class=\"pcl\" hidden>$&</span>')+'<p class=\"say pnt\"")
+r("const e=$('#panel .pnt');if(!e)return;e.innerHTML=`${R.egal?`Ce coup","const e=$('#panel .pnt');if(!e)return;if(!R.egal||p.soft)document.querySelectorAll('#panel .pcl').forEach(x=>x.hidden=false);e.innerHTML=`${R.egal?`Ce coup")
 # un resume de probleme qui oublie la piece gagnee
 r("?'Ton pion arrive au bout, et le mat suit.':p.court||","?'Ton pion arrive au bout, et le mat suit.':pbGain(p)||p.court||")
 r("/* un message en bas, avec un retour possible */","/* ce qu'on gagne vraiment, quand le resume parle d'autre chose */function pbGain(p){const t=p.court||'',k=/^Ton coup arrête sa menace/.test(t);if(!p.start||!p.mv||!k&&!(/était enfermée/.test(t)&&/\\+/.test(p.mv[0][0])))return'';const g=new Chess(p.start),P=[],C=[];for(const x of p.mv){const m=g.move(x[0]);if(!m||m.promotion)return'';if(m.captured)(m.color==p.side[0]?C:P).push(m.captured)}if(/#$/.test(p.mv[p.mv.length-1][0]))return'';const N=pnNet(P,C);return N.c.some(x=>x!='p')&&N.c.reduce((a,x)=>a+PVV[x],0)-N.p.reduce((a,x)=>a+PVV[x],0)>=2?`Tu gagnes ${csDes(N.c)}${N.p.length?` contre ${csDes(N.p)}`:''}.`:''}\n/* un message en bas, avec un retour possible */")

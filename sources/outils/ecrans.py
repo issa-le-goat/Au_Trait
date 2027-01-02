@@ -359,7 +359,7 @@ def p302():
     for m,me,k in(('e4 e5 Qh5 Nf6 a3 Nxh5','w','cavalier'),('e4 d5 Bc4 dxc4','w','pion'),('e4 e5 Nf3 Nc6 Nxe5 Nxe5','w','valeur'),('e4 b6 a4 Bb7 a5 Bxe4 Nc3 Bxc2 Ra4 Bxd1','w','danger'),('f3 e5 g4 Qh4#','w','mats'),('e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#','b','mats'),('e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6','w',None),('e4 e5 Bc4 Nc6 Qh5 g6 Qxe5+ Nxe5','w','valeur')):
         x=f(m,me);ok(f'{m[-24:]} : {k}',(x and x[0])==k,x)
     g.close()
-    g=ouvre(pp={'z':1});partie(g,'pepin',['e4','e5','Qh5','Nf6','a3','Nxh5']);b=g.locator('#panel .bul').first.inner_text();ok('partie normale : le nom aussi',b.startswith('Pépin :'),b)
+    g=ouvre(pp={'z':1});partie(g,'pepin',['e4','e5','Qh5','Nf6','a3','Nxh5']);b=g.locator('#panel .bul').first.inner_text();ok('partie normale : le nom aussi',b.replace('\u00a0',' ').startswith('Pépin :'),b)
     for _ in range(2):g.locator('#ctl button',has_text=re.compile('Abandonner|Sûr')).click();g.wait_for_timeout(300)
     g.wait_for_timeout(1500);plein(g,'#sgf');x=g.locator('#sgf');t=x.inner_text() if x.count() else '';ok('leçon proposée','cavalier' in t.lower() and 'ta dame' in t,t);ok('  avec la position',g.locator('#sgf .sgm svg').count()==1)
     if CAP:x.scroll_into_view_if_needed();g.wait_for_timeout(300);g.screenshot(path=CAP+'/x-fin.png')
@@ -1030,7 +1030,7 @@ def p437():
     f,q=g.evaluate(G,[3,9,'Occasion manquée',1100]);ok('fourchettes presque toujours trouvées : pas une faiblesse',not any(x['c']=='fourchettes' for x in f),f)
     f,q=g.evaluate(G,[1,0,'Occasion manquée',1100]);ok('une seule occasion ratée ne suffit pas',f==[],f)
     n=g.evaluate("()=>{X.P.oc=[];X.ev('pjSaisi')({m:'e4 e5 Nc3 Qf6 Nd5 a6 Nxc7+ Kd8'.split(' '),ok:[{n:6,s:'Nxc7+'}]});return X.P.oc.map(x=>x[1])}");ok('une fourchette réussie en partie est comptée',n==['fourchettes'],n)
-    g.evaluate(G,[4,1,'Occasion manquée',1100]);g.evaluate('X.save()');va(g,'jouer',500);va(g,'',900);t=re.sub(r'\\s+',' ',g.locator('.pj').first.inner_text());ok('la carte nomme la faiblesse','Ton point faible du moment : fourchettes' in t and 'Fourchettes : 5 problèmes' in t,t)
+    g.evaluate(G,[4,1,'Occasion manquée',1100]);g.evaluate('X.save()');va(g,'jouer',500);va(g,'',900);t=re.sub(r'\\s+',' ',g.locator('.pj').first.inner_text());t=t.replace('\u00a0',' ');ok('la carte nomme la faiblesse','Ton point faible du moment : fourchettes' in t and 'Fourchettes : 5 problèmes' in t,t)
     for w in(320,1280):g.set_viewport_size({'width':w,'height':700});g.wait_for_timeout(200);ok(f'  rien ne dépasse à {w}',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     g.set_viewport_size({'width':390,'height':844});g.locator('#sea').click();g.wait_for_timeout(1500);ok('  le plan démarre',g.evaluate("location.hash").startswith('#e-') and g.evaluate("X.P.sea.c")=='fourchettes',g.evaluate('location.hash'));ok('  sans erreur',not g.er,g.er[:1]);g.close()
 
