@@ -74,7 +74,7 @@ r("speechSynthesis.cancel()};B.init()}","speechSynthesis.cancel()};B.init();{con
 
 # ---- 10. ce que mon coup a ouvert : la piece de derriere attaque maintenant
 r("function expl(f,m,my,q){","""function expl(f,m,my,q){/* attaque a la decouverte : {s : la piece liberee, t : sa cible}. Une piece plus chere qu'elle, ou que rien ne defend */const explOuvre=(g0,g,v)=>{const c=v.color,e=c=='w'?'b':'w';let b=null;for(const t of ALL){const p=g.get(t);if(!p||p.color!=e||p.type=='k'||p.type=='p')continue;const av=by(g0,t,c);for(const s of by(g,t,c)){const a=g.get(s);if(s==v.to||av.includes(s)||!/[brq]/.test(a.type)||PVV[p.type]<=PVV[a.type]&&by(g,t,e).length)continue;if(!b||PVV[p.type]>b.v)b={s,t,v:PVV[p.type]}}}return b};""")
-r("attaque ${at(T[0],1)}.`)}\n","attaque ${at(T[0],1)}.`)}\n if(!/[kq]/.test(v.flags)){const D=explOuvre(g0,g,v);if(D&&!T.includes(D.t))o.splice(v.captured||v.promotion?1:o.length,0,`En partant, ${v.piece=='p'||!/[rq]/.test(v.piece)?'il':'elle'} ouvre la ligne : ${at(D.s)} attaque ${at(D.t,1)}.`)}\n")
+r("attaque ${at(T[0],1)}.`)}\n","attaque ${at(T[0],1)}.`)}\n if(!/[kq]/.test(v.flags)){const D=explOuvre(g0,g,v);if(D&&!T.includes(D.t))o.splice(v.captured||v.promotion?1:o.length,0,(x=>o.length?'Et '+x:x[0].toUpperCase()+x.slice(1))(`${at(D.s)} attaque maintenant ${at(D.t,1)}.`))}\n")
 
 # ---- 11. le bilan dit la meme chose que Kavi pendant la partie
 r("s0:c0.s}):null,cs=cz?cz.t:'';","s0:c0.s}):null,cs=cz?cz.t:'';if(cz&&cz.g)dejaDit.set(f0+'|'+ls.san,cz);")
@@ -173,5 +173,14 @@ r("B.show(x,w,null);B.shake();$('#panel').innerHTML=tete+'<p class=\"say pnt\"",
 # un resume de probleme qui oublie la piece gagnee
 r("?'Ton pion arrive au bout, et le mat suit.':p.court||","?'Ton pion arrive au bout, et le mat suit.':pbGain(p)||p.court||")
 r("/* un message en bas, avec un retour possible */","/* ce qu'on gagne vraiment, quand le resume parle d'autre chose */function pbGain(p){const t=p.court||'',k=/^Ton coup arrête sa menace/.test(t);if(!p.start||!p.mv||!k&&!(/était enfermée/.test(t)&&/\\+/.test(p.mv[0][0])))return'';const g=new Chess(p.start),P=[],C=[];for(const x of p.mv){const m=g.move(x[0]);if(!m||m.promotion)return'';if(m.captured)(m.color==p.side[0]?C:P).push(m.captured)}if(/#$/.test(p.mv[p.mv.length-1][0]))return'';const N=pnNet(P,C);return N.c.some(x=>x!='p')&&N.c.reduce((a,x)=>a+PVV[x],0)-N.p.reduce((a,x)=>a+PVV[x],0)>=2?`Tu gagnes ${csDes(N.c)}${N.p.length?` contre ${csDes(N.p)}`:''}.`:''}\n/* un message en bas, avec un retour possible */")
+
+# la coche du set choisi tombait aussi dans son echiquier
+r(".cfm button[aria-pressed=true] span::before",".cfm button[aria-pressed=true]>span::before")
+# accueil defile : le menu passe sur un fond, plus sur les titres
+r("b.classList.toggle('dk',y>Math.max(0,e-8));","b.classList.toggle('dk',y>(H.classList.contains('home')?16:Math.max(0,e-8)));")
+# petit ecran, deux defaites de suite : trois boutons sur une ligne, le resultat reste visible
+r("return[c?['Un adversaire plus calme',","const ct=innerHeight<620&&innerWidth<=innerHeight;return[c?[ct?'Plus calme':'Un adversaire plus calme',")
+r("['Comprendre ce qui m\\'a battu',","[ct?'Comprendre':'Comprendre ce qui m\\'a battu',")
+r("#ctl.egal button{flex:1 1 0}","#ctl.egal button{flex:1 1 0}@media(max-height:619px) and (max-aspect-ratio:1/1){#play:not(.pz) #ctl{gap:6px}#play:not(.pz) #ctl button:nth-child(3):last-child,#play:not(.pz) #ctl button:nth-last-child(3):first-child,#play:not(.pz) #ctl button:nth-last-child(2):nth-child(2){padding-inline:6px}}")
 
 open('studio/app.html','w').write(h)

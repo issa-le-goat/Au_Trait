@@ -1089,6 +1089,24 @@ def p440():
     g.evaluate("()=>{X.P.game={b:'roque',me:'w',m:['e4','e5','Nf3','Nc6','Bc4']};X.save()}");va(g,'jouer',500);g.locator('[data-bot=kavi]').first.click();g.wait_for_timeout(400);ok('une partie en cours : on demande avant',g.evaluate("X.P.game.b")=='roque' and g.locator('#jgn').count()==1);g.locator('#jgn').click();g.wait_for_timeout(500);ok('  puis la nouvelle commence',g.evaluate("X.P.game.b")=='kavi')
     h=g.evaluate("""()=>{const l=X.ev('PUZZLES').filter(p=>p.c=='fourchettes'&&X.ev('coBon')(p)).slice(0,2).map(p=>p.k);X.P.dve={abcdef12:{r:[0,1],s:5}};X.save();return X.ev('ajU')('faire',{v:1,i:'abcdef12',t:'Test',l}).split('#')[1]}""");va(g,h,900);t=g.locator('#list').inner_text();ok('devoir : le corrigé des ratés','Le corrigé' in t and 'reviendront' in t,t[:200])
     g.evaluate("()=>{document.querySelector('#hb').className='';X.ev('list')('problemes',X.ev('top_')('Ton premier record !','','<button class=\"back\" data-go=\"course\">x</button>','aQ')+'</div></header>');X.ev('topBar')()}");g.wait_for_timeout(300);ok('petit en-tête : la barre ne cache pas le titre',not g.evaluate("document.querySelector('#hb').classList.contains('dk')"));ok('  sans erreur',not g.er,g.er[:1]);g.close()
+@point(441)
+def p441():
+    """tour 11 : causes des fautes, mats rates, plan, Non-stop, ecrans, batterie"""
+    g=ouvre(lvl=1,el=1000);g.wait_for_function("X.ev('ready')")
+    K=lambda f,m,a,r,b,pv,pv0,l,s0:g.evaluate("""([f,m,a,r,b,pv,pv0,l,s0])=>{const c=new X.Chess(f);c.move(m);return X.ev('cause')(f,m,c.move(r),a,b,{grave:1,pv:pv.split(' '),pv0:pv0.split(' '),l,s0}).t.replace(/<[^>]*>/g,'')}""",[f,m,a,r,b,pv,pv0,l,s0])
+    t=K('r1bq3r/ppp1kpp1/2nbp3/1B1p4/3P1P1p/PQN1PN2/RPPB1nPP/2K4R w - - 2 15','Nxd5+',265,'exd5','Rf1','exd5 Rf1 Ne4 Qxd5 Nxd2 Qg5+ Kf8 Qxd8+','Rf1 Ng4 e4 dxe4 Nxe4 Kf8',427,162);ok('pièce donnée : la vraie cause','perds ton cavalier' in t and 'tour' not in t,t)
+    t=K('rr4k1/p4ppp/5n2/2pB4/4bP2/P3P3/1PPR3P/3R2K1 b - - 2 30','a5',110,'Bxa8','Nxd5','Bxa8 Rxa8 Rd8+ Ne8 Rxa8 Bxa8 Rd8 Bc6','Nxd5 Rxd5 Bxd5 Rxd5 Rxb2 Rxc5',817,707);ok('gain manqué : compté en entier','gagner une tour contre un cavalier' in t,t)
+    t=K('5k1r/R3bp2/7p/5p2/2n4p/8/1P3PP1/6K1 w - - 0 33','Ra3',1710,'Nxa3','Ra4','Nxa3 bxa3 Bxa3 f3','Ra4 Nd6 Ra3 Kg7',170,-995);ok('la pièce reprise est la bonne','contre un cavalier' in t,t)
+    x=g.evaluate("()=>{const e=X.ev('expl'),f='r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQK2R w KQkq - 0 9';return e(f,new X.Chess(f).move('Bb5+'),true)}");ok('découverte : la pièce libérée est dite','ta dame en d1 attaque maintenant sa dame en d4' in x,x)
+    x=g.evaluate("()=>[X.ev('coPerte')(758,442),X.ev('coPerte')(140,-20),X.ev('coPerte')(0,-29996),X.ev('coPerte')(300,-50)]");ok('verdicts : pas de falaise, un mat permis reste une gaffe',x[0]<170 and x[1]<170 and x[2]>=330 and x[3]>=330,x)
+    x=g.evaluate("""()=>{const p=X.ev('PUZZLES').find(p=>p.c=='mats'&&p.mv&&p.mv.length==3),F=X.ev('PUZZLES').filter(p=>p.c=='mats'&&p.start)[9],e=(i,p,o)=>({i,f:p.start,y:'x',b:p.mv[0][0],x:'',o:'A',c:'Occasion manquée',...o});X.P.err=[e('a1',p,{mt:2}),e('a2',F,{mt:3}),e('a3',{start:'4k3/8/8/8/8/8/4P3/4K1qq w - - 0 1',mv:[['e4']]},{})];return[X.ev('pjFaibles')().map(f=>f.c),X.ev('pjErr')().map(e=>e.i),X.ev('mtDit')(X.P.err[0],new X.Chess(p.start).move(p.mv[0][0]),0)]}""")
+    ok('mats ratés : ils font le point faible',x[0][:1]==['mats'],x[0]);ok('  une position déjà perdue ne sert pas dans le plan','a3' not in x[1] and len(x[1])==2,x[1]);ok('  en révision, c\'est un mat','le mat suit' in x[2].lower(),x[2])
+    x=g.evaluate("async()=>{const f='r1bqkb1r/1pp1pppp/1nn5/1p6/3P3P/P2p1N2/1P1BPPP1/R3KB1R w KQkq - 0 10',r=[];for(const m of['d5','exd3'])r.push(!!(await X.ev('pourquoiNon')(new X.Chess(f),new X.Chess(f).move(m),'e3',{large:70,jeu:1})).egal);return r}");ok('déjà perdu : les coups qui se valent passent',x==[True,True],x)
+    va(g,'nonstop',1500);g.evaluate("()=>{const S=X.P.ns;S.p={k:S.k,n:0,m:1,h:0};S.q=4}");g.locator('#ctl button',has_text='Passer').click();g.wait_for_timeout(500);x=g.evaluate("()=>{const S=X.P.ns;return[S.l[0][1],S.n,S.q]}");ok('Non-stop : raté puis passé compte comme raté',x==[0,1,0],x)
+    va(g,'profil',400);va(g,'reviser',400);a=g.locator('#list .back').inner_text();va(g,'ouvertures',400);va(g,'reviser',400);b=g.locator('#list .back').inner_text();ok('retour : là d\'où l\'on vient','Profil' in a and 'Accueil' in b,[a,b])
+    va(g,'ouvertures',500);g.evaluate("scrollTo(0,80)");g.wait_for_timeout(500);ok('accueil défilé : le menu a un fond',g.evaluate("document.querySelector('#hb').classList.contains('dk')"))
+    ok('  sans erreur',not g.er,g.er[:1]);g.close()
+
 
 for n in([int(x) for x in sys.argv[1:]] or sorted(T)):print('== point',n);T[n]()
 BR.close();pw.stop();sys.exit(1 if KO else 0)
