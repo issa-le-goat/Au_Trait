@@ -115,7 +115,7 @@ exd4 Les noirs prennent : défendre e5 leur coûterait trop.`,
 vars:[
 {name:'Classique 4...Fc5',idea:"Les noirs attaquent ton cavalier d4, tu le soutiens en développant.",plan:"Garde ton cavalier fort en d4, termine ton développement et joue f4 si les noirs traînent.",line:`Nxd4 Le cavalier domine le centre.
 Bc5 Leur fou attaque le cavalier d4.
-Be3 Ton fou défend en sortant. Menace aussi Cxc6 suivi de Fxc5.
+Be3 Ton fou sort et défend ton cavalier. Il menace aussi de prendre : Cxc6, puis Fxc5.
 Qf6 Leur dame attaque d4 aussi : trois pièces visent maintenant cette case.
 c3 Ton pion soutient d4 une bonne fois.
 Nge7 Leur cavalier sort en gardant la dame active.
