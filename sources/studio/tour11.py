@@ -72,4 +72,106 @@ r("const pbCourt=p=>p.court||","const pbCourt=p=>p.c=='pions'&&p.mv&&/#$/.test(p
 # un titre trop long rapetisse au lieu d'etre coupe
 r("speechSynthesis.cancel()};B.init()}","speechSynthesis.cancel()};B.init();{const h=$('.bar h1');if(h.scrollWidth>h.clientWidth){h.style.fontSize=Math.max(13,Math.floor(18*h.clientWidth/h.scrollWidth))+'px';if(h.scrollWidth>h.clientWidth)h.style.cssText+=';white-space:normal;line-height:1.1'}}}")
 
+# ---- 10. ce que mon coup a ouvert : la piece de derriere attaque maintenant
+r("function expl(f,m,my,q){","""function expl(f,m,my,q){/* attaque a la decouverte : {s : la piece liberee, t : sa cible}. Une piece plus chere qu'elle, ou que rien ne defend */const explOuvre=(g0,g,v)=>{const c=v.color,e=c=='w'?'b':'w';let b=null;for(const t of ALL){const p=g.get(t);if(!p||p.color!=e||p.type=='k'||p.type=='p')continue;const av=by(g0,t,c);for(const s of by(g,t,c)){const a=g.get(s);if(s==v.to||av.includes(s)||!/[brq]/.test(a.type)||PVV[p.type]<=PVV[a.type]&&by(g,t,e).length)continue;if(!b||PVV[p.type]>b.v)b={s,t,v:PVV[p.type]}}}return b};""")
+r("attaque ${at(T[0],1)}.`)}\n","attaque ${at(T[0],1)}.`)}\n if(!/[kq]/.test(v.flags)){const D=explOuvre(g0,g,v);if(D&&!T.includes(D.t))o.splice(v.captured||v.promotion?1:o.length,0,`En partant, ${v.piece=='p'||!/[rq]/.test(v.piece)?'il':'elle'} ouvre la ligne : ${at(D.s)} attaque ${at(D.t,1)}.`)}\n")
+
+# ---- 11. le bilan dit la meme chose que Kavi pendant la partie
+r("s0:c0.s}):null,cs=cz?cz.t:'';","s0:c0.s}):null,cs=cz?cz.t:'';if(cz&&cz.g)dejaDit.set(f0+'|'+ls.san,cz);")
+r("biDit=(E,m,me,nom)=>{","/* ce que Kavi a deja dit d'un coup, garde le temps de la visite */dejaDit=new Map(),\nbiDit=(E,m,me,nom)=>{")
+r("c=cause(x.f,x.m,mv(y.f,y.b)","c=(dejaDit.get(x.f+'|'+x.m)||{}).t||cause(x.f,x.m,mv(y.f,y.b)")
+r("return habTxt(cause(bas.f,bas.m,r,","return habTxt(dejaDit.get(bas.f+'|'+bas.m)||cause(bas.f,bas.m,r,")
+
+# ---- 12. le plan sert d'abord les erreurs du point faible qu'il annonce
+r("pjErr=()=>{","/* le point faible qui correspond a une erreur de partie */pjDe=c=>TH[c]?TH[c][0]=='enprise'&&!pjPetit()?'menaces-cd':TH[c][0]:'',\npjErr=()=>{")
+r("(pjMotif(e.f,e.b)==c||!!TH[e.c]&&TH[e.c][0]==c),o=[];","(pjDe(e.c)==c||pjMotif(e.f,e.b)==c),o=[];")
+r("o.push(...L.filter(e=>!o.includes(e)&&va(e,c)).slice(0,2))","o.push(...L.filter(e=>!o.includes(e)&&va(e,c)).sort((a,b)=>(pjDe(b.c)==c)-(pjDe(a.c)==c)).slice(0,2))")
+r("E.some(e=>pjDeux().some(f=>f.c==pjMotif(e.f,e.b)))","E.some(e=>pjDeux().some(f=>f.c==pjDe(e.c)||f.c==pjMotif(e.f,e.b)))")
+
+# ---- 13. apres un coffret, trois minutes tranquilles avant un succes
+r("A.cofT=T;e.remove();","A.cofT=T;A.suP=Date.now()+18e4;e.remove();")
+r("if(!suFile.length)return;const occ=","if(!suFile.length)return;if(A.suP>Date.now()){suT=setTimeout(suMontre,A.suP-Date.now());return}const occ=")
+
+# ---- 14. « retour » ramene d'ou l'on vient
+r("const go=h=>{location.hash=h};","""const go=h=>{location.hash=h};
+/* le bouton retour d'une page qu'on ouvre de plusieurs endroits. M : {d'ou : nom affiche}. Une sous-page ne change rien */
+addEventListener('hashchange',e=>{A.pv=(e.oldURL||'').split('#')[1]||'ouvertures'},{capture:true});
+const bkDe=(page,M,def,lib)=>{const K=A.bkm=A.bkm||{};if(M[A.pv])K[page]=A.pv;else if(TABS.some(t=>t[0]==A.pv))delete K[page];const k=K[page];return`<button class="back" data-go="${k||def}">‹ ${k?M[k]:lib}</button>`};""")
+r("""d.length?'Ce que tu risques d\\'oublier.':'Rien à revoir pour l\\'instant.','<button class="back" data-go="ouvertures">‹ Accueil</button>'""","""d.length?'Ce que tu risques d\\'oublier.':'Rien à revoir pour l\\'instant.',bkDe('reviser',{profil:'Profil',jouer:'Jouer',problemes:'Problèmes'},'ouvertures','Accueil')""")
+r("""'<button class="back" data-go="personnalisation">‹ Personnalisation</button>','aR')+`<div class="xpb">""","""bkDe('sets',{profil:'Profil'},'personnalisation','Personnalisation'),'aR')+`<div class="xpb">""")
+r("""A.pq?'<button class="back" data-go="parametres">‹ Paramètres</button>':'<button class="back" data-go="problemes">‹ Problèmes</button>'""","""A.pq?'<button class="back" data-go="parametres">‹ Paramètres</button>':bkDe('pourquoi',{serie10:'Série de 10',nonstop:'Non-stop'},'problemes','Problèmes')""")
+
+# ---- 15. mots
+r("const T=hits(x,w.to).filter(s=>{const p=x.get(s);return p&&p.color!=w.color&&/[nbrq]/.test(p.type)&&echange(z,s)[0]>1});return T.length?","const T=hits(x,w.to).filter(s=>{const p=x.get(s);return p&&p.color!=w.color&&/[nbrq]/.test(p.type)&&echange(z,s)[0]>1});if(T.length>1&&x.get(T[0]).type==x.get(T[1]).type)return`Tu attaques ses deux ${PN[x.get(T[0]).type].split(' ')[1]}s`;return T.length?")
+r("ton pion arrivait au bout et devenait ${PUNE[S.pr.t]}.","ton pion arrivait au bout et devenait ${/[rb]/.test(S.pr.t)?'une dame':PUNE[S.pr.t]}.")
+r("'Tu progresses, ça se voit.'","'Bien vu, continue comme ça.'")
+r("'Programme du jour terminé !'","'Objectif du jour atteint !'")
+r("pour ton programme du jour</small>","pour ton objectif du jour</small>")
+r("La séance du jour ajoute 50.","L'objectif du jour (une variante, cinq problèmes, une victoire) ajoute 50.")
+r("'Séance du jour finie : voir mon bilan'","'Plan du jour fini : voir mon bilan'")
+r("`${pjNom(f.c)} : ${pjMen(","`${pjNom(f.c)}\\u00a0: ${pjMen(")
+r("`${pjNom(f.c)} : ${n} problèmes`","`${pjNom(f.c)}\\u00a0: ${n} problèmes`")
+r(":b.s>-120?'la partie restait égale':'tu résistais mieux'}",":b.s>-120?sol&&pqMat((z=>{z.move(sol.san);return z})(new Chess(f)),me)>0&&pnBilan(f,b.pv,me).b>=1?'tu avais un pion de plus':'la partie restait égale':'tu résistais mieux'}")
+# la lecon tranche : le mat est-il encore la ?
+r("const mot=(s.nd||{})[v.san]||s.no,","const mot=(s.nd||{})[v.san]||(/^Soit le mat en f7/.test(s.no)?(c.moves().includes('Qxf7#')?'Le mat en f7 est toujours là.':'Le mat est arrêté, mais ce coup te coûte trop.')+s.no.replace(/^.*?trop\\./,''):s.no),")
+# des pourcentages qui font 100
+r("${GOI.slice().sort((a,b)=>Q[b]-Q[a]).map(c=>`<div><span>${CATS","${(()=>{const S=GOI.reduce((n,c)=>n+Q[c],0)||1,E=GOI.map(c=>[c,Q[c]/S*100]),R=Object.fromEntries(E.map(([c,v])=>[c,Math.floor(v)]));let n=100-Object.values(R).reduce((a,b)=>a+b,0);E.sort((a,b)=>b[1]%1-a[1]%1).forEach(([c])=>{if(n-->0)R[c]++});A.gpc=R;return''})()}${GOI.slice().sort((a,b)=>Q[b]-Q[a]).map(c=>`<div><span>${CATS")
+r("<em>${Math.round(Q[c]*100)} %</em>","<em>${A.gpc[c]} %</em>")
+# mes progres connait mes points faibles
+r(":'Continue avec des problèmes à ton niveau.'}</p><button class=\"act\" id=\"hw\">${w?'M\\'entraîner':'Problème à mon niveau'}",":pjFaibles().length?`Tes parties et tes problèmes montrent : ${enSuite(pjFaibles().map(f=>pjDit(f.c)))}. Ton plan du jour les travaille.`:'Continue avec des problèmes à ton niveau.'}</p><button class=\"act\" id=\"hw\">${w?'M\\'entraîner':pjFaibles().length?'Voir mon plan du jour':'Problème à mon niveau'}")
+r("w?go('c-'+w):mix()};","w?go('c-'+w):pjFaibles().length?go('ouvertures'):mix()};")
+
+# ======== retours du coach et de Noe ========
+# ---- 16. les raisons d'une faute
+# une prise reprise : ce qui est donne, et seulement ensuite ce qui est menace
+r("   const M=csMenace(h,e,r),AP=","""   if(r.captured&&m.captured&&r.to==m.to){const E=echange(new Chess(g.fen()),r.to);if(E[0]-PVV[m.captured]>=1&&E[1].some(k=>k!='p'))return R0('perte',`Il peut jouer <b>${fr(r.san)}</b>, et t${perduTxt({p:E[1],c:[m.captured,...E[2]]}).slice(1)}`)}
+   /* une piece deja attaquee de la meme facon avant mon coup : ce n'est pas lui qui la met en danger */
+   const z0=csTour(g0,e),deja=s=>!!z0&&!by(h,s,e).includes(r.to)&&(x=>x&&x.color==c&&x.type==h.get(s).type)(g0.get(s))&&echange(z0,s)[0]>=2,M0=csMenace(h,e,r),M=M0&&M0.s?(s=>s.length?{s}:null)(M0.s.filter(s=>!deja(s))):M0,AP=""")
+# la piece qui reprend est celle du coup annonce, pas une autre de meme valeur
+r("const[v,p,c]=echange(g,s),w=v-","const[v,p,c]=echange(g,s),qr=rep&&rep.from&&g.get(rep.from),w=v-")
+r("if(w<2||!p.length)return null;return{v:w,p,c:","if(w<2||!p.length)return null;if(qr&&c.length&&qr.type!=c[0]&&PVV[qr.type]==PVV[c[0]])c[0]=qr.type;return{v:w,p,c:")
+# ce que je gagnais, en entier
+r("const[v,d]=echange(g,x.to),w=PVV[x.captured]-v;","const[v,d,k]=echange(g,x.to),w=PVV[x.captured]-v;")
+r("return t<.5?null:{x,w,d,t}}","return t<.5?null:{x,w,d,t,k}}")
+r("return{...R0('rate',`Tu pouvais prendre ${{n:","if(q.k.length){const N=pnNet(q.d,[q.x.captured,...q.k]);if(N.c.length)return{...R0('rate',`Tu pouvais gagner ${csDes(N.c)}${N.p.length?` contre ${csDes(N.p)}`:''} avec <b>${fr(mieux)}</b>.`),g:1}}return{...R0('rate',`Tu pouvais prendre ${{n:")
+# le pion du roi : pas quand on le prend simplement, ni quand une piece etait a gagner
+r("   if(m.piece=='p'&&!m.captured&&!(r.captured&&r.captured!='p')&&ab","   const gp=mieux?csPerte(g0,o.pv0,e):null,gv=!!gp&&gp.p.some(k=>k!='p')&&csVrai(g0,gp,c,o.l,ap);\n   if(m.piece=='p'&&!m.captured&&!gv&&!(r.captured&&(r.captured!='p'||r.to==m.to))&&ab")
+r("if(y&&csVrai(g0,y,c,o.l,ap))return R0('rate',`Tu pouvais gagner ${csDes(y.p)}${y.c.length?` contre ${csDes(y.c)}`:''} avec <b>${fr(mieux)}</b>.`)}","if(y&&csVrai(g0,y,c,o.l,ap))return{...R0('rate',`Tu pouvais gagner ${csDes(y.p)}${y.c.length?` contre ${csDes(y.c)}`:''} avec <b>${fr(mieux)}</b>.`),...(gv&&o.l>=330?{g:1}:{})}}")
+r("return l===undefined||l-ap-100*csMat(g0,c)>=115*(v(y.p)-v(y.c))}","const n=v(y.p)-v(y.c);return l===undefined||l-ap-100*csMat(g0,c)>=115*n||/* la faute coute bien plus que la piece : c'est elle */n>=2&&l>=190*n}")
+# « tu passes a cote » : pas si mon coup faisait deja la meme chose
+r("if(u)return R0('rate',`Tu passes à côté de <b>${fr(w.san)}</b>. ${u}`)","const ca=u&&(u.match(/en [a-h][1-8]/g)||[]).pop(),um=ca?net(f,m,true,/fourchette|attaque|prends/):'';if(u&&!(um&&um.includes(ca)))return R0('rate',`Tu passes à côté de <b>${fr(w.san)}</b>. ${u}`)")
+
+# ---- 17. les verdicts : pas de falaise quand on gagne encore largement, ni d'Erreur a un cheveu quand on reste bien
+r("b>=450&&b<28e3?Math.min(d,90):d,biN=","b>=450&&b<28e3?Math.min(d,90):b>=300&&b<450?Math.min(d,90+(450-b)*1.6):b>=-60&&d<200?Math.min(d,165):d,biN=")
+
+# ---- 18. un mat rate reste un mat : en revision, et dans le plan
+r("function addErr(e,j=0){const L=ERR();if(L.some(x=>x.f==e.f))return;","function addErr(e,j=0){const L=ERR();if(L.some(x=>x.f==e.f)||e.s<=-600)return;")
+r("c:cz&&cz.k=='rate'?'Occasion manquée':kind(f,z.san,ls)});","c:cz&&cz.k=='rate'?'Occasion manquée':kind(f,z.san,ls),s:c0.s,...(cz&&cz.mat?{mt:cz.mat}:{})});")
+r("b:y.san,x:z.san,n:G.m.length-1,","b:y.san,x:z.san,n:G.m.length-1,...(cz&&cz.mat?{mt:cz.mat}:{}),")
+r("o:'Contre '+b.n,c:'Occasion manquée'});if(warn)","o:'Contre '+b.n,c:'Occasion manquée',s:c0.s,...(cz.mat?{mt:cz.mat}:{})});if(warn)")
+r("<b>${fr(done.san)}</b> ${expl(e.f,done,true)}</p>${ajMieux(e.f,done,e.b,ajx)}","<b>${fr(done.san)}</b> ${mtDit(e,done,ajx)}</p>${ajMieux(e.f,done,e.b,ajx)}",2)
+r("/* ce que Kavi a deja dit d'un coup","/* e.mt : il y avait un mat en mt coups. Un autre coup accepte tout pres du premier mate aussi */mtDit=(e,v,d)=>!e.mt||new Chess(v.after||(g=>{g.move(v.san);return g.fen()})(new Chess(e.f))).in_checkmate()?expl(e.f,v,true):d<30?`${/\\+/.test(v.san)?'C\\'est échec, et le':'Le'} mat suit : en ${e.mt} coups, il ne peut plus l'éviter.`:`Tu gagnes aussi, mais il y avait un mat en ${e.mt} coups avec <b>${fr(e.b)}</b>.`,\npjMe=e=>e.mt?'mats':pjMotif(e.f,e.b),/* la partie etait deja perdue : rien a y apprendre */pjMort=e=>e.s!==undefined?e.s<=-600:(g=>pqMat(g,g.turn())<=-7)(new Chess(e.f)),\n/* ce que Kavi a deja dit d'un coup")
+r(".map(e=>[pjMotif(e.f,e.b)]);if(P.imp",".map(e=>[pjMe(e)]);if(P.imp")
+r("(pjDe(e.c)==c||pjMotif(e.f,e.b)==c),o=[];","(pjDe(e.c)==c||pjMe(e)==c),o=[];")
+r("f.c==pjDe(e.c)||f.c==pjMotif(e.f,e.b)))","f.c==pjDe(e.c)||f.c==pjMe(e)))")
+r("const L=ERR().slice().sort((a,b)=>(a.dm?1:0)-(b.dm?1:0)||d(a)-d(b)),F=pjDeux()","const L=ERR().filter(e=>!pjMort(e)).sort((a,b)=>(a.dm?1:0)-(b.dm?1:0)||d(a)-d(b)),F=pjDeux()")
+# deja perdu : les coups qui se valent passent
+r("if(o.jeu&&s<=-700&&v>-28e3&&s-v<80)return true;","if(o.jeu&&s<=-700&&v>-28e3&&s-v<Math.max(120,-.25*s))return true;")
+
+# ---- 19. Non-stop : rate puis passe, c'est rate
+r("if(!fait){S.l=[...S.l,[S.k,2]].slice(-40);if(!S.ca)S.m=nsElan(S.m||0,2);","if(!fait){const rat=S.p&&S.p.k==S.k&&S.p.m>0?0:2;S.l=[...S.l,[S.k,rat]].slice(-40);if(!rat){S.n=(S.n||0)+1;S.q=0}if(!S.ca)S.m=nsElan(S.m||0,rat);")
+
+# ---- 20. ecrans
+r("t.className='joue';t.textContent='joué';","t.className='joue';t.innerHTML='<i>joué</i>';")
+r("font:700 clamp(12px,3.4vw,15px)/1 Figtree,sans-serif;color:#fff;background:#c22a1c;border-radius:6px;padding:3px 0}","height:12.5%;font:700 clamp(12px,3.4vw,15px)/1 Figtree,sans-serif;color:#fff}.joue i{display:block;font-style:normal;background:#c22a1c;border-radius:6px;padding:3px 0}")
+r("return n?serS(n):'Pas commencée'}","return n?serS(n):P.ser&&P.ser.n?'À relancer':'Pas commencée'}")
+r("'Vas-y, joue un coup'","'À toi, joue un coup'")
+r("shell('Pépin',PRH[G.h][1],","shell('Pépin',PRH[G.h][1].replace('Pépin te laisse','Il te laisse').replace('Pépin a','Il a'),")
+r("av!=document.body)av.focus({preventScroll:true});suMontre()}","av!=document.body)av.focus({preventScroll:true});/* un seul a la fois : le suivant laisse lire ce qu'il y a dessous */if(suFile.length)A.suP=Date.now()+18e4;suMontre()}")
+r("if(de&&DM[de.k])L.push(","if(nb('ep'))L.push('Série <b>En prise ?</b> terminée');if(de&&DM[de.k])L.push(")
+r("B.show(x,w,null);B.shake();$('#panel').innerHTML=tete+'<p class=\"say pnt\"","B.show(x,w,null);B.shake();$('#panel').innerHTML=tete.replace(/ (Pas celui-là|Ce n'est pas le coup de cette position célèbre)\\./,'')+'<p class=\"say pnt\"")
+# un resume de probleme qui oublie la piece gagnee
+r("?'Ton pion arrive au bout, et le mat suit.':p.court||","?'Ton pion arrive au bout, et le mat suit.':pbGain(p)||p.court||")
+r("/* un message en bas, avec un retour possible */","/* ce qu'on gagne vraiment, quand le resume parle d'autre chose */function pbGain(p){const t=p.court||'',k=/^Ton coup arrête sa menace/.test(t);if(!p.start||!p.mv||!k&&!(/était enfermée/.test(t)&&/\\+/.test(p.mv[0][0])))return'';const g=new Chess(p.start),P=[],C=[];for(const x of p.mv){const m=g.move(x[0]);if(!m||m.promotion)return'';if(m.captured)(m.color==p.side[0]?C:P).push(m.captured)}if(/#$/.test(p.mv[p.mv.length-1][0]))return'';const N=pnNet(P,C);return N.c.some(x=>x!='p')&&N.c.reduce((a,x)=>a+PVV[x],0)-N.p.reduce((a,x)=>a+PVV[x],0)>=2?`Tu gagnes ${csDes(N.c)}${N.p.length?` contre ${csDes(N.p)}`:''}.`:''}\n/* un message en bas, avec un retour possible */")
+
 open('studio/app.html','w').write(h)
